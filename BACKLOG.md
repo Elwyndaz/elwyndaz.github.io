@@ -55,7 +55,7 @@ Samma flöden live i WebKit 27.2 (Playwright, iPhone 13-profil: 390 px, touch, m
 - Förfrågan med `?amne=`, å/ä/ö och decimalkomma (`12 500,50 kr, 3,5 timmar`): utkastet byggs ordagrant lika i alla tre motorerna, och "Kopiera utkastet" ger "Kopierat" i WebKit och Firefox (Chromium headless nekar urklippet utan behörighet och visar reservtexten, som väntat).
 - Skillnad som inte är sajtens: WebKit-porten för Windows gör `mailto:kontakt@orgutveckling.se` till en navigering till `https://orgutveckling.se/` (en adress med annan domän stannar som mailto), så sidan lämnas efter skick. Utkastet var ändå ifyllt och synligt i ögonblicket före. Bevis: `mailto2.js`. På iPhone lämnar Safari mailto till Mail, så felet går inte att återskapa där utan en riktig enhet.
 - Sajten använder inga datum- eller tidsfält, ingen `localStorage`/IndexedDB, ingen service worker, inga dialoger, inga Intl- eller datumtolkningar, ingen lookbehind, `structuredClone`, `:has`, containerfrågor, `dvh`, `backdrop-filter` eller `subgrid` (grep i `site.js`, `cv.js` och `style.css`), så de punkterna fanns inte att testa.
-- [ ] `[P3]` Inte testat: Safari återställer sidor ur bfcache, och då kan mobilmenyn ligga kvar öppen när besökaren backar till sidan där ett menyval trycktes. Playwright återställde inte sidan ur bfcache i någon av de tre motorerna (`bfcache.js`: ny sidladdning efter bakåt), så det är varken bekräftat eller avfärdat. Rättning vid behov: stäng menyn i `pageshow` när `event.persisted` är sant. Kräver en riktig iPhone för att bevisas.
+- [x] `[P3]` (bekräftat och rättat 2026-12-02, se "Funktionspass 2026-12-02") Inte testat: Safari återställer sidor ur bfcache, och då kan mobilmenyn ligga kvar öppen när besökaren backar till sidan där ett menyval trycktes. Playwright återställde inte sidan ur bfcache i någon av de tre motorerna (`bfcache.js`: ny sidladdning efter bakåt), så det är varken bekräftat eller avfärdat. Rättning vid behov: stäng menyn i `pageshow` när `event.persisted` är sant. Kräver en riktig iPhone för att bevisas.
 
 ## Preferenser och språk 2026-11-25
 
@@ -69,6 +69,14 @@ All användarsynlig text i bygget med framtida artiklar (29 sidor: brödtext, `t
 - Inte testat: riktig textzoom i Firefox eller Safari (simulerad i Chromium genom att dubbla varje elements `font-size`), riktigt Windows kontrastläge (Chromiums `forcedColors`-emulering), skärmläsare.
 - [ ] `[P3]` `[needs-info]` Namnet skrivs på två sätt: "Centrum för Organisations-Utveckling" i `og:site_name` (17 sidor), all JSON-LD, `_config.yml` och meta-beskrivningen på Kunskap, men "Centrum för Organisationsutveckling" i titlar, sidfot och brödtext. `CONTEXT.md` säger att den hopskrivna formen står i strukturerad data, vilket inte stämmer. Varumärkesbeslut, inte ändrat.
 - [ ] `[P3]` `[needs-info]` `kontakt.html` säger "Ett litet bolag i Umeå", men verksamheten har ingen registrerad firma (`CONTEXT.md`). Sakfråga, inte ändrad.
+
+## Funktionspass 2026-12-02
+
+Godkända förslag: inga. Alla tio förslag för repot i elwyn-dash `docs/proposals.json` saknar svar, så inget av dem är byggt i dag. Öppna backlogpunkter utan `needs-info` som går att bygga och bevisa utan Patrik: en, nedan.
+
+- [x] `[P3]` Mobilmenyn låg kvar öppen över hela sidan, med scrollen låst, när besökaren tryckte på ett menyval och sedan backade: webbläsaren återställer sidan ur bfcache som den lämnades. Bekräftat live i Chromium 390 px före rättningen. **Gjort 2026-12-02 (`3971b53`, `e444eac`):** `site.js` stänger menyn i `pageshow` när `event.persisted` är sant; `site.js?v=2026-12-02b` på 17 sidor. **Evidens:** `bfmenu.js` (playwright-core, `C:\Users\patri\AppData\Local\Temp\aifabriken-lanes\feat-elwyndaz.github.io\`) med riktig bfcache-återställning (`window`-markör överlever bakåt) och syntetisk `pageshow`: FAIL lokalt och live före, PASS lokalt och live efter; `persisted=false` stänger inget. 1440 px mot bygget: 4 sidor 0 fel, bakåt ur bfcache rör varken meny eller fokus. `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 29, `check_layout.js` 16 sidor x 4 bredder 0 overflow. Inte testat i Safari eller på riktig telefon.
+- Så fås bfcache i Playwright: `chromium.launch({channel:'chromium', ignoreDefaultArgs:['--disable-back-forward-cache']})` och bakåt med `history.back()` i sidan. `page.goBack()` får timeout vid en bfcache-återställning, och headless shell (utan `channel`) säger `BackForwardCacheDisabledForDelegate`. Det var därför passen 2026-11-25 inte fick fram den.
+- Misstag i passet: `/site.js?v=2026-12-02` hämtades med curl innan Pages-bygget var klart, så Cloudflare cachade den gamla filen på den nya adressen i fyra timmar. Därav suffixet `b`. Regeln står i `CONTEXT.md`.
 
 ## Backlinks och lokal auktoritet
 

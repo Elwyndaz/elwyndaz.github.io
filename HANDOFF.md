@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-11-25
+reviewedAt: 2026-12-02
 ---
 
 # Handoff: orgutveckling.se
@@ -437,3 +437,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Omfattning: svensk text i alla användarsynliga strängar (stavning, särskrivning, decimalkomma, tankstreck), sedan mörkt läge, reducerad rörelse, 200 % textzoom vid 1280 och 390 px och forced colors med Playwright.
 - `6d878ca`, `3b5212f`: i kontrastläge (forced colors) syntes inte menyknappen och valt filter såg ut som de andra; vid 200 % textzoom blev 14 av 17 sidor bredare än skärmen. Rättat i `style.css` (`overflow-wrap:anywhere` på `body`, streck som ram, `Highlight` på valt chip) och `cv.html`, `style.css?v=2026-11-25`. Text: "dras in", "Föreläsaren", tre poddbeskrivningar som låg en rad fel. Mörkt läge och reducerad rörelse utan fynd. Detaljer och evidens i BACKLOG "Preferenser och språk 2026-11-25".
 - Kvar för Patrik: namnformen "Organisations-Utveckling" i strukturerad data mot "Organisationsutveckling" i titlar, och "Ett litet bolag" på `kontakt.html` (båda `needs-info` i BACKLOG).
+
+## Session 2026-12-02: funktionspass (Claude)
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1202a`, gren `feat/2026-12-02` från `5515f10`. Klar, pushad till `main` och live.
+- Godkända förslag: inga att bygga, alla tio förslag för repot i elwyn-dash `docs/proposals.json` är obesvarade. Förslaget om förifyllt ämne och kopieringsknapp byggdes redan 2026-11-24 (`769526c`) och är fortfarande obesvarat.
+- `3971b53`, `e444eac`: mobilmenyn stängs när sidan återställs ur bfcache (bakåt efter ett menyval lämnade menyn öppen över sidan). Bekräftat live före och rättat live efter, se BACKLOG "Funktionspass 2026-12-02". `site.js?v=2026-12-02b` på 17 sidor. BAM-sidan fick bara den nya versionsparametern.
+- Övriga öppna punkter kräver Patrik (beslut, innehåll, inloggning, zonändring) eller är `needs-info`.

@@ -220,7 +220,7 @@ aldrig. Allt respekterar `prefers-reduced-motion`.
   ändrad stilmall nådde inte besökarna. Byt datumet på alla 15 sidor (inklusive
   `_layouts/artikel.html`) varje gång `style.css` ändras. Repona forskning och
   konflikt länkar `/style.css` utan parameter och får ändringen först när cachen
-  gått ut. Andra ändringen samma dag får ett suffix (`2026-11-24b`), annars ligger förra versionen kvar i cachen. Samma sak för `/site.js?v=ÅÅÅÅ-MM-DD` sedan 2026-11-24 (17 sidor
+  gått ut. Andra ändringen samma dag får ett suffix (`2026-11-24b`), annars ligger förra versionen kvar i cachen. Hämta aldrig den nya `?v=`-adressen (curl, webbläsare) innan Pages-bygget är klart: Cloudflare cachar då den gamla filen på den nya adressen i fyra timmar (hände 2026-12-02). Vänta på bygget med `gh run list`. Samma sak för `/site.js?v=ÅÅÅÅ-MM-DD` sedan 2026-11-24 (17 sidor
   inklusive `docs/podcast.mall.html`, kör om `docs/bygg_podcast.py`); `cv.html`
   använder `cv.js` och berörs inte.
 - **FAQ-innehållet ligger kvar** på startsidan och på varje landningssida,
