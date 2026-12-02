@@ -24,6 +24,12 @@
     var nav = document.getElementById('mobileNav');
     if (e.key === 'Escape' && nav && nav.classList.contains('open')) toggleMenu();
   });
+  /* Bakåt efter ett menyval återställer sidan ur bfcache som den lämnades: med
+     menyn öppen över allt och scrollen låst. Stäng den då. */
+  window.addEventListener('pageshow', function (e) {
+    var nav = document.getElementById('mobileNav');
+    if (e.persisted && nav && nav.classList.contains('open')) toggleMenu();
+  });
   /* Vrids plattan till liggande med menyn öppen täcker den hela datorvyn och
      låser scrollen, fast menyknappen är dold. Stäng när mobilvyn (style.css, 780 px) tar slut. */
   var mobile = window.matchMedia('(max-width:780px)');
