@@ -294,10 +294,13 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 
 Skrivs av tillvaxt (C:\dev\tillvaxt) varje vecka. Ändra inte för hand.
 
-- AI-synlighet: 2026-11-30, 6/9 svar nämner sajten
-- Teknik: 2026-11-30, 3 sidor med anmärkning av 25
-- Rapport: 2026-11-30, https://github.com/Elwyndaz/tillvaxt/blob/main/rapporter/orgutveckling/2026-11-30.md
-- Google-klick 28d: 2026-11-30, ej körd (se rapporten)
-- Visningar 28d: 2026-11-30, ej körd (se rapporten)
-- Snittposition: 2026-11-30, ej körd (se rapporten)
-- Sidvisningar 7d: 2026-11-30, 510
+- AI-synlighet: 2026-12-07, 4/9 svar nämner sajten
+- Teknik: 2026-12-07, 3 sidor med anmärkning av 25
+- Rapport: 2026-12-07, https://github.com/Elwyndaz/tillvaxt/blob/main/rapporter/orgutveckling/2026-12-07.md
+- Google-klick 28d: 2026-12-07, ej körd (se rapporten)
+- Visningar 28d: 2026-12-07, ej körd (se rapporten)
+- Snittposition: 2026-12-07, ej körd (se rapporten)
+- Sidvisningar 7d: 2026-12-07, 22
+- Sidkrockar: 2026-12-07, ej körd (se rapporten)
+- Indexerat: 2026-12-07, ej körd (se rapporten)
+- Larm: 2026-12-07, 1: gsc ej körd
