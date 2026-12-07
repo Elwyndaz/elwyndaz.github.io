@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Olänkad arbetssida: ska inte indexeras. robots.txt får INTE spärra den, då ser Google aldrig noindex. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- Genererad av C:/dev/uppsats/verktyg/bygg_manual.py ur metod/manual-systematisk-oversikt.md. Redigera inte här. -->
+<link rel="icon" type="image/png" sizes="512x512" href="/logo.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Systematisk översikt av RCT:er enligt PRISMA 2020 | Centrum för Organisations-Utveckling</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css?v=2026-11-25">
+<style>
+.spalt{max-width:1200px}
+.page-head h1{max-width:none}
+.page-head .ingress{max-width:66ch}
+.manual{max-width:none;margin-top:clamp(30px,4vw,48px);padding-bottom:80px}
+.manual>*{max-width:76ch}
+.manual>.flode,.manual>.tabell{max-width:none}
+.manual h1{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin-top:72px;padding-top:24px;border-top:2px solid var(--black)}
+.manual h2{scroll-margin-top:16px}
+.manual blockquote{border-left:3px solid var(--accent);background:var(--papper-mork);padding:14px 18px}
+.manual blockquote p{font-size:16px}
+.manual li>ul,.manual li>ol{margin-top:6px}
+.tabell{overflow-x:auto;margin-top:20px}
+.tabell table{border-collapse:collapse;font-size:14px;line-height:1.5;min-width:640px;width:100%}
+.tabell th,.tabell td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--linje)}
+.tabell th{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dampad);border-bottom:2px solid var(--black)}
+.manual .flode{background:#fff;padding:20px;margin-top:24px}
+.manual .flode a.chip{border-bottom-width:1px}
+.manual .flode a.titel{border:none;color:inherit}
+
+.flode{--fm:#123a7a;color:#1f2933;font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;max-width:1200px}
+.flode .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:0 0 22px;padding:12px 14px;background:#f5f7fa}
+.flode .legend>span{display:inline-flex;align-items:center;gap:6px}
+.flode .fas{margin:0 0 6px}
+.flode .fas h2{font:600 15px/1.4 "IBM Plex Sans","Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0;padding:6px 12px;display:inline-block;border:none}
+.flode .steglista{margin:8px 0 18px 22px;padding-left:34px;border-left:4px solid #cbd2d9}
+.flode .steg{position:relative;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px;padding:9px 0;border-bottom:1px solid #e4e7eb}
+.flode .steg:last-child{border-bottom:none}
+.flode .num{position:absolute;left:-55px;top:9px;width:38px;height:38px;border-radius:50%;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.flode .titel{font-weight:700;font-size:17px;color:inherit;text-decoration:none}
+a.titel:hover{text-decoration:underline}
+.flode .vad{font-size:14px;color:#3e4c59;margin:2px 0 0;line-height:1.35;max-width:none}
+.flode .tva{display:inline-block;font-size:12px;font-weight:700;color:#7c2d12;background:#ffedd5;border:1px solid #fdba74;border-radius:10px;padding:1px 7px;margin-top:4px}
+.flode .verktyg{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding-top:2px}
+.flode .chip{font-size:13px;line-height:1.4;padding:4px 9px;border-radius:12px;border:1px solid;text-decoration:none;white-space:normal;max-width:100%;font-family:inherit;letter-spacing:normal;text-transform:none}
+/* .chip finns också i sajtens style.css (filterknappar med nowrap); reglerna ovan tar över inom schemat. */
+.flode a.chip:hover{text-decoration:underline;filter:brightness(.95)}
+.flode .m{background:#e0ecff;border-color:#7aa7f0;color:#123a7a}
+.flode .p{background:#e3f7e8;border-color:#6cc08a;color:#14532d}
+.flode .b{background:#fff1db;border-color:#f0b25a;color:#7a4100}
+.flode .r{background:#f1e6ff;border-color:#b18ae6;color:#4c1d95}
+.flode .g{background:#eceff3;border-color:#9aa5b1;color:#323f4b}
+.flode .tratt{font-size:13px;color:#52606d;font-style:italic}
+@media (max-width:640px){.flode .steg{grid-template-columns:minmax(0,1fr)}.flode .steglista{margin-left:14px;padding-left:28px}.flode .num{left:-47px;width:32px;height:32px;font-size:15px}}
+
+</style>
+</head>
+<body>
+
+<a href="#innehall" class="skip-link">Hoppa till innehållet</a>
+
+<header class="site-header">
+  <a href="/" class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></a>
+</header>
+
+<main id="innehall">
+<div class="wrap spalt">
+  <div class="page-head">
+    <p class="eyebrow">Arbetsmaterial &middot; Metod &middot; Version 1, 2026-12-07</p>
+    <h1>Systematisk översikt av RCT:er, steg för steg</h1>
+    <p class="ingress">En manual enligt PRISMA 2020, Cochrane Handbook, RoB 2, SWiM och GRADE. Flödesschemat visar alla sexton steg. Klicka på ett verktyg för att öppna det, eller på ett steg för att läsa hur det görs.</p>
+  </div>
+  <div class="manual prose">
+<p>Version 1, 2026-12-07. Alla länkar och versionsnummer är kontrollerade det datumet.</p>
+<h2 id="flödesschema">Flödesschema</h2>
+<p>Hela processen på en sida, med verktygen för varje steg. Förklaring och länk till varje verktyg finns i bilaga 2.</p>
+<div class="flode">
+<div class="legend">
+<span><span class="chip m">Metod</span> hur man gör</span>
+<span><span class="chip p">Program och databaser</span> var man gör det</span>
+<span><span class="chip b">Bedömning</span> av studierna och evidensen</span>
+<span><span class="chip r">Rapportering</span> vad som ska stå i texten</span>
+<span><span class="chip g">Granskning</span> av färdiga översikter</span>
+<span><span class="tva">2 personer</span> båda gör steget var för sig och jämför sedan</span>
+</div>
+<div class="fas"><h2 style="background:#3b5bdb">A. Planera</h2></div>
+<div class="steglista" style="border-color:#3b5bdb">
+<div class="steg"><div class="num" style="background:#3b5bdb">1</div><div><a class="titel" href="#steg-1">Formulera frågan</a><p class="vad">PICOS: population, intervention, jämförelse, utfall, studiedesign. Kontrollera att frågan inte redan är besvarad.</p></div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-02" target="_blank" rel="noopener">Cochrane Handbook kap. 2</a><a class="chip p" href="https://www.crd.york.ac.uk/PROSPERO/" target="_blank" rel="noopener">PROSPERO</a><a class="chip p" href="https://osf.io/registries" target="_blank" rel="noopener">OSF Registries</a><a class="chip p" href="https://www.cochranelibrary.com" target="_blank" rel="noopener">Cochrane Library</a><a class="chip g" href="https://amstar.ca" target="_blank" rel="noopener">AMSTAR 2</a><a class="chip g" href="https://www.bristol.ac.uk/population-health-sciences/projects/robis/" target="_blank" rel="noopener">ROBIS</a></div></div>
+<div class="steg"><div class="num" style="background:#3b5bdb">2</div><div><a class="titel" href="#steg-2">Skriv inklusionskriterier</a><p class="vad">Ett kriterium per PICOS-del, exempel och gränsfall, exklusionskoder E1 till E5. Pröva på 20 till 30 poster.</p><span class="tva">2 personer</span> </div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-03" target="_blank" rel="noopener">Cochrane Handbook kap. 3</a><a class="chip p" href="#steg-2">Kriteriedokument med versionsnummer</a></div></div>
+<div class="steg"><div class="num" style="background:#3b5bdb">3</div><div><a class="titel" href="#steg-3">Skriv och registrera protokollet</a><p class="vad">Fråga, kriterier, sökning, metoder och analysplan. Registreras innan screeningen börjar.</p></div><div class="verktyg"><a class="chip r" href="https://www.prisma-statement.org/protocols" target="_blank" rel="noopener">PRISMA-P 2015</a><a class="chip p" href="https://www.crd.york.ac.uk/PROSPERO/" target="_blank" rel="noopener">PROSPERO</a><a class="chip p" href="https://osf.io/registries" target="_blank" rel="noopener">OSF Registries</a></div></div>
+<div class="steg"><div class="num" style="background:#3b5bdb">4</div><div><a class="titel" href="#steg-4">Bygg söksträngen</a><p class="vad">Block med synonymer, ämnesord och fritext, RCT-filter. Testa mot kända studier. Låt någon granska strängen.</p></div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" target="_blank" rel="noopener">Cochrane Handbook kap. 4</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04-technical-supplement-searching-and-selecting-studies" target="_blank" rel="noopener">Cochrane: sökfilter (kap. 4, teknisk bilaga)</a><a class="chip m" href="https://sites.google.com/a/york.ac.uk/issg-search-filters-resource/home/rcts" target="_blank" rel="noopener">ISSG:s RCT-filter</a><a class="chip p" href="https://tera-tools.com/polyglot" target="_blank" rel="noopener">Polyglot (TERA)</a><a class="chip b" href="https://doi.org/10.1016/j.jclinepi.2016.01.021" target="_blank" rel="noopener">PRESS 2015</a><a class="chip p" href="https://tutoring.ub.umu.se/" target="_blank" rel="noopener">Bibliotekarie: tutoring.ub.umu.se</a><a class="chip r" href="https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai" target="_blank" rel="noopener">APA:s AI-policy</a></div></div>
+</div>
+<div class="fas"><h2 style="background:#0c8599">B. Söka och sålla</h2></div>
+<div class="steglista" style="border-color:#0c8599">
+<div class="steg"><div class="num" style="background:#0c8599">5</div><div><a class="titel" href="#steg-5">Sök i alla källor</a><p class="vad">Databaser, studieregister, grå litteratur, referenslistor och citeringar. Spara datum, sträng och antal träffar.</p></div><div class="verktyg"><a class="chip p" href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">PsycInfo</a><a class="chip p" href="https://www.webofscience.com" target="_blank" rel="noopener">Web of Science</a><a class="chip p" href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">Business Source Ultimate</a><a class="chip p" href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">Scopus</a><a class="chip p" href="https://www.cochranelibrary.com/central" target="_blank" rel="noopener">Cochrane CENTRAL</a><a class="chip p" href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov</a><a class="chip p" href="https://trialsearch.who.int/" target="_blank" rel="noopener">WHO ICTRP</a><a class="chip p" href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">ProQuest-avhandlingar</a><a class="chip p" href="https://estech.shinyapps.io/citationchaser" target="_blank" rel="noopener">Citationchaser</a><a class="chip r" href="https://www.prisma-statement.org/prisma-search" target="_blank" rel="noopener">PRISMA-S</a></div></div>
+<div class="steg"><div class="num" style="background:#0c8599">6</div><div><a class="titel" href="#steg-6">Ta bort dubbletter</a><p class="vad">Samma post från flera databaser slås ihop. Anteckna antal före och efter.</p></div><div class="verktyg"><a class="chip p" href="https://www.zotero.org/support/duplicate_detection" target="_blank" rel="noopener">Zotero</a><a class="chip p" href="https://tera-tools.com/deduplicator" target="_blank" rel="noopener">Deduplicator (TERA)</a><a class="chip p" href="https://www.rayyan.ai" target="_blank" rel="noopener">Rayyan</a></div></div>
+<div class="steg"><div class="num" style="background:#0c8599">7</div><div><a class="titel" href="#steg-7">Första sållningen: titel och abstrakt</a><p class="vad">Sortera bort det som uppenbart inte passar. Vid tvekan går posten vidare.</p><span class="tva">2 personer</span> <span class="tratt">alla träffar, ofta tusentals</span></div><div class="verktyg"><a class="chip p" href="https://www.rayyan.ai" target="_blank" rel="noopener">Rayyan, blindläge</a><a class="chip p" href="https://www.umu.se/en/library/about-the-library/workshops-and-lectures/make-systematic-reviews-easier-with-rayyan/" target="_blank" rel="noopener">Rayyan-kurs på UB</a><a class="chip m" href="https://doi.org/10.11613/BM.2012.031" target="_blank" rel="noopener">Cohens kappa</a></div></div>
+<div class="steg"><div class="num" style="background:#0c8599">8</div><div><a class="titel" href="#steg-8">Fulltextgranskning</a><p class="vad">Läs hela artikeln tills ni vet om den uppfyller kriterierna. Ett exklusionsskäl per utesluten artikel.</p><span class="tva">2 personer</span> <span class="tratt">tiotal till hundratal</span></div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04" target="_blank" rel="noopener">Cochrane Handbook kap. 4</a><a class="chip p" href="https://www.rayyan.ai" target="_blank" rel="noopener">Rayyan, fulltextläge</a><a class="chip p" href="https://www.zotero.org/blog/retracted-item-notifications/" target="_blank" rel="noopener">Zotero (varnar för tillbakadragna artiklar)</a><a class="chip r" href="https://www.prisma-statement.org/prisma-2020-flow-diagram" target="_blank" rel="noopener">PRISMA 2020, flödesdiagram</a></div></div>
+</div>
+<div class="fas"><h2 style="background:#2b8a3e">C. Data och kvalitet</h2></div>
+<div class="steglista" style="border-color:#2b8a3e">
+<div class="steg"><div class="num" style="background:#2b8a3e">9</div><div><a class="titel" href="#steg-9">Dataextraktion</a><p class="vad">Läs allt. För in design, deltagare, intervention, utfall och siffror i formuläret.</p><span class="tva">2 personer</span> </div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05" target="_blank" rel="noopener">Cochrane Handbook kap. 5</a><a class="chip p" href="#steg-9">Extraktionsformulär i Excel</a><a class="chip r" href="https://www.equator-network.org/reporting-guidelines/tidier/" target="_blank" rel="noopener">TIDieR</a><a class="chip p" href="https://automeris.io/" target="_blank" rel="noopener">WebPlotDigitizer</a></div></div>
+<div class="steg"><div class="num" style="background:#2b8a3e">10</div><div><a class="titel" href="#steg-10">Risk för bias i varje studie</a><p class="vad">Fem områden per resultat, citat ur artikeln som stöd. Låg risk, vissa farhågor eller hög risk.</p><span class="tva">2 personer</span> </div><div class="verktyg"><a class="chip b" href="https://www.riskofbias.info/welcome/rob-2-0-tool/current-version-of-rob-2" target="_blank" rel="noopener">RoB 2</a><a class="chip b" href="https://www.riskofbias.info/welcome/rob-2-0-tool/rob-2-for-cluster-randomized-trials" target="_blank" rel="noopener">RoB 2 för klusterstudier</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08" target="_blank" rel="noopener">Cochrane Handbook kap. 8</a><a class="chip p" href="https://mcguinlu.shinyapps.io/robvis/" target="_blank" rel="noopener">robvis</a></div></div>
+<div class="steg"><div class="num" style="background:#2b8a3e">11</div><div><a class="titel" href="#steg-11">Beräkna effektstorlekar</a><p class="vad">Gemensamt mått (Hedges g), samma riktning, korrigering för klusterstudier.</p></div><div class="verktyg"><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06" target="_blank" rel="noopener">Cochrane Handbook kap. 6</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-23" target="_blank" rel="noopener">Cochrane Handbook kap. 23</a><a class="chip p" href="https://www.campbellcollaboration.org/calculator/" target="_blank" rel="noopener">Campbells effektstorleksräknare</a><a class="chip p" href="https://cran.r-project.org/package=esc" target="_blank" rel="noopener">R: esc</a></div></div>
+</div>
+<div class="fas"><h2 style="background:#e8590c">D. Syntes och evidensstyrka</h2></div>
+<div class="steglista" style="border-color:#e8590c">
+<div class="steg"><div class="num" style="background:#e8590c">12</div><div><a class="titel" href="#steg-12">Syntes</a><p class="vad">Gruppera studierna, tabeller, effektriktning. Räkna aldrig signifikanta resultat. Metaanalys bara som alternativ väg.</p></div><div class="verktyg"><a class="chip r" href="https://www.equator-network.org/reporting-guidelines/synthesis-without-meta-analysis-swim-in-systematic-reviews-reporting-guideline/" target="_blank" rel="noopener">SWiM</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12" target="_blank" rel="noopener">Cochrane Handbook kap. 12</a><a class="chip m" href="https://doi.org/10.1002/jrsm.1458" target="_blank" rel="noopener">Effektriktningsfigur</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10" target="_blank" rel="noopener">Alternativ: kap. 10</a><a class="chip p" href="https://cran.r-project.org/package=metafor" target="_blank" rel="noopener">Alternativ: R metafor</a><a class="chip p" href="https://cran.r-project.org/package=meta" target="_blank" rel="noopener">Alternativ: R meta</a></div></div>
+<div class="steg"><div class="num" style="background:#e8590c">13</div><div><a class="titel" href="#steg-13">Evidensens tillförlitlighet</a><p class="vad">Per utfall, alla studier tillsammans: hög, måttlig, låg eller mycket låg. RoB 2 är en av fem domäner.</p><span class="tva">2 personer</span> </div><div class="verktyg"><a class="chip b" href="https://book.gradepro.org" target="_blank" rel="noopener">GRADE</a><a class="chip m" href="https://doi.org/10.1136/ebmed-2017-110668" target="_blank" rel="noopener">Murad m.fl. 2017 (utan metaanalys)</a><a class="chip m" href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14" target="_blank" rel="noopener">Cochrane Handbook kap. 14</a><a class="chip p" href="https://www.gradepro.org" target="_blank" rel="noopener">GRADEpro</a></div></div>
+</div>
+<div class="fas"><h2 style="background:#7048e8">E. Rapportering och slutkontroll</h2></div>
+<div class="steglista" style="border-color:#7048e8">
+<div class="steg"><div class="num" style="background:#7048e8">14</div><div><a class="titel" href="#steg-14">Skriv rapporten</a><p class="vad">Alla 27 punkter i checklistan, flödesdiagram, söksträngar i bilaga, avvikelser från protokollet.</p></div><div class="verktyg"><a class="chip r" href="https://www.prisma-statement.org/prisma-2020" target="_blank" rel="noopener">PRISMA 2020</a><a class="chip r" href="https://www.prisma-statement.org/prisma-2020-checklist" target="_blank" rel="noopener">PRISMA 2020-checklistan</a><a class="chip r" href="https://www.prisma-statement.org/prisma-search" target="_blank" rel="noopener">PRISMA-S</a><a class="chip r" href="https://www.equator-network.org/reporting-guidelines/synthesis-without-meta-analysis-swim-in-systematic-reviews-reporting-guideline/" target="_blank" rel="noopener">SWiM</a><a class="chip p" href="https://estech.shinyapps.io/prisma_flowdiagram/" target="_blank" rel="noopener">PRISMA2020-appen</a></div></div>
+<div class="steg"><div class="num" style="background:#7048e8">15</div><div><a class="titel" href="#steg-15">Redovisa AI och arkivera</a><p class="vad">Verktyg, version, till vad och hur det kontrollerades. Lägg underlaget på OSF.</p></div><div class="verktyg"><a class="chip r" href="https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai" target="_blank" rel="noopener">APA:s AI-policy</a><a class="chip r" href="https://doi.org/10.1002/14651858.ED000178" target="_blank" rel="noopener">Cochrane m.fl.: AI-ställningstagande 2025</a><a class="chip r" href="https://www.prisma-statement.org/extensions" target="_blank" rel="noopener">PRISMA: tillägg under arbete</a><a class="chip p" href="https://osf.io" target="_blank" rel="noopener">OSF</a></div></div>
+<div class="steg"><div class="num" style="background:#7048e8">16</div><div><a class="titel" href="#steg-16">Slutkontroll (frivillig)</a><p class="vad">Gå igenom det egna manuset med de verktyg en granskare skulle använda.</p></div><div class="verktyg"><a class="chip g" href="https://amstar.ca" target="_blank" rel="noopener">AMSTAR 2</a><a class="chip g" href="https://www.bristol.ac.uk/population-health-sciences/projects/robis/" target="_blank" rel="noopener">ROBIS</a></div></div>
+</div>
+</div>
+<h2 id="om-manualen">Om manualen</h2>
+<p>Manualen beskriver steg för steg hur man gör en systematisk översikt av randomiserade kontrollerade studier (RCT:er), från fråga till färdig rapport. Den följer Cochrane Handbook och rapporteras enligt PRISMA 2020. Syntesen görs enligt SWiM (syntes utan metaanalys). Metaanalys beskrivs som ett alternativ i steg 12B.</p>
+<p>Varje steg anger vad som ska göras och med vilket verktyg, vilken riktlinje som styr steget och vad som ska sparas. De rutor som börjar med <strong>Ert fall</strong> visar hur steget görs i masteruppsatsen om ledarträning (psykologprogrammet, Umeå universitet, två författare). Den som gör en annan översikt kan hoppa över rutorna.</p>
+<p><strong>Grundregler för hela arbetet</strong></p>
+<ol type="1">
+<li><strong>Planera allt före sökningen.</strong> Fråga, kriterier och analysplan skrivs i ett protokoll och registreras innan screeningen börjar. Ändringar efteråt är tillåtna men ska motiveras och redovisas i rapporten (PRISMA 2020, punkt 24c).</li>
+<li><strong>Två personer bedömer oberoende av varandra.</strong> Screening, fulltextbedömning, dataextraktion och riskbedömning görs av två personer var för sig. Därefter jämför man och löser oenigheter genom diskussion, och vid behov avgör en tredje person (handledaren).</li>
+<li><strong>Allt dokumenteras när det görs.</strong> Söksträngar, datum, antal träffar, beslut och skäl sparas löpande. Det man inte skrev ned går inte att rapportera.</li>
+<li><strong>Studien är enheten, inte artikeln.</strong> En RCT kan vara rapporterad i flera artiklar, och en artikel kan rapportera flera studier. PRISMA 2020 kräver att man räknar både rapporter och studier.</li>
+</ol>
+<h2 id="innehåll">Innehåll</h2>
+<ul>
+<li>Del A, planering: steg 1 till 4</li>
+<li>Del B, sökning och urval: steg 5 till 8</li>
+<li>Del C, data och kvalitet: steg 9 till 11</li>
+<li>Del D, syntes och evidensstyrka: steg 12 och 13</li>
+<li>Del E, rapportering och slutkontroll: steg 14 till 16</li>
+<li>Bilaga 1: tidsplan. Bilaga 2: alla verktyg med förklaring och länk. Bilaga 3: referenser.</li>
+</ul>
+<h2 id="grunddokument-att-ladda-ned-innan-arbetet-börjar">Grunddokument att ladda ned innan arbetet börjar</h2>
+<div class="tabell"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dokument</th>
+<th>Används till</th>
+<th>Var</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRISMA 2020, checklista och flödesdiagram (Page m.fl. 2021a)</td>
+<td>Rapporteringen, steg 14</td>
+<td>https://www.prisma-statement.org/prisma-2020</td>
+</tr>
+<tr>
+<td>PRISMA 2020 Explanation and Elaboration (Page m.fl. 2021b)</td>
+<td>Vad varje punkt i checklistan kräver, med exempel</td>
+<td>doi 10.1136/bmj.n160</td>
+</tr>
+<tr>
+<td>PRISMA-P 2015, checklista (Moher m.fl. 2015) och förklaring (Shamseer m.fl. 2015)</td>
+<td>Protokollet, steg 3</td>
+<td>doi 10.1186/2046-4053-4-1 och 10.1136/bmj.g7647</td>
+</tr>
+<tr>
+<td>PRISMA-S (Rethlefsen m.fl. 2021)</td>
+<td>Redovisningen av sökningen, steg 5 och 14</td>
+<td>doi 10.1186/s13643-020-01542-z</td>
+</tr>
+<tr>
+<td>PRESS 2015 (McGowan m.fl. 2016)</td>
+<td>Granskning av söksträngen, steg 4</td>
+<td>doi 10.1016/j.jclinepi.2016.01.021</td>
+</tr>
+<tr>
+<td>Cochrane Handbook for Systematic Reviews of Interventions, version 6.5</td>
+<td>Metoden i varje steg</td>
+<td>https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current</td>
+</tr>
+<tr>
+<td>RoB 2, vägledning och mallar (Sterne m.fl. 2019)</td>
+<td>Risk för bias, steg 10</td>
+<td>https://www.riskofbias.info/welcome/rob-2-0-tool/current-version-of-rob-2</td>
+</tr>
+<tr>
+<td>SWiM (Campbell m.fl. 2020)</td>
+<td>Syntes utan metaanalys, steg 12A</td>
+<td>doi 10.1136/bmj.l6890</td>
+</tr>
+<tr>
+<td>GRADE Book</td>
+<td>Evidensstyrka, steg 13</td>
+<td>https://book.gradepro.org</td>
+</tr>
+<tr>
+<td>TIDieR (Hoffmann m.fl. 2014)</td>
+<td>Beskrivning av interventioner, steg 9</td>
+<td>doi 10.1136/bmj.g1687</td>
+</tr>
+<tr>
+<td>AMSTAR 2 (Shea m.fl. 2017)</td>
+<td>Granska andras översikter (steg 1) och den egna (steg 16)</td>
+<td>doi 10.1136/bmj.j4008, https://amstar.ca</td>
+</tr>
+<tr>
+<td>ROBIS (Whiting m.fl. 2016)</td>
+<td>Risk för bias i en översikt, steg 1 och 16</td>
+<td>doi 10.1016/j.jclinepi.2015.06.005, https://www.bristol.ac.uk/population-health-sciences/projects/robis/</td>
+</tr>
+</tbody>
+</table></div>
+<p>De kapitel i Cochrane Handbook (version 6.5) som manualen hänvisar till:</p>
+<div class="tabell"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Innehåll</th>
+<th>Steg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 (med teknisk bilaga 4.S1)</td>
+<td>Söka och välja studier</td>
+<td>4 till 8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Samla in data</td>
+<td>9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Välja effektmått och beräkna effekter</td>
+<td>11</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Risk för bias i en randomiserad studie (RoB 2)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Analysera data och göra metaanalyser</td>
+<td>12B</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Syntes och presentation med andra metoder än metaanalys</td>
+<td>12A</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Risk för bias på grund av saknade resultat (rapporteringsbias)</td>
+<td>12B, 13</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Summary of findings-tabeller och evidensstyrka (GRADE)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Varianter av randomiserade studier (klusterrandomiserade och crossover)</td>
+<td>10, 11</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="del-a-planering">Del A: planering</h1>
+<h2 id="steg-1">Steg 1. Formulera frågan och kontrollera att den inte redan är besvarad</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Skriv frågan i PICOS-form:
+<ul>
+<li><strong>P</strong>opulation: vilka deltagare.</li>
+<li><strong>I</strong>ntervention: vad som prövas.</li>
+<li><strong>C</strong>omparison (jämförelse): vad interventionen jämförs med (ingen åtgärd, väntelista, annan intervention).</li>
+<li><strong>O</strong>utcomes (utfall): vad som mäts, och vem som mäter det.</li>
+<li><strong>S</strong>tudy design: här randomiserade kontrollerade studier.</li>
+</ul></li>
+<li>Välj ett fåtal primära utfall, högst tre. Övriga blir sekundära. Det är de primära utfallen som får evidensgradering och som ska stå i sammanfattningen.</li>
+<li>Sök efter befintliga och pågående översikter med samma fråga:
+<ul>
+<li>PROSPERO: https://www.crd.york.ac.uk/PROSPERO/</li>
+<li>OSF Registries: https://osf.io/registries</li>
+<li>Cochrane Library (Cochrane-översikter): via UB:s databaslista</li>
+<li>En snabb sökning i PsycInfo och Web of Science med översiktsord (review, meta-analysis) i titeln</li>
+</ul></li>
+<li>Bedöm de närmaste översikterna med AMSTAR 2 eller ROBIS (se steg 16). Då vet ni om en befintlig översikt är tillförlitlig nog att bygga på, eller om bristerna i den är ett skäl att göra en ny.</li>
+<li>Finns en nyligen publicerad och tillförlitlig översikt med samma fråga, ändra frågan (annan population, nyare tidsperiod, annat utfall) eller motivera varför en ny översikt behövs.</li>
+</ol>
+<p><strong>Spara:</strong> frågan i PICOS-form, listan över närliggande översikter med vad de inte besvarar.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> P: ledare med formellt personalansvar i arbetslivet. I: ledarträning, inklusive coaching. C: ingen träning, väntelista eller annan intervention. O: ledarbeteende skattat av andra än ledaren, medarbetarutfall och organisationsutfall. S: RCT:er publicerade 2015 och senare (efter Lacerenza m.fl. 2017:s sökning). Kontrollen av närliggande översikter är redan gjord (beslutsunderlaget 2026-11-19 och sökningen efter konkurrerande översikter 2026-11-26). Öppen fråga: om minst 3 månaders uppföljning är krav eller bara redovisas.</p>
+</blockquote>
+<h2 id="steg-2">Steg 2. Skriv inklusions- och exklusionskriterier</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Skriv ett kriterium för varje PICOS-del, plus för publikationstyp, språk och tidsperiod.</li>
+<li>Skriv under varje kriterium <strong>exempel som räknas</strong> och <strong>exempel som inte räknas</strong>. Gränsfallen är det svåra. Exempel: räknas ett ledarprogram där bara hälften av deltagarna har personalansvar?</li>
+<li>Ge varje exklusionsskäl en kod och en prioritetsordning, till exempel E1 fel design, E2 fel population, E3 fel intervention, E4 fel utfall, E5 fel publikationstyp. I fulltextsteget anges bara det första skälet i ordningen som gäller, så att räkningen i flödesdiagrammet blir entydig.</li>
+<li>Bestäm en regel för tveksamma fall i titel- och abstraktsteget: <strong>hellre ta med än utesluta.</strong> Tveksamma poster går vidare till fulltext.</li>
+<li>Bestäm hur ni hanterar:
+<ul>
+<li>konferensabstrakt och avhandlingar (grå litteratur)</li>
+<li>studier på andra språk än svenska och engelska</li>
+<li>studier som bara finns i ett studieregister med resultat men inte publicerats</li>
+<li>klusterrandomiserade studier (randomiserar grupper, till exempel arbetsplatser)</li>
+<li>studier med flera interventionsarmar</li>
+</ul></li>
+<li>Pröva kriterierna på 20 till 30 poster, gärna kända relevanta och kända irrelevanta. Båda författarna bedömer var för sig. Där ni är oeniga är kriteriet otydligt: skriv om det och ge det ett nytt versionsnummer.</li>
+</ol>
+<p><strong>Spara:</strong> kriteriedokumentet med versionsnummer och datum.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Att avgöra (BACKLOG): vilka som räknas som ledare, tidens nollpunkt för uppföljningen, vilka jämförelser som godtas, om opublicerat material ingår, språk. Lacerenza 2017 och Kuehnl m.fl. 2019 (Cochrane) visar hur liknande översikter har avgränsat. Utfall som bara ledaren själv skattar exkluderas eller redovisas separat: bestäm vilket.</p>
+</blockquote>
+<h2 id="steg-3">Steg 3. Skriv protokollet och registrera det</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Skriv protokollet efter PRISMA-P 2015 (17 punkter). Det ska innehålla bakgrund, fråga, kriterier, informationskällor, en fullständig söksträng för minst en databas, hur urval och dataextraktion går till, hur risk för bias bedöms (RoB 2), syntesmetod (SWiM eller metaanalys), hur heterogenitet undersöks, och hur evidensstyrkan bedöms (GRADE).</li>
+<li>Skriv analysplanen så konkret att någon annan skulle kunna följa den: hur studier grupperas, vilket effektmått som används, vilka utfall som är primära, vilket resultat som väljs när en studie rapporterar flera.</li>
+<li>Registrera protokollet <strong>innan screeningen börjar</strong>, eller senast innan dataextraktionen börjar:
+<ul>
+<li><strong>PROSPERO</strong> (https://www.crd.york.ac.uk/PROSPERO/). En ny plattform infördes i mars 2025. PROSPERO tar emot masteruppsatser som kommer att göras offentliga, men inte översikter som görs enbart som övning eller där en hel klass gör samma översikt. Registreringen måste göras innan dataextraktionen börjar. Granskningen kan ta tid, så skicka in tidigt.</li>
+<li><strong>OSF Registries</strong> (https://osf.io/registries) som alternativ eller komplement, med mallen Generalized Systematic Review Registration (van den Akker m.fl. 2023). OSF publicerar direkt.</li>
+</ul></li>
+<li>Lägg protokollet med datum i en egen mapp. Varje senare ändring förs in i en ändringslogg med datum och skäl.</li>
+</ol>
+<p><strong>Spara:</strong> protokollet, registreringsnumret (CRD-nummer eller OSF-DOI), ändringsloggen.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Kursens projektplan (Modul 1, 2 till 3 sidor, kursens rubriker) är inte protokollet. Skriv projektplanen först och protokollet efter, och låt handledaren godkänna båda. Under kursens etikrubriker blir svaret i en litteraturöversikt att inga forskningspersoner deltar och inga personuppgifter samlas in. Men reflektionen ska ändå skrivas: data från publicerade studier, författarkontakter och lagring av PDF:er.</p>
+</blockquote>
+<h2 id="steg-4">Steg 4. Bygg söksträngen</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Dela frågan i block.</strong> Normalt ett block för populationen eller interventionen och ett för designen (RCT). Utfallsblock undviks, eftersom utfall ofta inte nämns i titel och abstrakt. Inom ett block kombineras synonymer med OR, och blocken kombineras med AND.</li>
+<li><strong>Samla sökord</strong> ur:
+<ul>
+<li>titlar, abstrakt och nyckelord i 5 till 10 kända relevanta studier</li>
+<li>närliggande översikters söksträngar (ofta i bilagor)</li>
+<li>databasens ämnesordlista (APA Thesaurus i PsycInfo, MeSH i PubMed)</li>
+</ul></li>
+<li><strong>Kombinera ämnesord och fritext.</strong> Ämnesord fångar indexerade poster, fritext fångar nya och felindexerade poster. Använd trunkering (<code>manag*</code>) och närhetsoperatorer (<code>NEAR/3</code> i Web of Science, <code>N3</code> i EBSCO).</li>
+<li><strong>Lägg till ett RCT-filter.</strong> Utgå från ett publicerat filter i stället för att hitta på ett eget:
+<ul>
+<li>Cochrane Highly Sensitive Search Strategy för PubMed och Ovid MEDLINE: Cochrane Handbook, teknisk bilaga till kapitel 4, avsnitt 3.6.1 (version 6.5, september 2024).</li>
+<li>För PsycInfo finns inget Cochrane-filter. ISSG Search Filter Resource listar filter från Canada’s Drug Agency för PsycInfo på EBSCO och Ovid (uppdaterade 2023 och 2024): https://sites.google.com/a/york.ac.uk/issg-search-filters-resource/home/rcts. Ange att filtret är anpassat.</li>
+</ul></li>
+<li><strong>Testa återfinningen.</strong> Gör en testmängd med 10 till 30 RCT:er som säkert ska med (ur närliggande översikter). Kör strängen och räkna hur många av testmängden den hittar. Saknas någon, ta reda på varför (ord som saknas, databasen indexerar inte tidskriften) och justera. Redovisa andelen i protokollet eller i rapporten.</li>
+<li><strong>Låt någon utomstående granska strängen enligt PRESS 2015.</strong> PRESS (McGowan m.fl. 2016) är en checklista för att granska en söksträng innan den körs. Granskaren är helst en bibliotekarie som är van vid systematiska sökningar, eftersom fel i strängen är svåra att upptäcka för den som skrivit den och inte syns i resultatet. Checklistan har sex punkter: översättningen av frågan till block, booleska operatorer och närhetsoperatorer, ämnesord, fritextord, stavning, syntax och radnummer, samt begränsningar och filter.
+<ul>
+<li>Granskningen är inget krav, men PRISMA-S (punkt 14) kräver att man redovisar om strängen granskades och av vem. Har ingen granskning gjorts ska det stå i rapporten.</li>
+<li>På Umeå UB bokar studenter handledning hos en bibliotekarie på https://tutoring.ub.umu.se/. Skicka strängen och PRESS-checklistan i förväg.</li>
+<li>Går det inte att få en bibliotekarie: låt handledaren eller en annan student granska med PRESS-checklistan, och redovisa vem som gjorde det.</li>
+</ul></li>
+<li><strong>Översätt strängen till varje databas.</strong> Syntaxen skiljer sig mellan databaser. Polyglot Search Translator (TERA, gratis, https://tera-tools.com/polyglot) hjälper till med översättningen, men kontrollera varje översättning för hand. Ämnesord måste bytas mot databasens egna.</li>
+</ol>
+<p><strong>Spara:</strong> varje databas sträng i exakt den form den kördes, testmängden och återfinningsresultatet, PRESS-granskningen.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Strängen för Web of Science är klar (1 635 träffar 2026-11-27). Återfinningstestet mot referenserna i Phillipson m.fl. 2025 visade två möjliga luckor: “head nurse” och “managers” utan träningsord intill. Testmängden ska byggas ur Kuehnl 2019, Gayed 2018 och Dannheim. Strängen ska översättas till PsycInfo (EBSCO) och Business Source Ultimate (EBSCO). UB har inte Business Source Premier.</p>
+</blockquote>
+<hr />
+<h1 id="del-b-sökning-och-urval">Del B: sökning och urval</h1>
+<h2 id="steg-5">Steg 5. Sök i alla källor och dokumentera</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Databaser.</strong> För psykologiska interventioner är detta en rimlig miniminivå:
+<ul>
+<li>APA PsycInfo (EBSCO via UB)</li>
+<li>Web of Science Core Collection</li>
+<li>Scopus</li>
+<li>Cochrane CENTRAL (Cochrane Library), som samlar RCT:er</li>
+<li>ämnesdatabaser för området, till exempel Business Source Ultimate (EBSCO) för arbetsliv och ERIC för utbildning</li>
+</ul></li>
+<li><strong>Studieregister</strong> (för pågående och opublicerade studier):
+<ul>
+<li>ClinicalTrials.gov: https://clinicaltrials.gov/</li>
+<li>WHO ICTRP: https://trialsearch.who.int/ (vissa register importeras med fördröjning)</li>
+<li>ISRCTN: https://www.isrctn.com/</li>
+</ul></li>
+<li><strong>Grå litteratur:</strong>
+<ul>
+<li>ProQuest Dissertations &amp; Theses Global (via UB)</li>
+<li>PsyArXiv: https://psyarxiv.org/</li>
+<li>OSF Preprints: https://osf.io/preprints/</li>
+</ul></li>
+<li><strong>Citeringssökning</strong> (efter screeningen, på de inkluderade studierna och på närliggande översikter):
+<ul>
+<li>bakåt: referenslistorna</li>
+<li>framåt: vilka som citerar studien</li>
+<li>Citationchaser gör båda på en gång (gratis, https://estech.shinyapps.io/citationchaser, Haddaway m.fl. 2022). Verktyget uppdateras sällan. Fungerar det inte, använd Web of Science eller Scopus “Cited by”.</li>
+</ul></li>
+<li><strong>Kontakta författare</strong> till inkluderade studier om saknade data och om andra studier de känner till (valfritt, men redovisas om det görs).</li>
+<li><strong>Dokumentera varje sökning enligt PRISMA-S</strong> (16 punkter): databas och plattform, datum, den fullständiga strängen, begränsningar, antal träffar. Exportera alla träffar i RIS-format med abstrakt.</li>
+<li><strong>Uppdatera sökningen</strong> om det går mer än 6 till 12 månader mellan sökning och färdig rapport. Ange det sista sökdatumet i rapporten.</li>
+</ol>
+<p><strong>Spara:</strong> sökloggen (tabell: källa, plattform, datum, sträng, antal), alla exportfiler i originalskick.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Web of Science är exporterad och grovsorterad (165 kandidater). Det är en förgallring och ersätter inte screeningen: alla 1 635 poster ska screenas på riktigt i Rayyan. Kvar att söka: PsycInfo, Business Source Ultimate, Scopus och CENTRAL, studieregistren, ProQuest-avhandlingar och citeringssökningen.</p>
+</blockquote>
+<h2 id="steg-6">Steg 6. Ta bort dubbletter</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Importera alla exportfiler till <strong>Zotero</strong> (kursens referenshanterare). Zotero hittar dubbletter på titel, DOI och ISBN, med kontroll av år och författare (https://www.zotero.org/support/duplicate_detection). Zotero varnar också för tillbakadragna artiklar via Retraction Watch om posten har DOI eller PMID.</li>
+<li>Alternativ eller kontroll: <strong>Deduplicator</strong> i TERA (gratis, https://tera-tools.com/deduplicator, utvärderad av Forbes m.fl. 2024) eller dubblettsökningen i Rayyan.</li>
+<li>Slå ihop dubbletter för hand när verktyget är osäkert. Två artiklar om samma studie är inte dubbletter. De slås ihop först i steg 8.</li>
+<li>Anteckna antal poster före och efter dubblettrensningen. De talen behövs i flödesdiagrammet.</li>
+</ol>
+<p><strong>Spara:</strong> antal före och efter, den rensade filen (RIS) som importeras till Rayyan.</p>
+<h2 id="steg-7">Steg 7. Screena titlar och abstrakt</h2>
+<p><strong>Verktyg: Rayyan</strong> (https://www.rayyan.ai, Ouzzani m.fl. 2016). Gratisplanen ger 3 aktiva översikter och 2 granskare. Blindläget, där ingen ser den andras beslut, är påslaget som standard. UB håller kurs i Rayyan för studenter och anställda: https://www.umu.se/en/library/about-the-library/workshops-and-lectures/make-systematic-reviews-easier-with-rayyan/</p>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Skapa översikten i Rayyan och bjud in den andra granskaren. Kontrollera att blindläget är på.</li>
+<li>Lägg in kriterierna och exklusionskoderna (E1 till E5) som etiketter.</li>
+<li><strong>Pilotomgång:</strong> båda screenar samma 50 till 100 poster var för sig. Jämför och diskutera varje oenighet. Förtydliga kriterierna om det behövs (ny version).</li>
+<li><strong>Hela screeningen:</strong> båda screenar alla poster oberoende av varandra. Välj inkludera, exkludera eller kanske. Vid tvekan: kanske.</li>
+<li><strong>Stäng av blindläget</strong> när båda är klara. Gå igenom varje oenighet tillsammans. Kan ni inte enas, avgör handledaren. Allt som inte är tydligt exkluderat går till fulltext.</li>
+<li><strong>Mät överensstämmelsen</strong> med Cohens kappa, beräknad på beslutet före diskussionen (McHugh 2012). Redovisa kappa och antal oenigheter i rapporten.</li>
+</ol>
+<p><strong>Spara:</strong> exporten ur Rayyan med båda granskarnas beslut, kappa, antal exkluderade i detta steg.</p>
+<h2 id="steg-8">Steg 8. Bedöm fulltexterna</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Hämta fulltext för varje post som gick vidare. Använd UB, öppen tillgång och fjärrlån. Kontakta författaren om texten inte går att få. Anteckna de poster vars fulltext inte gick att få (de redovisas som “reports not retrieved”).</li>
+<li>Ladda upp PDF:erna i Rayyans fulltextläge eller bedöm i ett delat kalkylark.</li>
+<li>Båda bedömer varje fulltext oberoende av varandra mot kriterierna.</li>
+<li>För varje exkluderad rapport anges <strong>ett</strong> skäl, det första i prioritetsordningen (steg 2).</li>
+<li>Lös oenigheter som i steg 7.</li>
+<li><strong>Koppla ihop rapporter med studier.</strong> Flera artiklar, konferensabstrakt och registerposter om samma RCT blir en studie. Välj en huvudrapport och lista de övriga som sekundära. Kontrollera författare, land, antal deltagare och registernummer.</li>
+<li><strong>Kontrollera att ingen inkluderad artikel är tillbakadragen</strong> (Zotero varnar, men sök också på Retraction Watch-markeringen i databasen).</li>
+<li>Gör en lista över exkluderade fulltexter med skäl. Närmast relevanta exkluderade studier ska nämnas i rapporten (PRISMA 2020, punkt 16b).</li>
+</ol>
+<p><strong>Spara:</strong> tabell över alla bedömda fulltexter (rapport, studie-ID, beslut, skäl), listan över ej hämtade, kopplingen mellan rapporter och studier.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Spara alla PDF:er i en gemensam mapp, namngivna “Författare År Titel.pdf”. Kontrollera att artikeln inte redan finns innan ni laddar ned den, och att filen verkligen innehåller den artikel som namnet anger.</p>
+</blockquote>
+<hr />
+<h1 id="del-c-data-och-kvalitet">Del C: data och kvalitet</h1>
+<h2 id="steg-9">Steg 9. Extrahera data</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Bygg ett extraktionsformulär</strong> i ett delat kalkylark (Excel eller Google Sheets), med en rad per studie och utfall. Utgå från checklistan i Cochrane Handbook kapitel 5. Formuläret ska minst innehålla:
+<ul>
+<li>studie-ID, rapporter, land, miljö, finansiering, intressekonflikter, registernummer</li>
+<li>design: individ- eller klusterrandomiserad, antal armar, randomiseringsenhet</li>
+<li>deltagare: antal randomiserade och analyserade per arm, ålder, kön, yrkesroll</li>
+<li>intervention och jämförelse beskrivna med <strong>TIDieR</strong> (12 punkter): namn, varför, material, procedur, vem som ger den, hur, var, när och hur mycket, anpassning, ändringar, följsamhet planerad och faktisk</li>
+<li>utfall: namn, mätinstrument, vem som skattar, tidpunkter</li>
+<li>resultat per arm och tidpunkt: medelvärde, standardavvikelse och n, eller justerad effekt med konfidensintervall, eller t-, F- och p-värden</li>
+<li>analysmetod (intention to treat eller per protokoll), hur bortfall hanterades</li>
+</ul></li>
+<li><strong>Använd fasta svarsalternativ</strong> där det går (rullistor), så att data blir jämförbara.</li>
+<li><strong>Pilottesta formuläret</strong> på 2 till 3 studier. Båda extraherar och jämför.</li>
+<li><strong>Extrahera dubbelt.</strong> Helst extraherar båda allt oberoende av varandra. Om tiden inte räcker: en extraherar och den andra kontrollerar varje värde mot artikeln. Redovisa vilket ni gjorde.</li>
+<li><strong>Saknade data.</strong> Mejla författaren en gång och påminn en gång efter två veckor. Läs av värden ur figurer med WebPlotDigitizer (https://automeris.io/) och ange att värdena är avlästa.</li>
+<li><strong>Utfall vid flera tidpunkter eller med flera mått:</strong> följ beslutsreglerna i protokollet (steg 3). Det minskar risken att man väljer det resultat som ser bäst ut.</li>
+</ol>
+<p><strong>Spara:</strong> extraktionsfilen, mejlen till författare och svaren.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Lägg till fält för uppföljningstid efter avslutad träning (i veckor), utfallsnivå (ledarbeteende, medarbetare, organisation) och vem som skattar (ledaren själv, medarbetare, chef, objektivt mått). Interventionstyp kodas enligt typerna i Word-sammanfattningens avsnitt 8. BACKLOG föreslår formatet i mronkko/claude-academic-research: slutna värden och test av PRISMA-räkningen.</p>
+</blockquote>
+<h2 id="steg-10">Steg 10. Bedöm risken för bias med RoB 2</h2>
+<p><strong>Verktyg:</strong> RoB 2 (Sterne m.fl. 2019; Cochrane Handbook kapitel 8). Vägledning och mall: https://www.riskofbias.info/welcome/rob-2-0-tool/current-version-of-rob-2. Använd versionen för klusterrandomiserade studier när randomiseringen gäller grupper (version november 2020, reviderad mars 2021).</p>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Läs hela vägledningen</strong> (dokumentet från 2019-08-22) före första bedömningen. Gör en övningsbedömning tillsammans på en studie.</li>
+<li><strong>Bestäm vad som bedöms.</strong> RoB 2 bedömer ett <strong>resultat</strong>, inte en hel studie. Bedöm de resultat som ingår i syntesen för de primära utfallen.</li>
+<li><strong>Bestäm effekten av intresse</strong>, oftast effekten av att bli tilldelad interventionen (intention to treat). Det påverkar domän 2.</li>
+<li><strong>Svara på signalfrågorna</strong> i de fem domänerna med Ja, Troligen ja, Troligen nej, Nej eller Ingen information:
+<ol type="1">
+<li>randomiseringsprocessen (för klusterstudier tillkommer 1b: när deltagarna identifierades och rekryterades i förhållande till randomiseringen)</li>
+<li>avvikelser från avsedd intervention</li>
+<li>saknade utfallsdata</li>
+<li>mätning av utfallet</li>
+<li>val av rapporterat resultat</li>
+</ol></li>
+<li><strong>Låt algoritmen ge domänbedömningen</strong>: låg risk, vissa farhågor eller hög risk. Avvik från algoritmen bara med skriftlig motivering.</li>
+<li><strong>Sammanvägd bedömning per resultat</strong>: hög risk om någon domän är hög, eller om flera domäner har vissa farhågor som tillsammans väger tungt.</li>
+<li><strong>Båda bedömer oberoende</strong> och jämför sedan. Skriv ett citat ur artikeln som stöd för varje svar.</li>
+<li><strong>Visualisera</strong> med robvis (https://mcguinlu.shinyapps.io/robvis/): en trafikljusfigur per studie och en sammanfattande stapelfigur. Excel-mallen och robvis får inte längre support från utvecklarna men fungerar.</li>
+</ol>
+<p><strong>Spara:</strong> RoB 2-bedömningarna med citat, figurerna.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> I ledarträningsstudier randomiseras ofta ledare medan utfallen mäts hos medarbetarna. Det är en klusterdesign: använd klusterversionen av RoB 2. Domän 4 blir ofta kritisk, eftersom medarbetare som skattar sin chef vet om chefen har gått kursen.</p>
+</blockquote>
+<h2 id="steg-11">Steg 11. Beräkna effektmått</h2>
+<p>Även i en syntes utan metaanalys ska effekterna uttryckas i ett gemensamt mått när det går (SWiM, punkt 2). Det gör det möjligt att jämföra studier.</p>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Välj effektmått</strong> (Cochrane Handbook kapitel 6):
+<ul>
+<li>kontinuerliga utfall med olika skalor: standardiserad medelvärdesskillnad, Hedges g</li>
+<li>samma skala i alla studier: medelvärdesskillnad</li>
+<li>dikotoma utfall: riskkvot eller oddskvot</li>
+</ul></li>
+<li><strong>Beräkna g</strong> ur medelvärden, standardavvikelser och n. Om de saknas, ur t, F, p eller konfidensintervall. Verktyg: Campbell Collaborations effektstorleksräknare (Wilson, https://www.campbellcollaboration.org/calculator/) eller R-paketet <code>esc</code>. Ange beräkningsväg per studie.</li>
+<li><strong>Ange riktning</strong> så att positivt alltid betyder samma sak (till exempel till interventionens fördel). Vänd tecknet på skalor där lågt är bättre.</li>
+<li><strong>Korrigera klusterstudier</strong> som analyserats som om individer randomiserats. Designeffekten är 1 + (M − 1) × ICC, där M är genomsnittlig klusterstorlek och ICC intraklasskorrelationen. Dela n med designeffekten (Cochrane Handbook kapitel 23). Hämta ICC ur studien eller ur liknande studier och ange källan.</li>
+<li><strong>Studier med flera armar:</strong> slå ihop relevanta armar eller dela kontrollgruppen, så att samma deltagare inte räknas två gånger (kapitel 23).</li>
+</ol>
+<p><strong>Spara:</strong> beräkningsfilen med alla indata, formler och källa för varje ICC.</p>
+<hr />
+<h1 id="del-d-syntes-och-evidensstyrka">Del D: syntes och evidensstyrka</h1>
+<h2 id="steg-12">Steg 12A. Syntes utan metaanalys enligt SWiM (huvudväg)</h2>
+<p>SWiM (Campbell m.fl. 2020) är en rapporteringsriktlinje med nio punkter. Metoden står i Cochrane Handbook kapitel 12. Varje punkt nedan ska beskrivas i metoddelen och följas i resultatdelen.</p>
+<p><strong>Gör så här, punkt för punkt</strong></p>
+<ol type="1">
+<li><strong>Gruppera studierna</strong> efter jämförelse och utfall, till exempel interventionstyp × utfallsnivå. Grupperingen ska vara bestämd i protokollet. Motivera den.</li>
+<li><strong>Standardiserat mått:</strong> ange vilket effektmått som används och hur det beräknades (steg 11).</li>
+<li><strong>Syntesmetod:</strong> välj den mest informativa metod som data tillåter.
+<ul>
+<li>Om de flesta studier har en effektstorlek: redovisa median och spridning (minsta och största värde, kvartiler) av g per grupp.</li>
+<li>Om bara riktningen är känd: <strong>röstning efter effektens riktning</strong>, alltså antal studier till interventionens fördel och till kontrollgruppens fördel, med teckentest (Cochrane Handbook avsnitt 12.2).</li>
+<li><strong>Räkna aldrig statistiskt signifikanta resultat</strong> (röstning efter p-värde). Metoden är missvisande och avråds i Cochrane Handbook.</li>
+</ul></li>
+<li><strong>Prioritering av resultat:</strong> om en studie har flera resultat för samma utfall, ange regeln för vilket som används (till exempel primärt utfall enligt registreringen, längsta uppföljning).</li>
+<li><strong>Heterogenitet:</strong> beskriv hur skillnader mellan studier undersöks, till exempel genom att dela upp tabellerna efter interventionstyp eller uppföljningstid. Ange att detta är beskrivande.</li>
+<li><strong>Evidensstyrka:</strong> beskriv hur GRADE används (steg 13).</li>
+<li><strong>Presentation:</strong> tabeller med en rad per studie, sorterade efter grupp, och en effektriktningsfigur (effect direction plot, Boon och Thomson 2021) eller ett harvest plot. Ange risken för bias i varje rad.</li>
+<li><strong>Resultat:</strong> för varje grupp, skriv antal studier och deltagare, effektriktningen, storleken där den är känd, risken för bias och evidensstyrkan. Texten ska kunna spåras till tabellerna.</li>
+<li><strong>Begränsningar i syntesen:</strong> till exempel att röstning inte väger in studiestorlek.</li>
+</ol>
+<blockquote>
+<p><strong>Ert fall.</strong> Beslutat 2026-12-04: ingen metaanalys, SWiM. Gruppering: interventionstyp (typerna i Word-sammanfattningens avsnitt 8) × utfallsnivå (ledarbeteende, medarbetare, organisation). Uppföljningstid redovisas för varje studie och används för att dela upp tabellerna.</p>
+</blockquote>
+<h2 id="steg-12B">Steg 12B. Metaanalys (alternativ väg)</h2>
+<p>Välj metaanalys när minst två, helst fler, studier är tillräckligt lika i population, intervention, jämförelse och utfall, och har användbara effektdata. Metoden står i Cochrane Handbook kapitel 10.</p>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Modell:</strong> slumpeffektsmodell (random effects) när studierna skiljer sig åt, vilket nästan alltid är fallet för psykologiska interventioner. Skatta τ² med REML. Använd Hartung-Knapp-Sidik-Jonkman-justerat konfidensintervall, som ger säkrare täckning när studierna är få (IntHout m.fl. 2014).</li>
+<li><strong>Heterogenitet:</strong> redovisa τ², I² och ett <strong>prediktionsintervall</strong> (det intervall där effekten i en ny studie förväntas hamna). I² ensamt säger inte hur stor spridningen är.</li>
+<li><strong>Subgruppsanalyser och metaregression</strong> endast för förhandsbestämda moderatorer, och bara när det finns tillräckligt många studier per grupp.</li>
+<li><strong>Känslighetsanalyser:</strong> till exempel utan studier med hög risk för bias, och med olika ICC-värden för klusterstudierna.</li>
+<li><strong>Beroende effekter:</strong> när samma studie bidrar med flera effekter, välj en per studie enligt regeln i protokollet, eller använd en flernivåmodell.</li>
+<li><strong>Rapporteringsbias:</strong> trattdiagram och Eggers test bara när det finns minst 10 studier (Cochrane Handbook kapitel 13). Jämför också registrerade och publicerade utfall.</li>
+<li><strong>Programvara:</strong> R med <code>metafor</code> (Viechtbauer 2010) eller <code>meta</code> (Balduzzi m.fl. 2019). Båda är gratis. RevMan kräver betald prenumeration för översikter som inte är Cochrane-översikter (studentpris 80 pund per år plus moms).</li>
+<li><strong>Forest plot</strong> för varje metaanalys.</li>
+</ol>
+<h2 id="steg-13">Steg 13. Bedöm evidensstyrkan med GRADE</h2>
+<p><strong>Verktyg:</strong> GRADE Book (https://book.gradepro.org), som ersätter den äldre GRADE Handbook, och GRADEpro GDT (https://www.gradepro.org, gratis för upp till 3 personer och 25 frågor). Cochrane Handbook kapitel 14.</p>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Bedöm varje <strong>primärt utfall</strong> för varje jämförelse.</li>
+<li>Evidens från RCT:er <strong>börjar på hög</strong> tillförlitlighet.</li>
+<li><strong>Sänk ett eller två steg</strong> för var och en av fem domäner:
+<ul>
+<li>risk för bias (från RoB 2)</li>
+<li>inkonsekvens (studierna visar olika riktning eller storlek)</li>
+<li>indirekthet (population, intervention eller utfall avviker från frågan)</li>
+<li>brist på precision (få deltagare, brett intervall)</li>
+<li>publiceringsbias</li>
+</ul></li>
+<li>Resultatet blir <strong>hög, måttlig, låg eller mycket låg</strong> tillförlitlighet.</li>
+<li><strong>Utan metaanalys</strong> finns ingen sammanvägd effektskattning. Bedöm domänerna utifrån spridningen av effekterna, antal deltagare och effektriktningen enligt Murad m.fl. 2017. Motivera varje sänkning i en fotnot.</li>
+<li>Båda bedömer oberoende och jämför sedan.</li>
+<li>Gör en <strong>Summary of findings-tabell</strong> i GRADEpro: utfall, antal studier och deltagare, effekt (eller beskrivning), tillförlitlighet, motivering.</li>
+<li>Formulera slutsatserna efter tillförlitligheten. Till exempel: “Ledarträning förbättrar troligen …” (måttlig), “kan förbättra …” (låg), “Vi vet inte om …” (mycket låg).</li>
+</ol>
+<p><strong>Spara:</strong> GRADE-bedömningarna med motiveringar, Summary of findings-tabellen.</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Kuehnl m.fl. 2019 (Cochrane) är ett bra exempel på GRADE i samma ämne. Där bedömdes evidensen som mycket låg till måttlig.</p>
+</blockquote>
+<hr />
+<h1 id="del-e-rapportering-och-slutkontroll">Del E: rapportering och slutkontroll</h1>
+<h2 id="steg-14">Steg 14. Skriv rapporten enligt PRISMA 2020</h2>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li><strong>Fyll i PRISMA 2020-checklistan</strong> (27 punkter) och ange för varje punkt var i texten den besvaras (sidnummer eller avsnitt). Bifoga checklistan.</li>
+<li><strong>Abstraktet</strong> följer PRISMA 2020:s checklista för abstrakt (12 punkter).</li>
+<li><strong>Flödesdiagrammet:</strong> använd PRISMA 2020-mallen (https://www.prisma-statement.org/prisma-2020-flow-diagram) eller gör det i PRISMA2020-appen (https://estech.shinyapps.io/prisma_flowdiagram/, Haddaway m.fl. 2022). Rutorna:
+<ul>
+<li>identifierade poster per källa (databaser och register, och andra metoder för sig)</li>
+<li>borttagna före screening (dubbletter)</li>
+<li>screenade och exkluderade</li>
+<li>eftersökta och ej hämtade rapporter</li>
+<li>bedömda i fulltext och exkluderade per skäl</li>
+<li>inkluderade <strong>studier</strong> och inkluderade <strong>rapporter</strong></li>
+</ul>
+Kontrollera att varje ruta går ihop: in = ut + exkluderade.</li>
+<li><strong>Metoddelen</strong> följer protokollet och redovisar varje avvikelse med skäl (punkt 24c).</li>
+<li><strong>Söksträngarna</strong> för alla databaser redovisas i sin helhet i en bilaga (PRISMA-S).</li>
+<li><strong>Tabeller:</strong>
+<ul>
+<li>studiernas egenskaper</li>
+<li>risk för bias per resultat (robvis-figur)</li>
+<li>resultat per grupp</li>
+<li>Summary of findings</li>
+</ul></li>
+<li><strong>Diskussionen</strong> tar upp evidensens begränsningar, översiktens begränsningar (till exempel språk, en granskare för extraktion) och vad resultaten betyder.</li>
+<li><strong>Övrigt som PRISMA kräver:</strong> registreringsnummer, finansiering, intressekonflikter, var data, analyskod och extraktionsformulär finns (lägg dem på OSF).</li>
+</ol>
+<h2 id="steg-15">Steg 15. Redovisa AI-användning och arkivera</h2>
+<ol type="1">
+<li><strong>AI-användning.</strong> Tre källor styr:
+<ul>
+<li><strong>APA Journals policy on generative AI</strong> (https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai, uppdaterad augusti 2025). AI-användning ska redovisas där den är relevant, oftast i inledningen eller metoddelen, och AI kan inte vara författare. Författarna ansvarar för allt AI har bidragit med och ska kontrollera uppgifter mot originalkällorna. Prompter ska sparas, och AI:ns svar ska sparas ifall någon frågar efter dem. APA:s tabell anger var olika användning redovisas, till exempel AI som tar fram litteraturlistor (inledningen, med prompter, sökord och verktyg), kod eller analys (metoddelen, med verktyg och antal omgångar) och språkgranskning (författarnoten). Konfidentiellt material får inte matas in i öppna AI-verktyg. APA Style visar hur AI-verktyg anges i referenslistan (https://apastyle.apa.org/blog/cite-generative-ai-references).</li>
+<li><strong>Ställningstagandet från Cochrane, Campbell, JBI och CEE</strong> (Flemyng m.fl. 2025). Författarna är ansvariga, AI används under mänsklig kontroll, och varje AI-verktyg som fattar eller föreslår bedömningar ska redovisas öppet och motiveras.</li>
+<li><strong>PRISMA.</strong> På PRISMA:s webbplats (https://www.prisma-statement.org/extensions) står en uppdatering av PRISMA 2020 med vägledning om AI-verktyg i översiktsarbetet under rubriken “Extensions under development” (protokoll: doi 10.5281/zenodo.23327740). Den är inte publicerad i december 2026. Kontrollera sidan innan rapporten skrivs, och följ uppdateringen om den har kommit. PRISMA-trAIce (Holst m.fl. 2025) är ett förslag från en annan grupp, inte en officiell PRISMA-riktlinje.</li>
+</ul>
+Redovisa därför i metoddelen vilket verktyg och vilken version ni använde, till vad, och hur resultatet kontrollerades. Bifoga prompterna eller AI-loggen. Manualen rekommenderar att AI inte fattar inklusionsbeslut eller riskbedömningar. Ingen av riktlinjerna förbjuder det, men standarden i Cochrane Handbook är två oberoende mänskliga granskare. Den som låter AI ersätta en granskare behöver visa att det inte försämrar metoden, och det kräver en egen validering.</li>
+<li><strong>Arkivera</strong> protokoll, söklogg, exportfiler, screeningbeslut, extraktionsfil, RoB 2- och GRADE-bedömningar på OSF eller i ett eget arkiv, och länka från rapporten.</li>
+</ol>
+<blockquote>
+<p><strong>Ert fall.</strong> AI används som bollplank när söksträngen utvecklas. Den slutliga strängen bestämmer ni själva, och den körs i Web of Science och PsycInfo. AI söker alltså inte fram studier och fattar inga urvalsbeslut. Det redovisas i metoddelen under sökningen: verktyg, version, att AI föreslog sökord och syntax, och att strängen sedan prövades med testmängden och PRESS. Kursens AI-regel finns bara som bild på kursens startsida. Be handledaren bekräfta skriftligt att AI-stödd utveckling av söksträngar är okej (BACKLOG). AI-loggen byggs med <code>verktyg/ai_logg.py</code> och kan bifogas.</p>
+</blockquote>
+<h2 id="steg-16">Steg 16. Granska den egna översikten med AMSTAR 2 och ROBIS</h2>
+<p>AMSTAR 2 och ROBIS är verktyg för att bedöma <strong>färdiga</strong> systematiska översikter, inte för att genomföra en. De används när någon granskar en översikt: i en paraplyöversikt, i riktlinjearbete, av en examinator eller opponent. Därför hör de hemma på två ställen i arbetet: när ni bedömer andras översikter (steg 1) och som slutkontroll av er egen.</p>
+<ul>
+<li><strong>AMSTAR 2</strong> (Shea m.fl. 2017) har 16 punkter för översikter av randomiserade och icke-randomiserade studier. Sju av dem räknas som kritiska:
+<ul>
+<li>protokoll registrerat innan arbetet började (punkt 2)</li>
+<li>tillräckligt omfattande sökning (punkt 4)</li>
+<li>motiverade exkluderingar av enskilda studier (punkt 7)</li>
+<li>bedömning av risk för bias i de inkluderade studierna (punkt 9)</li>
+<li>lämpliga metoder för metaanalys (punkt 11)</li>
+<li>risk för bias beaktad när resultaten tolkas (punkt 13)</li>
+<li>publiceringsbias undersökt (punkt 15)</li>
+</ul>
+Resultatet är en sammanfattande bedömning av tillförlitligheten: hög, måttlig, låg eller kritiskt låg. Punkterna 11 och 15 gäller bara översikter med metaanalys. Checklistan finns som bilaga till artikeln och på https://amstar.ca.</li>
+<li><strong>ROBIS</strong> (Whiting m.fl. 2016) bedömer risken för bias i en översikt i tre faser:
+<ol type="1">
+<li>relevans (valfri)</li>
+<li>fyra domäner: kriterier för urval av studier, identifiering och urval av studier, datainsamling och bedömning av studierna, samt syntes och resultat</li>
+<li>en sammanfattande bedömning</li>
+</ol>
+Mallar finns på https://www.bristol.ac.uk/population-health-sciences/projects/robis/.</li>
+</ul>
+<p><strong>Gör så här</strong></p>
+<ol type="1">
+<li>Gå igenom AMSTAR 2 punkt för punkt mot ert manus innan det lämnas in. Varje punkt ska kunna besvaras med Ja utifrån texten. En kritisk punkt som får Nej betyder att översikten bedöms som låg eller kritiskt låg, oavsett resultaten.</li>
+<li>Använd ROBIS fas 2 som en andra kontroll av urval, extraktion och syntes.</li>
+<li>Rätta bristerna i metoden om det går, annars i texten. Det som inte går att rätta tas upp som begränsning i diskussionen.</li>
+</ol>
+<p>Steg 1 till 15 är upplagda så att AMSTAR 2:s kritiska punkter blir uppfyllda: protokollet (steg 3), sökningen (steg 4 och 5), listan över exkluderade fulltexter (steg 8), RoB 2 (steg 10), och att risken för bias vägs in i syntesen och i GRADE (steg 12 och 13).</p>
+<blockquote>
+<p><strong>Ert fall.</strong> Bedöm de närmaste översikterna (Lacerenza 2017, Kuehnl 2019, Gayed 2018, Dannheim 2021) med AMSTAR 2 i bakgrunden eller diskussionen. Det visar vad er översikt tillför utöver dem. Lacerenza 2017 tar med studier utan kontrollgrupp, vilket ska framgå av bedömningen.</p>
+</blockquote>
+<hr />
+<h1 id="bilaga-1-tidsplan-för-två-personer">Bilaga 1: tidsplan för två personer</h1>
+<p>Uppskattning för cirka 2 000 poster efter dubblettrensning och 30 till 60 inkluderade studier. Justera efter verkliga tal efter steg 6.</p>
+<div class="tabell"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fas</th>
+<th>Steg</th>
+<th>Ungefärlig tid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fråga, kriterier, protokoll, registrering</td>
+<td>1 till 3</td>
+<td>2 till 3 veckor</td>
+</tr>
+<tr>
+<td>Söksträng, testmängd, PRESS, sökningar</td>
+<td>4 till 6</td>
+<td>2 till 3 veckor</td>
+</tr>
+<tr>
+<td>Titel- och abstraktscreening (dubbel)</td>
+<td>7</td>
+<td>2 till 3 veckor</td>
+</tr>
+<tr>
+<td>Fulltexter (dubbel)</td>
+<td>8</td>
+<td>2 till 4 veckor</td>
+</tr>
+<tr>
+<td>Extraktion och RoB 2 (dubbel)</td>
+<td>9 till 11</td>
+<td>3 till 5 veckor</td>
+</tr>
+<tr>
+<td>Syntes, GRADE, rapport</td>
+<td>12 till 15</td>
+<td>4 till 6 veckor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Registreringen i PROSPERO kan ta tid. Börja söka medan ni väntar, men screena inte förrän protokollet är registrerat eller åtminstone inskickat.</p>
+<h1 id="bilaga-2-alla-verktyg-i-flödesschemat">Bilaga 2: alla verktyg i flödesschemat</h1>
+<p>Typ: <strong>Metod</strong> säger hur man gör. <strong>Program</strong> är där man gör det. <strong>Bedömning</strong> gäller studierna och evidensen. <strong>Rapportering</strong> säger vad som ska stå i texten. <strong>Granskning</strong> gäller färdiga översikter. Databaserna nås inloggad via UB:s databaslista: <a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">search.ub.umu.se</a>.</p>
+<div class="tabell"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Verktyg</th>
+<th>Typ</th>
+<th>Steg</th>
+<th>Vad det är</th>
+<th>Länk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PROSPERO</td>
+<td>Program</td>
+<td>1, 3</td>
+<td>Internationellt register för protokoll till systematiska översikter. Sök där efter pågående översikter och registrera er egen. Gratis.</td>
+<td><a href="https://www.crd.york.ac.uk/PROSPERO/" target="_blank" rel="noopener">crd.york.ac.uk/PROSPERO</a></td>
+</tr>
+<tr>
+<td>OSF Registries</td>
+<td>Program</td>
+<td>1, 3, 15</td>
+<td>Öppet register och arkiv. Alternativ till PROSPERO, publicerar direkt. Använd mallen Generalized Systematic Review Registration. Gratis.</td>
+<td><a href="https://osf.io/registries" target="_blank" rel="noopener">osf.io/registries</a></td>
+</tr>
+<tr>
+<td>Cochrane Library</td>
+<td>Program</td>
+<td>1, 5</td>
+<td>Cochranes översikter och CENTRAL, den största samlingen av RCT:er. Via UB.</td>
+<td><a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">UB:s databaslista</a></td>
+</tr>
+<tr>
+<td>AMSTAR 2</td>
+<td>Granskning</td>
+<td>1, 16</td>
+<td>Checklista med 16 punkter för att bedöma hur tillförlitlig en färdig översikt är.</td>
+<td><a href="https://amstar.ca" target="_blank" rel="noopener">amstar.ca</a></td>
+</tr>
+<tr>
+<td>ROBIS</td>
+<td>Granskning</td>
+<td>1, 16</td>
+<td>Bedömer risken för bias i en färdig översikt, i fyra domäner.</td>
+<td><a href="https://www.bristol.ac.uk/population-health-sciences/projects/robis/" target="_blank" rel="noopener">bristol.ac.uk/…/robis</a></td>
+</tr>
+<tr>
+<td>Cochrane Handbook</td>
+<td>Metod</td>
+<td>Alla</td>
+<td>Standardverket för hur man gör en systematisk översikt av interventioner, version 6.5. Gratis att läsa.</td>
+<td><a href="https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current" target="_blank" rel="noopener">cochrane.org/…/handbook</a></td>
+</tr>
+<tr>
+<td>PRISMA-P 2015</td>
+<td>Rapportering</td>
+<td>3</td>
+<td>Checklista med 17 punkter för vad protokollet ska innehålla.</td>
+<td><a href="https://www.prisma-statement.org/protocols" target="_blank" rel="noopener">prisma-statement.org/protocols</a></td>
+</tr>
+<tr>
+<td>ISSG:s filter för RCT:er</td>
+<td>Metod</td>
+<td>4</td>
+<td>Samling av testade sökfilter som avgränsar en sökning till randomiserade studier, även för PsycInfo.</td>
+<td><a href="https://sites.google.com/a/york.ac.uk/issg-search-filters-resource/home/rcts" target="_blank" rel="noopener">ISSG Search Filters Resource</a></td>
+</tr>
+<tr>
+<td>Polyglot (TERA)</td>
+<td>Program</td>
+<td>4</td>
+<td>Översätter en söksträng mellan databasernas syntax. Kontrollera alltid resultatet. Gratis.</td>
+<td><a href="https://tera-tools.com/polyglot" target="_blank" rel="noopener">tera-tools.com/polyglot</a></td>
+</tr>
+<tr>
+<td>PRESS 2015</td>
+<td>Bedömning</td>
+<td>4</td>
+<td>Checklista med sex punkter för att låta någon annan granska söksträngen innan den körs.</td>
+<td><a href="https://doi.org/10.1016/j.jclinepi.2016.01.021" target="_blank" rel="noopener">doi 10.1016/j.jclinepi.2016.01.021</a></td>
+</tr>
+<tr>
+<td>Bibliotekarie på Umeå UB</td>
+<td>Program</td>
+<td>4</td>
+<td>Boka handledning i informationssökning, till exempel en PRESS-granskning av söksträngen.</td>
+<td><a href="https://tutoring.ub.umu.se/" target="_blank" rel="noopener">tutoring.ub.umu.se</a></td>
+</tr>
+<tr>
+<td>APA:s AI-policy</td>
+<td>Rapportering</td>
+<td>4, 15</td>
+<td>APA:s regler för hur AI-användning redovisas: var i texten, vad som ska sparas, att AI inte kan vara författare.</td>
+<td><a href="https://www.apa.org/pubs/journals/resources/publishing-tips/policy-generative-ai" target="_blank" rel="noopener">apa.org/…/policy-generative-ai</a></td>
+</tr>
+<tr>
+<td>APA PsycInfo</td>
+<td>Program</td>
+<td>5</td>
+<td>Den viktigaste databasen för psykologisk forskning (EBSCO). Via UB.</td>
+<td><a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">UB:s databaslista</a></td>
+</tr>
+<tr>
+<td>Web of Science</td>
+<td>Program</td>
+<td>5</td>
+<td>Tvärvetenskaplig databas med citeringsdata. Via UB.</td>
+<td><a href="https://www.webofscience.com" target="_blank" rel="noopener">webofscience.com</a></td>
+</tr>
+<tr>
+<td>Business Source Ultimate</td>
+<td>Program</td>
+<td>5</td>
+<td>Databas för ekonomi, ledarskap och arbetsliv (EBSCO). Via UB.</td>
+<td><a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">UB:s databaslista</a></td>
+</tr>
+<tr>
+<td>Scopus</td>
+<td>Program</td>
+<td>5</td>
+<td>Stor tvärvetenskaplig databas, kompletterar Web of Science. Via UB.</td>
+<td><a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">UB:s databaslista</a></td>
+</tr>
+<tr>
+<td>ClinicalTrials.gov</td>
+<td>Program</td>
+<td>5</td>
+<td>Register över planerade och pågående studier. Hittar opublicerade studier och studiernas ursprungliga planer.</td>
+<td><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">clinicaltrials.gov</a></td>
+</tr>
+<tr>
+<td>WHO ICTRP</td>
+<td>Program</td>
+<td>5</td>
+<td>WHO:s sökportal som söker i studieregister från hela världen.</td>
+<td><a href="https://trialsearch.who.int/" target="_blank" rel="noopener">trialsearch.who.int</a></td>
+</tr>
+<tr>
+<td>ProQuest Dissertations &amp; Theses</td>
+<td>Program</td>
+<td>5</td>
+<td>Doktorsavhandlingar och andra uppsatser, en viktig källa till grå litteratur. Via UB.</td>
+<td><a href="https://search.ub.umu.se/discovery/dbsearch?vid=46UMEA_INST:UmUB&amp;lang=sv" target="_blank" rel="noopener">UB:s databaslista</a></td>
+</tr>
+<tr>
+<td>Citationchaser</td>
+<td>Program</td>
+<td>5</td>
+<td>Hämtar på en gång alla referenser i, och alla artiklar som citerar, de studier ni har tagit med. Gratis.</td>
+<td><a href="https://estech.shinyapps.io/citationchaser" target="_blank" rel="noopener">estech.shinyapps.io/citationchaser</a></td>
+</tr>
+<tr>
+<td>PRISMA-S</td>
+<td>Rapportering</td>
+<td>5, 14</td>
+<td>Checklista med 16 punkter för hur sökningen redovisas.</td>
+<td><a href="https://www.prisma-statement.org/prisma-search" target="_blank" rel="noopener">prisma-statement.org/prisma-search</a></td>
+</tr>
+<tr>
+<td>Zotero</td>
+<td>Program</td>
+<td>6, 8</td>
+<td>Referenshanterare (kursens val). Hittar dubbletter och varnar för tillbakadragna artiklar. Gratis.</td>
+<td><a href="https://www.zotero.org" target="_blank" rel="noopener">zotero.org</a></td>
+</tr>
+<tr>
+<td>Deduplicator (TERA)</td>
+<td>Program</td>
+<td>6</td>
+<td>Hittar dubbletter mellan exportfiler från olika databaser. Gratis.</td>
+<td><a href="https://tera-tools.com/deduplicator" target="_blank" rel="noopener">tera-tools.com/deduplicator</a></td>
+</tr>
+<tr>
+<td>Rayyan</td>
+<td>Program</td>
+<td>6, 7, 8</td>
+<td>Webbprogram för screening där två granskare arbetar blint. Gratisplanen räcker: 3 översikter och 2 granskare. UB håller kurs.</td>
+<td><a href="https://www.rayyan.ai" target="_blank" rel="noopener">rayyan.ai</a></td>
+</tr>
+<tr>
+<td>Cohens kappa</td>
+<td>Metod</td>
+<td>7</td>
+<td>Mått på hur samstämmiga två granskare är, med hänsyn till slumpen. Redovisas efter screeningen.</td>
+<td><a href="https://doi.org/10.11613/BM.2012.031" target="_blank" rel="noopener">McHugh 2012</a></td>
+</tr>
+<tr>
+<td>PRISMA 2020</td>
+<td>Rapportering</td>
+<td>8, 14</td>
+<td>Checklista med 27 punkter för vad rapporten ska innehålla, plus mallen för flödesdiagrammet.</td>
+<td><a href="https://www.prisma-statement.org/prisma-2020" target="_blank" rel="noopener">prisma-statement.org/prisma-2020</a></td>
+</tr>
+<tr>
+<td>Extraktionsformulär i Excel</td>
+<td>Program</td>
+<td>9</td>
+<td>Ert eget formulär med en rad per studie och utfall, med rullistor för fasta svar. Bygg det efter Cochrane Handbook kapitel 5.</td>
+<td>(eget)</td>
+</tr>
+<tr>
+<td>TIDieR</td>
+<td>Rapportering</td>
+<td>9</td>
+<td>Checklista med 12 punkter för att beskriva en intervention: vad, vem, hur, var, när och hur mycket.</td>
+<td><a href="https://www.equator-network.org/reporting-guidelines/tidier/" target="_blank" rel="noopener">equator-network.org/…/tidier</a></td>
+</tr>
+<tr>
+<td>WebPlotDigitizer</td>
+<td>Program</td>
+<td>9</td>
+<td>Läser av siffror ur diagram när en artikel bara redovisar resultaten i en figur.</td>
+<td><a href="https://automeris.io/" target="_blank" rel="noopener">automeris.io</a></td>
+</tr>
+<tr>
+<td>RoB 2</td>
+<td>Bedömning</td>
+<td>10</td>
+<td>Cochranes verktyg för risk för bias i randomiserade studier, fem områden per resultat. Med mallar och vägledning.</td>
+<td><a href="https://www.riskofbias.info/welcome/rob-2-0-tool/current-version-of-rob-2" target="_blank" rel="noopener">riskofbias.info</a></td>
+</tr>
+<tr>
+<td>RoB 2 för klusterrandomiserade studier</td>
+<td>Bedömning</td>
+<td>10</td>
+<td>Versionen för studier där grupper lottas, till exempel ledare med sina medarbetare.</td>
+<td><a href="https://www.riskofbias.info/welcome/rob-2-0-tool/rob-2-for-cluster-randomized-trials" target="_blank" rel="noopener">riskofbias.info, kluster</a></td>
+</tr>
+<tr>
+<td>robvis</td>
+<td>Program</td>
+<td>10</td>
+<td>Gör figurer av RoB 2-bedömningarna: trafikljus per studie och sammanfattande staplar. Gratis.</td>
+<td><a href="https://mcguinlu.shinyapps.io/robvis/" target="_blank" rel="noopener">mcguinlu.shinyapps.io/robvis</a></td>
+</tr>
+<tr>
+<td>Campbells effektstorleksräknare</td>
+<td>Program</td>
+<td>11</td>
+<td>Räknar ut effektstorlekar (till exempel Hedges g) ur medelvärden, t-värden, p-värden med mera. Gratis.</td>
+<td><a href="https://www.campbellcollaboration.org/calculator/" target="_blank" rel="noopener">campbellcollaboration.org/calculator</a></td>
+</tr>
+<tr>
+<td>esc (R-paket)</td>
+<td>Program</td>
+<td>11</td>
+<td>Samma beräkningar som räknaren, i R. Gratis.</td>
+<td><a href="https://cran.r-project.org/package=esc" target="_blank" rel="noopener">CRAN: esc</a></td>
+</tr>
+<tr>
+<td>SWiM</td>
+<td>Rapportering</td>
+<td>12, 14</td>
+<td>Riktlinje med nio punkter för hur en syntes utan metaanalys görs och redovisas.</td>
+<td><a href="https://www.equator-network.org/reporting-guidelines/synthesis-without-meta-analysis-swim-in-systematic-reviews-reporting-guideline/" target="_blank" rel="noopener">equator-network.org/…/swim</a></td>
+</tr>
+<tr>
+<td>Effektriktningsfigur</td>
+<td>Metod</td>
+<td>12</td>
+<td>Figur som visar åt vilket håll varje studies effekt pekar, per utfall (Boon och Thomson 2021).</td>
+<td><a href="https://doi.org/10.1002/jrsm.1458" target="_blank" rel="noopener">doi 10.1002/jrsm.1458</a></td>
+</tr>
+<tr>
+<td>metafor och meta (R-paket)</td>
+<td>Program</td>
+<td>12B</td>
+<td>För metaanalys, om ni väljer den vägen. Gratis.</td>
+<td><a href="https://cran.r-project.org/package=metafor" target="_blank" rel="noopener">CRAN: metafor</a>, <a href="https://cran.r-project.org/package=meta" target="_blank" rel="noopener">CRAN: meta</a></td>
+</tr>
+<tr>
+<td>RevMan</td>
+<td>Program</td>
+<td>12B</td>
+<td>Cochranes program för metaanalys. Kostar 80 pund per år för studenter, därför rekommenderas R.</td>
+<td><a href="https://subscribe.cochrane.org/info/pricing" target="_blank" rel="noopener">subscribe.cochrane.org</a></td>
+</tr>
+<tr>
+<td>GRADE</td>
+<td>Bedömning</td>
+<td>13</td>
+<td>Metoden för att bedöma hur tillförlitlig evidensen är för varje utfall: hög, måttlig, låg eller mycket låg.</td>
+<td><a href="https://book.gradepro.org" target="_blank" rel="noopener">book.gradepro.org</a></td>
+</tr>
+<tr>
+<td>Murad m.fl. 2017</td>
+<td>Metod</td>
+<td>13</td>
+<td>Hur GRADE används när det inte finns någon sammanvägd effekt, alltså utan metaanalys.</td>
+<td><a href="https://doi.org/10.1136/ebmed-2017-110668" target="_blank" rel="noopener">doi 10.1136/ebmed-2017-110668</a></td>
+</tr>
+<tr>
+<td>GRADEpro</td>
+<td>Program</td>
+<td>13</td>
+<td>Webbprogram för GRADE-bedömningar och Summary of findings-tabeller. Gratis för upp till 3 personer.</td>
+<td><a href="https://www.gradepro.org" target="_blank" rel="noopener">gradepro.org</a></td>
+</tr>
+<tr>
+<td>PRISMA2020-appen</td>
+<td>Program</td>
+<td>14</td>
+<td>Gör flödesdiagrammet enligt PRISMA 2020 från era siffror. Gratis.</td>
+<td><a href="https://estech.shinyapps.io/prisma_flowdiagram/" target="_blank" rel="noopener">estech.shinyapps.io/prisma_flowdiagram</a></td>
+</tr>
+<tr>
+<td>Cochranes m.fl. ställningstagande om AI</td>
+<td>Rapportering</td>
+<td>15</td>
+<td>Cochrane, Campbell, JBI och CEE 2025: hur AI får användas i översikter och hur det redovisas.</td>
+<td><a href="https://doi.org/10.1002/14651858.ED000178" target="_blank" rel="noopener">doi 10.1002/14651858.ED000178</a></td>
+</tr>
+<tr>
+<td>OSF</td>
+<td>Program</td>
+<td>15</td>
+<td>Arkiv för protokoll, söklogg, extraktionsfil och bedömningar, så att andra kan granska underlaget. Gratis.</td>
+<td><a href="https://osf.io" target="_blank" rel="noopener">osf.io</a></td>
+</tr>
+<tr>
+<td>Covidence</td>
+<td>Program</td>
+<td>7 till 10</td>
+<td>Alternativ till Rayyan som samlar screening, extraktion och RoB i ett program. Kräver licens, och ingen UmU-licens hittades 2026-12-07.</td>
+<td><a href="https://www.covidence.org" target="_blank" rel="noopener">covidence.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="bilaga-3-referenser">Bilaga 3: referenser</h1>
+<ul>
+<li>Balduzzi S, Rücker G, Schwarzer G. How to perform a meta-analysis with R: a practical tutorial. <em>Evidence-Based Mental Health</em>. 2019;22(4):153–160. doi:10.1136/ebmental-2019-300117</li>
+<li>Boon MH, Thomson H. The effect direction plot revisited: application of the 2019 Cochrane Handbook guidance on alternative synthesis methods. <em>Research Synthesis Methods</em>. 2021;12(1):29–33. doi:10.1002/jrsm.1458</li>
+<li>Campbell M, McKenzie JE, Sowden A, m.fl. Synthesis without meta-analysis (SWiM) in systematic reviews: reporting guideline. <em>BMJ</em>. 2020;368:l6890. doi:10.1136/bmj.l6890</li>
+<li>Flemyng E, m.fl. Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025. <em>Cochrane Database of Systematic Reviews</em>. 2025;ED000178. doi:10.1002/14651858.ED000178</li>
+<li>Forbes C, Greenwood H, Carter M, Clark J. Automation of duplicate record detection for systematic reviews: Deduplicator. <em>Systematic Reviews</em>. 2024;13:206. doi:10.1186/s13643-024-02619-9</li>
+<li>Haddaway NR, Grainger MJ, Gray CT. Citationchaser: a tool for transparent and efficient forward and backward citation chasing in systematic searching. <em>Research Synthesis Methods</em>. 2022;13(4):533–545. doi:10.1002/jrsm.1563</li>
+<li>Haddaway NR, Page MJ, Pritchard CC, McGuinness LA. PRISMA2020: an R package and Shiny app for producing PRISMA 2020-compliant flow diagrams. <em>Campbell Systematic Reviews</em>. 2022;18(2):e1230. doi:10.1002/cl2.1230</li>
+<li>Higgins JPT, Thomas J, Chandler J, m.fl. (red.). <em>Cochrane Handbook for Systematic Reviews of Interventions</em>, version 6.5 (uppdaterad augusti 2024; kapitel 4 i version 6.5.1, mars 2025). Cochrane. https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current</li>
+<li>Hoffmann TC, Glasziou PP, Boutron I, m.fl. Better reporting of interventions: template for intervention description and replication (TIDieR) checklist and guide. <em>BMJ</em>. 2014;348:g1687. doi:10.1136/bmj.g1687</li>
+<li>Holst D, Moenck K, Koch J, m.fl. Transparent reporting of AI in systematic literature reviews: development of the PRISMA-trAIce checklist. <em>JMIR AI</em>. 2025;4:e80247. doi:10.2196/80247</li>
+<li>IntHout J, Ioannidis JPA, Borm GF. The Hartung-Knapp-Sidik-Jonkman method for random effects meta-analysis is straightforward and considerably outperforms the standard DerSimonian-Laird method. <em>BMC Medical Research Methodology</em>. 2014;14:25. doi:10.1186/1471-2288-14-25</li>
+<li>McGowan J, Sampson M, Salzwedel DM, m.fl. PRESS Peer Review of Electronic Search Strategies: 2015 guideline statement. <em>Journal of Clinical Epidemiology</em>. 2016;75:40–46. doi:10.1016/j.jclinepi.2016.01.021</li>
+<li>McGuinness LA, Higgins JPT. Risk-of-bias VISualization (robvis): an R package and Shiny web app for visualizing risk-of-bias assessments. <em>Research Synthesis Methods</em>. 2021;12(1):55–61. doi:10.1002/jrsm.1411</li>
+<li>McHugh ML. Interrater reliability: the kappa statistic. <em>Biochemia Medica</em>. 2012;22(3):276–282. doi:10.11613/BM.2012.031</li>
+<li>Moher D, Shamseer L, Clarke M, m.fl. Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015 statement. <em>Systematic Reviews</em>. 2015;4:1. doi:10.1186/2046-4053-4-1</li>
+<li>Murad MH, Mustafa RA, Schünemann HJ, m.fl. Rating the certainty in evidence in the absence of a single estimate of effect. <em>Evidence-Based Medicine</em>. 2017;22(3):85–87. doi:10.1136/ebmed-2017-110668</li>
+<li>Ouzzani M, Hammady H, Fedorowicz Z, Elmagarmid A. Rayyan: a web and mobile app for systematic reviews. <em>Systematic Reviews</em>. 2016;5:210. doi:10.1186/s13643-016-0384-4</li>
+<li>Page MJ, McKenzie JE, Bossuyt PM, m.fl. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <em>BMJ</em>. 2021a;372:n71. doi:10.1136/bmj.n71</li>
+<li>Page MJ, Moher D, Bossuyt PM, m.fl. PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systematic reviews. <em>BMJ</em>. 2021b;372:n160. doi:10.1136/bmj.n160</li>
+<li>Rethlefsen ML, Kirtley S, Waffenschmidt S, m.fl. PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. <em>Systematic Reviews</em>. 2021;10:39. doi:10.1186/s13643-020-01542-z</li>
+<li>Shamseer L, Moher D, Clarke M, m.fl. Preferred reporting items for systematic review and meta-analysis protocols (PRISMA-P) 2015: elaboration and explanation. <em>BMJ</em>. 2015;349:g7647. doi:10.1136/bmj.g7647</li>
+<li>Shea BJ, Reeves BC, Wells G, m.fl. AMSTAR 2: a critical appraisal tool for systematic reviews that include randomised or non-randomised studies of healthcare interventions, or both. <em>BMJ</em>. 2017;358:j4008. doi:10.1136/bmj.j4008</li>
+<li>Sterne JAC, Savović J, Page MJ, m.fl. RoB 2: a revised tool for assessing risk of bias in randomised trials. <em>BMJ</em>. 2019;366:l4898. doi:10.1136/bmj.l4898</li>
+<li>van den Akker OR, Peters G-JY, Bakker CJ, m.fl. Increasing the transparency of systematic reviews: presenting a generalized registration form. <em>Systematic Reviews</em>. 2023;12:170. doi:10.1186/s13643-023-02281-7</li>
+<li>Viechtbauer W. Conducting meta-analyses in R with the metafor package. <em>Journal of Statistical Software</em>. 2010;36(3):1–48. doi:10.18637/jss.v036.i03</li>
+<li>Whiting P, Savović J, Higgins JPT, m.fl. ROBIS: a new tool to assess risk of bias in systematic reviews was developed. <em>Journal of Clinical Epidemiology</em>. 2016;69:225–234. doi:10.1016/j.jclinepi.2015.06.005</li>
+<li>Wilson DB. <em>Practical meta-analysis effect size calculator</em>, version 2023.11.27. Campbell Collaboration. https://www.campbellcollaboration.org/calculator/</li>
+</ul>
+
+  </div>
+</div>
+</main>
+</body>
+</html>

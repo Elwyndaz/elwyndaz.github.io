@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-02
+reviewedAt: 2026-12-07
 ---
 
 # Handoff: orgutveckling.se
@@ -444,3 +444,8 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Godkända förslag: inga att bygga, alla tio förslag för repot i elwyn-dash `docs/proposals.json` är obesvarade. Förslaget om förifyllt ämne och kopieringsknapp byggdes redan 2026-11-24 (`769526c`) och är fortfarande obesvarat.
 - `3971b53`, `e444eac`: mobilmenyn stängs när sidan återställs ur bfcache (bakåt efter ett menyval lämnade menyn öppen över sidan). Bekräftat live före och rättat live efter, se BACKLOG "Funktionspass 2026-12-02". `site.js?v=2026-12-02b` på 17 sidor. BAM-sidan fick bara den nya versionsparametern.
 - Övriga öppna punkter kräver Patrik (beslut, innehåll, inloggning, zonändring) eller är `needs-info`.
+
+
+## Session 2026-12-07: olänkad sida systematisk-oversikt.html (main, startad i `C:\dev\uppsats`) PÅGÅR
+
+- **Scope:** ny fil `systematisk-oversikt.html` och `images/flodesschema-systematisk-oversikt.png`, genererade av `C:/dev/uppsats/verktyg/bygg_manual.py` ur uppsatsrepots metodmanual. `noindex, nofollow`, ingen nav-länk, inte i sitemap, samma mönster som `/forskning/`. Inga andra filer i repot ändras utom CONTEXT och denna sektion.
