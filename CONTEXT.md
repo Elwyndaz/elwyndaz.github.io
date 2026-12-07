@@ -48,6 +48,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   eftersom den riktar sig till en annan läsare (en PTP-handledare) och använder en
   annan e-postadress (`patz.lofgren@gmail.com`, inte `kontakt@`). Den är byggd som
   ett utskrivbart dokument i en spalt med egen print-CSS: sidan **är** dokumentet.
+- **`systematisk-oversikt.html` är genererad i ett annat repo** och står utanför arkitekturen som `cv.html`: `noindex, nofollow`, ingen nav-länk, inte i sitemap, ingen footer (ingen årsbump). Källan är `C:/dev/uppsats/metod/manual-systematisk-oversikt.md` och flödesschemat i `C:/dev/uppsats/verktyg/bygg_manual.py`; kör skriptet där i stället för att redigera filen här. Schemats `.chip` skriver över sajtens `.chip` (filterknappar med `white-space:nowrap`), annars blir sidan för bred på mobil.
 - **Sammansatta sökord skrivs ihop, inte med bindestreck.** `excelutbildning`,
   inte `excel-utbildning`. Svenska är ett sammansättningsspråk och den hopskrivna
   formen är både korrekt och det folk faktiskt söker på. För Google är de två

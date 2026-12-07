@@ -446,6 +446,6 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Övriga öppna punkter kräver Patrik (beslut, innehåll, inloggning, zonändring) eller är `needs-info`.
 
 
-## Session 2026-12-07: olänkad sida systematisk-oversikt.html (main, startad i `C:\dev\uppsats`) PÅGÅR
+## Session 2026-12-07: olänkad sida systematisk-oversikt.html (main, startad i `C:\dev\uppsats`) KLAR
 
-- **Scope:** ny fil `systematisk-oversikt.html` och `images/flodesschema-systematisk-oversikt.png`, genererade av `C:/dev/uppsats/verktyg/bygg_manual.py` ur uppsatsrepots metodmanual. `noindex, nofollow`, ingen nav-länk, inte i sitemap, samma mönster som `/forskning/`. Inga andra filer i repot ändras utom CONTEXT och denna sektion.
+- **Gjort:** `systematisk-oversikt.html`, genererad av `C:/dev/uppsats/verktyg/bygg_manual.py` ur uppsatsrepots `metod/manual-systematisk-oversikt.md`: metodmanual för en systematisk översikt av RCT:er med ett flödesschema överst. Schemats 71 chip är `<details>` som fälls ut med förklaring och en eller flera länkar (118 länkar), stegrubrikerna länkar till avsnitten; ingen JavaScript. `noindex, nofollow`, ingen nav-länk, inte i sitemap, ingen footer, samma mönster som `/forskning/`. `check_csp.py` OK (30 sidor), `check_layout.js` OK (17 sidor x 4 bredder); med alla chip utfällda är sidan 360 px på 375 px skärm (mätt i Chromium). Redigera aldrig sidan här: ändra källan i uppsats och kör skriptet.
