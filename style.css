@@ -8,7 +8,7 @@
   --edge:clamp(20px,4vw,44px);--max:1440px;--t:.18s ease
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px} /* klistrat sidhuvud, 77 px på mobil: ankare och fokus hamnar annars under det */
 body{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.6;color:var(--black);background:var(--papper);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:anywhere}
 /* anywhere, inte break-word: ett långt ord eller en e-postadress ska få brytas även när
    den sätter minsta bredd i ett rutnät. Annars trycker 200 % textzoom ut sidan åt höger. */
