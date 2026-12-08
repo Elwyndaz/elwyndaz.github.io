@@ -78,6 +78,12 @@ Inga öppna backlogpunkter utan `needs-info` gick att bygga utan Patrik (konton,
 - [x] `[P3]` Meta description för lång: `excel-utbildning-umea.html` 167 tecken (snittbetyget 4,8 kapades i sökresultatet), `utbildningar.html` 162. **Gjort 2026-12-08 (`5b33615`):** 147 och 155 tecken; bara "Verksamhetsanpassad" respektive "Alltid" struket, sökorden orörda, `og:`/`twitter:` oförändrade.
 - [ ] `[P3]` `[needs-Patrik]` Artikelns sidoruta heter "{kategori} i praktiken" men knappen "Läs om utbildningen" går till `utbildningar.html`, inte till kurssidan för kategorin. Inte ändrat: länkar från alla BAM-artiklar till `bam-utbildning-umea.html` (kontrollgruppen) och från sex Excelartiklar till Excelsidan rubbar jämförelsen i Excel-hypotesen. Ändra när hypotesen är avläst eller avskriven.
 
+## Nattpass 4, 2026-12-08
+
+Inga agentklara backlogpunkter kvar (allt öppet är `needs-info`, `needs-Patrik`, konton eller zonändringar). Fyndet nedan kommer från en egen headless-körning.
+
+- [x] `[P2]` Ankarlänkar landade under det klistrade sidhuvudet: "Se utbildningar" på startsidan vid 390 px lade rubriken "Utbildningar" på 56 px under ett sidhuvud som slutar på 77 px, och i metodmanualen `systematisk-oversikt.html` hamnade stegrubrikerna (16 länkar från flödesschemat) helt dolda under sidhuvudet i båda bredderna. Samma fel gällde tangentbordsfokus som rullas in i bild. **Gjort 2026-12-08 (`8a1ee20`):** `html{scroll-padding-top:96px}` i `style.css` (samma avstånd som `.ask-box` redan har), `style.css?v=2026-12-08` på 17 sidor; `systematisk-oversikt.html` är genererad i uppsatsrepot och har kvar `?v=2026-11-25`, den får ändringen när den cachade filen gått ut (fyra timmar). **Evidens:** `anchor.js` (playwright-core, `C:\Users\patri\AppData\Local\Temp\aifabriken-lanes\natt4-elwyndaz.github.io\`) klickar varje synlig `#`-länk på åtta sidor vid 390 och 1440 px och mäter målets rubrik mot sidhuvudets underkant: live före FAIL 34 av 36, lokalt bygge efter PASS 36 av 36. `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 30, `check_layout.js` 17 sidor x 4 bredder 0 overflow.
+
 ## Funktionspass 2026-12-02
 
 Godkända förslag: inga. Alla tio förslag för repot i elwyn-dash `docs/proposals.json` saknar svar, så inget av dem är byggt i dag. Öppna backlogpunkter utan `needs-info` som går att bygga och bevisa utan Patrik: en, nedan.

@@ -455,3 +455,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1208n`, gren `natt/2026-12-08` från `84b3dc3`. reviewedAt 2026-12-08.
 - `050de6b`: "Läs vidare" under artiklarna visar samma kategori först (förut alltid de tre senaste, alla Excel). `5b33615`: meta description på Excelsidan 167 till 147 tecken, Utbildningar 162 till 155. Evidens i BACKLOG "Nattpass 2026-12-08".
 - Kvar för Patrik: sidorutans knapp till kategorins kurssida, parkerad för Excel-hypotesens skull (BACKLOG, samma avsnitt).
+
+## Session 2026-12-08: nattpass 4 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1208p`, gren `natt4/2026-12-08` från `64f5740`. reviewedAt 2026-12-08.
+- `8a1ee20`: ankarlänkar ("Se utbildningar" på mobil, stegrubrikerna i `systematisk-oversikt.html`) landade under det klistrade sidhuvudet. `scroll-padding-top:96px` på `html`, `style.css?v=2026-12-08` på 17 sidor. Evidens i BACKLOG "Nattpass 4, 2026-12-08".
+- Kvar i uppsatsrepot: `bygg_manual.py` skriver `style.css?v=2026-11-25`; nästa körning där bör ta det aktuella datumet.
