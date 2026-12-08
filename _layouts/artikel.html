@@ -122,7 +122,9 @@
       <a href="/artiklar/" class="meta">Alla artiklar &rarr;</a>
     </div>
     <div class="kunskap-grid">
-      {% assign related = site.posts | where_exp: "p", "p.url != page.url" %}
+      {% assign same = site.posts | where: "kategori", page.kategori | where_exp: "p", "p.url != page.url" %}
+      {% assign other = site.posts | where_exp: "p", "p.kategori != page.kategori" %}
+      {% assign related = same | concat: other %}
       {% for post in related limit: 3 %}
       <a href="{{ post.url }}" class="kunskap-card">
         <div class="kunskap-tag">Artikel &middot; {{ post.kategori }}</div>
