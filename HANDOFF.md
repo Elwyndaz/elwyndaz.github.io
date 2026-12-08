@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-07
+reviewedAt: 2026-12-08
 ---
 
 # Handoff: orgutveckling.se
@@ -449,3 +449,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 ## Session 2026-12-07: olänkad sida systematisk-oversikt.html (main, startad i `C:\dev\uppsats`) KLAR
 
 - **Gjort:** `systematisk-oversikt.html`, genererad av `C:/dev/uppsats/verktyg/bygg_manual.py` ur uppsatsrepots `metod/manual-systematisk-oversikt.md`: metodmanual för en systematisk översikt av RCT:er med ett flödesschema överst. Schemats 71 chip är `<details>` som fälls ut med förklaring och en eller flera länkar (118 länkar), stegrubrikerna länkar till avsnitten; ingen JavaScript. `noindex, nofollow`, ingen nav-länk, inte i sitemap, ingen footer, samma mönster som `/forskning/`. `check_csp.py` OK (30 sidor), `check_layout.js` OK (17 sidor x 4 bredder); med alla chip utfällda är sidan 360 px på 375 px skärm (mätt i Chromium). Redigera aldrig sidan här: ändra källan i uppsats och kör skriptet.
+
+## Session 2026-12-08: nattpass (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1208n`, gren `natt/2026-12-08` från `84b3dc3`. reviewedAt 2026-12-08.
+- `050de6b`: "Läs vidare" under artiklarna visar samma kategori först (förut alltid de tre senaste, alla Excel). `5b33615`: meta description på Excelsidan 167 till 147 tecken, Utbildningar 162 till 155. Evidens i BACKLOG "Nattpass 2026-12-08".
+- Kvar för Patrik: sidorutans knapp till kategorins kurssida, parkerad för Excel-hypotesens skull (BACKLOG, samma avsnitt).

@@ -70,6 +70,14 @@ All användarsynlig text i bygget med framtida artiklar (29 sidor: brödtext, `t
 - [ ] `[P3]` `[needs-info]` Namnet skrivs på två sätt: "Centrum för Organisations-Utveckling" i `og:site_name` (17 sidor), all JSON-LD, `_config.yml` och meta-beskrivningen på Kunskap, men "Centrum för Organisationsutveckling" i titlar, sidfot och brödtext. `CONTEXT.md` säger att den hopskrivna formen står i strukturerad data, vilket inte stämmer. Varumärkesbeslut, inte ändrat.
 - [ ] `[P3]` `[needs-info]` `kontakt.html` säger "Ett litet bolag i Umeå", men verksamheten har ingen registrerad firma (`CONTEXT.md`). Sakfråga, inte ändrad.
 
+## Nattpass 2026-12-08
+
+Inga öppna backlogpunkter utan `needs-info` gick att bygga utan Patrik (konton, innehåll, zonändringar). Fynden kommer från tillvaxts tekniska check 2026-12-07 och ett eget bygge.
+
+- [x] `[P2]` "Läs vidare" under varje artikel visade alltid de tre senaste artiklarna, som alla är Excel. Den som läste en BAM- eller ledarskapsartikel fick bara Excel föreslaget, och 8 av 12 publicerade artiklar fick ingen länk alls därifrån (tillvaxt 2026-12-07: psykologisk trygghet och vad som ingår i BAM har bara en inlänk). **Gjort 2026-12-08 (`050de6b`):** `_layouts/artikel.html` tar samma kategori först (senaste först) och fyller på med andra kategorier till tre. **Evidens:** `related.py` (utanför repot, `C:\Users\patri\AppData\Local\Temp\aifabriken-lanes\natt-elwyndaz.github.io\`) mot bygget: FAIL 6 av 12 före, PASS 12 av 12 efter; artiklar utan inlänk från "Läs vidare" 8 före, 2 efter (de två äldsta Excelartiklarna: Excel har sex artiklar och tre platser). `ui.js` headless 390 px på BAM-artikeln: tre kort, Arbetsmiljö, Arbetsmiljö, Excel, 0 sidfel. `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 30, `check_layout.js` 17 sidor x 4 bredder 0 overflow.
+- [x] `[P3]` Meta description för lång: `excel-utbildning-umea.html` 167 tecken (snittbetyget 4,8 kapades i sökresultatet), `utbildningar.html` 162. **Gjort 2026-12-08 (`5b33615`):** 147 och 155 tecken; bara "Verksamhetsanpassad" respektive "Alltid" struket, sökorden orörda, `og:`/`twitter:` oförändrade.
+- [ ] `[P3]` `[needs-Patrik]` Artikelns sidoruta heter "{kategori} i praktiken" men knappen "Läs om utbildningen" går till `utbildningar.html`, inte till kurssidan för kategorin. Inte ändrat: länkar från alla BAM-artiklar till `bam-utbildning-umea.html` (kontrollgruppen) och från sex Excelartiklar till Excelsidan rubbar jämförelsen i Excel-hypotesen. Ändra när hypotesen är avläst eller avskriven.
+
 ## Funktionspass 2026-12-02
 
 Godkända förslag: inga. Alla tio förslag för repot i elwyn-dash `docs/proposals.json` saknar svar, så inget av dem är byggt i dag. Öppna backlogpunkter utan `needs-info` som går att bygga och bevisa utan Patrik: en, nedan.
