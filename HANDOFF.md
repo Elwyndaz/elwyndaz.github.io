@@ -461,3 +461,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1208p`, gren `natt4/2026-12-08` från `64f5740`. reviewedAt 2026-12-08.
 - `8a1ee20`: ankarlänkar ("Se utbildningar" på mobil, stegrubrikerna i `systematisk-oversikt.html`) landade under det klistrade sidhuvudet. `scroll-padding-top:96px` på `html`, `style.css?v=2026-12-08` på 17 sidor. Evidens i BACKLOG "Nattpass 4, 2026-12-08".
 - Kvar i uppsatsrepot: `bygg_manual.py` skriver `style.css?v=2026-11-25`; nästa körning där bör ta det aktuella datumet.
+
+## Session 2026-12-09: nattpass 6 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1208r`, gren `natt6/2026-12-08` från `280699a`. reviewedAt 2026-12-08 (passet startade 2026-12-08).
+- Ankarfixen kontrollerad live på alla sitemapsidor plus `/konflikt/`, `/video/`, `/forskning/`, `systematisk-oversikt.html`: bara startsidans `#utbildningar` var fel (rubriken 75 respektive 113 px under sidhuvudet, sektionens padding ovanpå de 96 px). Rättat med negativ `scroll-margin-top` på `section.band`, `style.css?v=2026-12-09`. Evidens i BACKLOG "Nattpass 6, 2026-12-09". CONTEXT: sidhuvudet är 84 px på dator, inte 69.
+- Kvar i uppsatsrepot: `.manual h2{scroll-margin-top:16px}` i `bygg_manual.py` kan strykas (BACKLOG, samma avsnitt).

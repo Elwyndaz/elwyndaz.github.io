@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .section-head .meta{font:400 12px/1 var(--mono);color:var(--dampad)}
 .section-head a.meta{color:var(--accent);text-decoration:none}
 .section-head a.meta:hover{color:var(--black)}
-section.band{padding:clamp(56px,7vw,110px) 0 0}
+section.band{padding:clamp(56px,7vw,110px) 0 0;scroll-margin-top:calc(-1*clamp(56px,7vw,110px))} /* ankaret landar på rubriken, inte 56-110 px ovanför den */
 .reveal{transition:opacity .4s ease,transform .4s ease}
 .reveal.pre{opacity:0;transform:translateY(8px)}
 .rule{height:1px;background:var(--black);border:none}

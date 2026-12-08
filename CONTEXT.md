@@ -76,7 +76,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   ett rutnät med `1fr`; med `break-word` gör den inte det, och vid 200 % textzoom
   blev sidan upp till 367 px för bred. Ordmärket har `overflow-wrap:normal`. Sätt
   inte `break-word` på enskilda element, det tar tillbaka felet där.
-- **`html` har `scroll-padding-top:96px`** (sedan 2026-12-08) för det klistrade sidhuvudet (77 px högt på mobil, 69 px på dator). Utan det hamnar ankarmål och fokuserade element under sidhuvudet. Blir sidhuvudet högre, höj värdet.
+- **`html` har `scroll-padding-top:96px`** (sedan 2026-12-08) för det klistrade sidhuvudet (77 px högt på mobil, 84 px på dator, mätt 2026-12-09). Utan det hamnar ankarmål och fokuserade element under sidhuvudet. Blir sidhuvudet högre, höj värdet. `section.band` har en negativ `scroll-margin-top` lika stor som sin egen `padding-top` (sedan 2026-12-09), så ett ankare till sektionen landar på rubriken i stället för 56–110 px ovanför den. Lägg inte en positiv `scroll-margin-top` på ankarmål: den läggs ovanpå de 96 px.
 - **`check_layout.js` måste gå igenom före push.** `node check_layout.js`, kräver
   `npm i -g playwright`. Den startar en egen server på loopback och mäter att
   ingen sida i reporoten blir bredare än skärmen på 320, 375, 430 och 768 px.
