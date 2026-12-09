@@ -370,4 +370,7 @@ fieldset.field{padding-top:0}
   .reveal.pre{opacity:1;transform:none}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
   html{scroll-behavior:auto}
+  /* Menyns barn ärver visibility; med .01 ms övergång var de dolda i öppningsögonblicket,
+     så fokus kom aldrig till stängknappen utan låg kvar på menyknappen bakom menyn. */
+  .mobile-nav,.mobile-nav *{transition:none!important}
 }
