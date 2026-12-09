@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
+const SITE = path.join(ROOT, '_site');
 const WIDTHS = [320, 375, 430, 768];
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
@@ -36,8 +37,13 @@ const server = http.createServer((req, res) => {
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
     res.writeHead(403); return res.end();
   }
+  // Artiklarna finns bara i bygget: fall tillbaka pa _site nar filen saknas i roten.
   fs.readFile(file, (err, data) => {
-    if (err) { res.writeHead(404); return res.end(); }
+    if (err) return fs.readFile(path.join(SITE, path.relative(ROOT, file)), (err2, data2) => {
+      if (err2) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+      res.end(data2);
+    });
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     res.end(data);
   });
@@ -45,8 +51,14 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   const { chromium } = loadPlaywright();
-  // Bara sidor i roten: _site ar byggutdata och Webbanalys ar designkompar.
+  // Sidorna i roten (Webbanalys ar designkompar), plus artiklarna ur bygget
+  // (jekyll build): dar gjorde formelrutorna 2026-12-09 sidan 635 px bred pa
+  // mobil utan att checken sag det.
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+  for (const y of fs.existsSync(SITE) ? fs.readdirSync(SITE).filter(d => /^20\d\d$/.test(d)) : [])
+    for (const f of fs.readdirSync(path.join(SITE, y), { recursive: true }))
+      if (f.endsWith('.html') && !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(SITE, y, f), 'utf8')))
+        pages.push(y + '/' + f.split(path.sep).join('/'));
   // Port 0: OS:et valjer en ledig port. En fast port (8791) kolliderade med en
   // annan server, och "localhost" gick da till dess ::1 i stallet for till
   // den har, sa checken matte fel filer och sa OK (upptackt 2026-11-24).
