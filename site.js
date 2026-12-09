@@ -63,6 +63,11 @@
      med ett färdigt utkast, och skickas alltså av besökaren själv. */
   var form = document.getElementById('forfragan');
   if (form) {
+    /* Utan det här skriptet skickades formuläret som GET till sidan själv: namn, e-post
+       och telefon hamnade i adressen (och i serverloggar) och fälten tömdes.
+       method="dialog" i HTML gör att inget skickas; anteckningen förklarar varför. */
+    var nojs = document.getElementById('form-nojs');
+    if (nojs) nojs.hidden = true;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var val = function (n) { var f = form.elements[n]; return f ? f.value.trim() : ''; };
