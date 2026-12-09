@@ -41,7 +41,9 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   inzoomningen vid scroll. `kontakt.html?amne=excel` (också `bam`, `ledarskap`,
   `organisationsutveckling`, chippens `data-value`) förväljer ämnet; kurssidornas
   förfrågningsknappar länkar så. Elementen hittas via `data-email`, `data-mailto` och
-  `data-filter-set`, så en ny sida behöver ingen egen JavaScript.
+  `data-filter-set`, så en ny sida behöver ingen egen JavaScript. Öppen mobilmeny sätter
+  `inert` på alla andra barn till `body` (sedan 2026-12-09), så `#mobileNav` måste ligga
+  direkt under `body`, annars blir menyn själv inert.
 - `cv.html` står medvetet utanför arkitekturen: ingen nav-länk, `noindex,
   nofollow`, inte i `sitemap.xml`, ingår inte i copyright-årsbumpen. Den har ett
   eget inbyggt `<style>`-block och länkar varken `style.css` eller `site.js` (bara `fonts/fonts.css`),
@@ -279,7 +281,7 @@ Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; con
 - npm audit: 2026-09-24, n/a, no package.json
 - Secrets: 2026-09-24, pass, gitleaks 0 findings in 102 commits
 - Actions: 2026-09-24, n/a, no GitHub Actions workflows
-- WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on orgutveckling.se, 16 pages x 390 and 1440 px (tack.html contrast fixed today); manual keyboard pass not done
+- WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on orgutveckling.se, 16 pages x 390 and 1440 px (tack.html contrast fixed today); keyboard pass 2026-12-09 in Chromium, Firefox and WebKit, 3 focus bugs fixed (BACKLOG "Nattpass 10"); screen reader not tested
 - Performance: 2026-11-25, pass, live, 390 px with 4x CPU and Slow 4G: LCP 1,5-1,9 s, CLS max 0,045, 230-408 KB per page (fonts 210-355 KB)
 - UX: 2026-09-24, warn, 4 of 6 script checks pass on orgutveckling.se (no --interact): warn Fitts targets; warn Von Restorff primary; screenshot review not done
 - Headers (automated): 2026-10-27, pass, 6 of 6 on orgutveckling.se, Observatory B+ on orgutveckling.se
