@@ -12,6 +12,11 @@
     nav.classList.toggle('open');
     document.body.classList.toggle('menu-open');
     if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    /* Menyn täcker hela skärmen. Tab efter "Begär förslag" gick annars vidare till
+       sidan bakom, där fokus inte syns. inert stänger av allt utom menyn. */
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== nav) el.inert = opening;
+    });
     /* Fokus följer menyn: in till stängknappen, tillbaka till menyknappen. */
     var close = nav.querySelector('.mobile-nav-close');
     if (opening && close) close.focus();
