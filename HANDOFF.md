@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-08
+reviewedAt: 2026-12-09
 ---
 
 # Handoff: orgutveckling.se
@@ -467,3 +467,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1208r`, gren `natt6/2026-12-08` från `280699a`. reviewedAt 2026-12-08 (passet startade 2026-12-08).
 - Ankarfixen kontrollerad live på alla sitemapsidor plus `/konflikt/`, `/video/`, `/forskning/`, `systematisk-oversikt.html`: bara startsidans `#utbildningar` var fel (rubriken 75 respektive 113 px under sidhuvudet, sektionens padding ovanpå de 96 px). Rättat med negativ `scroll-margin-top` på `section.band`, `style.css?v=2026-12-09`. Evidens i BACKLOG "Nattpass 6, 2026-12-09". CONTEXT: sidhuvudet är 84 px på dator, inte 69.
 - Kvar i uppsatsrepot: `.manual h2{scroll-margin-top:16px}` i `bygg_manual.py` kan strykas (BACKLOG, samma avsnitt).
+
+## Session 2026-12-09: nattpass 8 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1209b`, gren `natt8/2026-12-09` från `c526d28`. reviewedAt 2026-12-09.
+- Inga agentklara backlogpunkter; en headless-skanning av alla byggda sidor (360, 390, 1440 px, Chromium och WebKit) gav två fel som besökare ser.
+- `4512276`: formulärets ämnes- och formatval radbryts på mobil (val låg dolda utanför skärmen, också ett förvalt "Organisationsutveckling"). `a3e45f2`: formelrutorna i två Excelartiklar radbryts i stället för att klippas (sidan var 635 px bred). `5f3f280`: `check_layout.js` mäter också artiklarna i `_site`. `style.css?v=2026-12-09c`. Evidens i BACKLOG "Nattpass 8, 2026-12-09".
+- Kvar för Patrik: filterraderna på Läslistan, Länktips och Kunskap döljer filter på mobil (designval, BACKLOG samma avsnitt).
