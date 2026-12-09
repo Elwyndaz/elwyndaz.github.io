@@ -290,6 +290,9 @@ fieldset.field{padding-top:0}
 .prose strong{font-weight:600}
 .prose em{font-style:italic}
 .prose code{font:400 15px/1.5 var(--mono);background:var(--papper-mork);padding:2px 6px}
+/* Formelrutor radbryts i spalten: med pre klipptes formeln vid skärmkanten på mobil och sidan blev upp till 635 px bred. */
+.prose pre{white-space:pre-wrap}
+.prose pre code{display:block;padding:10px 12px}
 .prose hr{border:none;border-top:1px solid var(--linje);margin:32px 0}
 
 /* CTA-band */
