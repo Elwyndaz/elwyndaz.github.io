@@ -474,3 +474,8 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Inga agentklara backlogpunkter; en headless-skanning av alla byggda sidor (360, 390, 1440 px, Chromium och WebKit) gav två fel som besökare ser.
 - `4512276`: formulärets ämnes- och formatval radbryts på mobil (val låg dolda utanför skärmen, också ett förvalt "Organisationsutveckling"). `a3e45f2`: formelrutorna i två Excelartiklar radbryts i stället för att klippas (sidan var 635 px bred). `5f3f280`: `check_layout.js` mäter också artiklarna i `_site`. `style.css?v=2026-12-09c`. Evidens i BACKLOG "Nattpass 8, 2026-12-09".
 - Kvar för Patrik: filterraderna på Läslistan, Länktips och Kunskap döljer filter på mobil (designval, BACKLOG samma avsnitt).
+
+## Session 2026-12-09: nattpass 10 (Claude) PÅGÅR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1209d`, gren `natt10/2026-12-09` från `a596dad`. reviewedAt 2026-12-09.
+- Omfattning: inga agentklara backlogpunkter; headless-flöden som tidigare pass inte täckte (bara tangentbord, Firefox vid 360/390 px, Slow 3G).
