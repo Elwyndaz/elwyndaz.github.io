@@ -117,6 +117,12 @@
     };
     mark();
     chips.forEach(function (chip) {
+      /* Raden är en sidledsscroll på mobil. Tab rullar inte fram ett delvis synligt
+         chip, så tangentbordsfokus hamnade på ett filter som till största delen låg
+         utanför skärmen. Bara vid tangentbordsfokus: klick ska inte flytta raden. */
+      chip.addEventListener('focus', function () {
+        if (chip.matches(':focus-visible')) chip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
       chip.addEventListener('click', function () {
         chips.forEach(function (c) { c.classList.remove('active'); });
         chip.classList.add('active');
