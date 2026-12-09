@@ -481,3 +481,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Omfattning: inga agentklara backlogpunkter; headless-flöden som tidigare pass inte täckte (bara tangentbord i tre motorer, Firefox vid 360/390 px, Slow 3G).
 - `d5e8219`: tangentbordsfokus på ett delvis synligt filterchip rullar fram det. `6993ca6`: med reducerad rörelse fick stängknappen inget fokus när mobilmenyn öppnades (`style.css?v=2026-12-09d`). `534de67`: öppen mobilmeny gör resten av sidan `inert`, så Tab inte går till dolt innehåll bakom (`site.js?v=2026-12-09b`). Evidens i BACKLOG "Nattpass 10, 2026-12-09". Firefox-bredder och Slow 3G utan fynd.
 - Inte testat: skärmläsare, riktig iPhone.
+
+## Session 2026-12-09: nattpass 14 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1209h`, gren `natt14/2026-12-09` från `85752d4`. reviewedAt 2026-12-09.
+- Omfattning: tomma lägen och fellägen (skript som inte laddas, tomt och extremt formulär, ogiltiga `?amne=`, offline, typsnitt saknas).
+- `79afe5b`: formuläret utan `site.js` lade namn, e-post och telefon i adressen och tömde fälten; nu `method="dialog"` plus en anteckning som `site.js` döljer, `site.js?v=2026-12-09c`. Evidens i BACKLOG "Nattpass 14, 2026-12-09".
+- Kvar för Patrik: tom e-postadress i sidfoten utan `site.js` (spamskyddet, BACKLOG samma avsnitt).

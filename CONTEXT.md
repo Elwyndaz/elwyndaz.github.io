@@ -212,7 +212,7 @@ aldrig. Allt respekterar `prefers-reduced-motion`.
   med ifyllda fält, så besökaren skickar själv och sajten sparar ingenting. Priset
   är att `tack.html` inte kan nås automatiskt efter skickat formulär. Utan
   e-postklient (webbmejl) händer inget på mailto, så utkastet visas också i
-  statusrutan med en kopieringsknapp (sedan 2026-11-24).
+  statusrutan med en kopieringsknapp (sedan 2026-11-24). Formuläret har `method="dialog"` (sedan 2026-12-09): utan `site.js` skickas då ingenting, i stället för en GET som lade personuppgifterna i adressen, och anteckningen `#form-nojs` förklarar tills skriptet döljer den.
 - **`lasning.html` och `lanktips.html` förblir två sidor.** Beslutat 2026-08-13.
   Redesignspecen ville slå ihop dem till en Läslista med redirect från
   länktipsen. Vi avviker medvetet: `lasning.html` är sajtens mest visade sida i
