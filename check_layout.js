@@ -107,6 +107,18 @@ const server = http.createServer((req, res) => {
   });
   if (!status) fails.push('  kontakt.html: utkastet ar utanfor skarmen eller saknar fokus efter skick');
 
+  // Liggande telefon: menyn ar hogre an skarmen, sista knappen ska ga att rulla fram
+  // med hjulet (scrollIntoView rullar aven det en besokare inte kan) (2026-12-23).
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await page.click('.menu-btn');
+  await page.waitForTimeout(400); // menyn glider in
+  await page.mouse.move(300, 200);
+  await page.mouse.wheel(0, 1000);
+  await page.waitForTimeout(500);
+  const cta = await page.evaluate(() => document.querySelector('.mobile-nav-cta').getBoundingClientRect().bottom <= innerHeight);
+  if (!cta) fails.push('  index.html 667x375: "Begar forslag" i mobilmenyn gar inte att na');
+
   await browser.close();
   server.close();
 
@@ -114,5 +126,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, lag meny gar att rulla: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();
