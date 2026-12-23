@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .main-nav a[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
 .main-nav a.btn-nav{font:500 13px/1 var(--sans);color:var(--papper);background:var(--black);padding:13px 18px;letter-spacing:.01em;border:none;transition:background var(--t)}
 .main-nav a.btn-nav:hover{background:var(--accent);color:var(--papper)}
-.menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--black);flex-direction:column;gap:5px}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;padding:14px 11px;margin:-6px -3px;color:var(--black);flex-direction:column;gap:5px}
 /* Ram, inte bakgrund: i Windows kontrastläge (forced colors) blir bakgrunden vit och strecken försvann. */
 .menu-btn span{display:block;width:22px;height:0;border-top:2px solid}
 
@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mobile-nav.open{transform:translateY(0);visibility:visible;transition:transform .3s ease}
 .mobile-nav-top{display:flex;align-items:center;justify-content:space-between}
 .mobile-nav-top .wordmark,.mobile-nav-top .wordmark .a,.mobile-nav-top .wordmark .b{color:var(--papper)}
-.mobile-nav-close{background:none;border:none;color:var(--papper);font-size:28px;line-height:1;cursor:pointer;padding:6px}
+.mobile-nav-close{background:none;border:none;color:var(--papper);font-size:28px;line-height:1;cursor:pointer;padding:8px 14px;margin:-2px -8px}
 .mobile-nav-list{display:flex;flex-direction:column;justify-content:center;flex:1}
 .mobile-nav-list a{display:flex;align-items:baseline;gap:20px;font-family:var(--serif);font-weight:300;font-size:40px;color:var(--papper);text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(242,239,232,.16)}
 .mobile-nav-list a span{font:500 13px/1 var(--mono);color:var(--accent)}
@@ -248,7 +248,7 @@ fieldset{min-inline-size:0}
 .field label{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dampad)}
 .field input,.field textarea{font-family:var(--sans);font-size:16px;color:var(--black);background:transparent;border:none;padding:4px 0;width:100%;line-height:1.5}
 .field textarea{resize:vertical;min-height:96px}
-.field input::placeholder,.field textarea::placeholder{color:var(--dampad-mork)}
+.field input::placeholder,.field textarea::placeholder{color:var(--dampad)}
 .field-note{font-size:13px;color:var(--dampad);margin-top:6px}
 /* legend ritas pa fieldsetets overkant, sa luften maste ligga pa legend sjalv */
 fieldset.field{padding-top:0}
@@ -354,6 +354,7 @@ fieldset.field{padding-top:0}
   .fact-cell,.stat-cell{border-left:none;border-top:1px solid var(--linje);padding:18px 0}
   .fact-cell:nth-child(odd),.stat-cell:nth-child(odd){padding-right:16px}
   .fact-cell:nth-child(even),.stat-cell:nth-child(even){padding-left:16px}
+  .fact-row.stor .fact-cell:nth-child(odd){padding-left:0;padding-right:16px}
   .statement-grid,.quote-block,.cta-inner{grid-template-columns:1fr;gap:28px}
   .cols,.cols.three,.kunskap-grid,.form-grid{grid-template-columns:1fr}
   .col-cell,.kunskap-card{border-right:none;border-bottom:1px solid var(--linje);padding:28px 0}
