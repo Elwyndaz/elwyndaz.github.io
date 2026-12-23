@@ -23,7 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          fore=$(gh api "repos/$REPO/pages/builds/latest" -q .url)
+          fore=$(gh api "repos/$REPO/pages/builds/latest" -q .url) || true # ett tillfälligt läsfel får inte stoppa publiceringen
           gh api -X POST "repos/$REPO/pages/builds"
           for _ in $(seq 60); do
             sleep 10

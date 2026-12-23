@@ -523,3 +523,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - `280e2f3`: mobilmenyn rullar på låg skärm. `7d119f9`: ämne och format kommer tillbaka när man backar till formuläret. `582e0ad`: `check_layout.js` vaktar utkastets text, filtren och menyns fokus. Evidens i BACKLOG "Kvotbatch 4, 2026-12-23".
 - Kvar för Patrik: ska formuläret överleva en omladdning (BACKLOG, samma avsnitt).
 - Ingen separat agent granskade diffen: verktyget för det fanns inte i sessionen. Inte testat på riktig telefon.
+
+## Session 2026-12-23: round 5 review (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223p`, gren `kvot5/2026-12-23` från `0e4c91c`. reviewedAt 2026-12-23.
+- Oberoende granskning av dagens 17 commits. Ett fel rättat: ett tillfälligt läsfel stoppade veckobygget (`veckobygge.yml`). Inget återställt, övrigt håller. Evidens i BACKLOG "Round 5 review, 2026-12-23".
+- Den riktiga körningen av Veckobygge med IndexNow är fortfarande inte sedd. Den avgör artikeln 2026-12-30.
