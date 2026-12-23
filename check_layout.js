@@ -89,12 +89,30 @@ const server = http.createServer((req, res) => {
     await page.close();
   }
 
+  // Datorvyn: sektioner man inte scrollat till ska synas i utskriften, och rutan
+  // med utkastet ska vara i bild och ha fokus efter "Skicka forfragan" (2026-12-23).
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  await page.emulateMedia({ media: 'print' });
+  const dolda = await page.evaluate(() => [...document.querySelectorAll('.reveal')]
+    .filter(e => getComputedStyle(e).opacity !== '1').length);
+  if (dolda) fails.push(`  utskrift index.html: ${dolda} sektioner osynliga`);
+  await page.emulateMedia({ media: 'screen' });
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html`);
+  await page.click('#forfragan [type=submit]');
+  await page.waitForTimeout(1000); // mjuk scroll
+  const status = await page.evaluate(() => {
+    const s = document.getElementById('form-status'), b = s.getBoundingClientRect();
+    return b.top >= 0 && b.bottom <= innerHeight + 1 && s.contains(document.activeElement);
+  });
+  if (!status) fails.push('  kontakt.html: utkastet ar utanfor skarmen eller saknar fokus efter skick');
+
   await browser.close();
   server.close();
 
   if (fails.length) {
-    console.log(`FEL layout pa ${fails.length} sida/bredd-kombinationer:\n${fails.join('\n')}`);
+    console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();

@@ -94,7 +94,13 @@
       var copyBtn = document.getElementById('form-copy');
       if (copyBtn) copyBtn.textContent = 'Kopiera utkastet'; /* nytt utkast är inte kopierat än */
       var done = document.getElementById('form-status');
-      if (done) done.hidden = false;
+      if (done) {
+        done.hidden = false;
+        /* Rutan öppnas under knappen, ofta utanför skärmen, och en skärmläsare hörde
+           inget. Fokus på texten läser upp den, scrollen visar hela rutan. */
+        done.firstElementChild.focus({ preventScroll: true });
+        done.scrollIntoView({ block: 'nearest' });
+      }
     });
     var copy = document.getElementById('form-copy');
     if (copy) copy.addEventListener('click', function () {
