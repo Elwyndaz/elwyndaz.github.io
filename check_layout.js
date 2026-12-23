@@ -107,6 +107,17 @@ const server = http.createServer((req, res) => {
   });
   if (!status) fails.push('  kontakt.html: utkastet ar utanfor skarmen eller saknar fokus efter skick');
 
+  // Bakat till formularet: webblasaren fyller i texten igen, sa amne och format
+  // maste ocksa komma tillbaka, annars skickas forfragan utan dem (2026-12-23).
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html?amne=excel`);
+  await page.fill('#organisation', 'Test');
+  for (const t of ['Excel', 'Ledarskap', 'Distans']) await page.click(`#forfragan .chip:text-is("${t}")`); // Excel var forvalt: av
+  await page.goto(`http://127.0.0.1:${PORT}/om-oss.html`);
+  await page.goBack();
+  const kvar = await page.evaluate(() => [document.getElementById('organisation').value,
+    ...[...document.querySelectorAll('#forfragan [aria-pressed="true"]')].map(c => c.textContent)].join());
+  if (kvar !== 'Test,Ledarskap,Distans') fails.push(`  kontakt.html: efter bakat aterstod "${kvar}", inte "Test,Ledarskap,Distans"`);
+
   // Liggande telefon: menyn ar hogre an skarmen, sista knappen ska ga att rulla fram
   // med hjulet (scrollIntoView rullar aven det en besokare inte kan) (2026-12-23).
   await page.setViewportSize({ width: 667, height: 375 });
@@ -126,5 +137,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, lag meny gar att rulla: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formularval och lag meny haller: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();

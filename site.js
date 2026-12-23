@@ -115,12 +115,26 @@
   /* Chips: filter på listsidor, flervalsknappar i formuläret.
      kontakt.html?amne=excel förväljer ämnet, så länken från en kurssida sparar ett klick. */
   var amne = new URLSearchParams(window.location.search).get('amne');
-  document.querySelectorAll('.chip[data-group]').forEach(function (chip) {
+  var formChips = document.querySelectorAll('.chip[data-group]');
+  /* Backar besökaren till sidan fyller webbläsaren i textfälten igen, men inte
+     knapparna: ämne och format föll då tyst bort ur förfrågan. Valen speglas i ett
+     dolt textfält, som webbläsaren återställer med resten (type="hidden" återställer
+     Chrome inte), klart först vid pageshow. Tomt = inget val gjort än. */
+  var saved = document.getElementById('form-val');
+  if (saved) window.addEventListener('pageshow', function () {
+    if (!saved.value) return;
+    var kept = JSON.parse(saved.value);
+    formChips.forEach(function (c) { c.setAttribute('aria-pressed', kept.indexOf(c.textContent) !== -1 ? 'true' : 'false'); });
+  });
+  formChips.forEach(function (chip) {
     if (amne && chip.getAttribute('data-group') === 'amne' && chip.getAttribute('data-value') === amne) {
       chip.setAttribute('aria-pressed', 'true');
     }
     chip.addEventListener('click', function () {
       chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      if (saved) saved.value = JSON.stringify(Array.prototype.filter.call(formChips, function (c) {
+        return c.getAttribute('aria-pressed') === 'true';
+      }).map(function (c) { return c.textContent; }));
     });
   });
 
