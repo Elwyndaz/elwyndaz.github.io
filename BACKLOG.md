@@ -397,3 +397,27 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/kvot-
 
 - [x] `[P3]` Förstorad text (200 %) bröt sidfotens ord mitt i ("UTBILDNINGAR" två bokstäver per rad vid 390 px) på alla sidor med sajtens sidfot, även `/video/`. Spalterna låg kvar bredvid varandra hur stor texten än blev. **Gjort 2026-12-23:** `.footer-inner` är en container och två `@container`-regler i em ger två spalter under 40em och en under 17em, `style.css?v=2026-12-23b`. **Evidens:** Playwright (Chromium, WebKit): 0 brutna ord vid 200 % i 390, 780, 800, 1000 och 1280 px, före 1 till 12 (utom 780, som var rätt). Firefox 157.0 med riktig textzoom 200 % (800 px brett): fyra spalter live, två efter. Normal text: 16 sidfotsbilder (startsidan och `/video/`, åtta bredder 320 till 1280 px) byte-identiska före och efter.
 - Kvar: 320 px med 200 % text är fortfarande 18 px bredare än skärmen (32 före).
+
+## Kvotbatch 2, 2026-12-23
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/kvot2-elwyndaz.github.io/` (`beacon.js`, `fact.js`, `pix.js`, `preload.js`, `ab.js`, `live.js`).
+
+Godkända förslag (Patrik 2026-12-02):
+
+- [x] `ec32df34b6aecf9f` Varför sidvisningarna stod på 0. **Avklarat 2026-12-23, ingen ändring behövdes:** CSP:n blockerar inget. Mätskriptet skickar till `/cdn-cgi/rum` på egen domän och får 204 i Chromium, Firefox och WebKit, 0 CSP-fel. Nollan 2026-11-02 var Cloudflares sampling: samma rapport listade 40 visningar per sida, och de följande veckorna gav 38, 16, 13, 510 (samplad), 22, 210 och 7.
+- [x] `8e61409eebba5eb7` Förifyllt ämne och kopierbar förfrågan. **Redan byggt 2026-11-24 (`769526c`).** Kontrollerat live 2026-12-23: `kontakt.html?amne=excel` markerar Excel i tre motorer, och knapparna "Begär förslag och pris" på alla tre landningssidorna länkar med ämne.
+
+Fynd ur skärmbildsgranskningen och mätningarna, alla rättade i `d99ff4c` (`style.css?v=2026-12-23c`):
+
+- [x] `[P3]` "100 %" stod 24 px till höger om "4,8" i siffrorna på startsidan och Utvärderingar i mobil: `.fact-row.stor .fact-cell` vann över mobilregeln. **Evidens:** `fact.js`, 5 sidor x 3 bredder x 3 motorer: 18 av 45 fel före, 0 efter.
+- [x] `[P2]` Menyknappen (38x32 px) och stängknappen (28x40 px) var små att träffa på mobil. Nu 44x44 px med oförändrat utseende. **Evidens:** `pix.js`, 48 sidpar i tre motorer pixelidentiska före och efter knappändringen och förladdningen.
+- [x] `[P2]` Ledtexten i förfrågningsformulärets fält hade kontrast 2,24 (krav 4,5). Nu `--dampad`, 4,92. axe mäter inte ledtext, därför missat tidigare.
+- [x] `[P3]` Listan "Vi anpassar upplägget efter era behov" på Excelsidan saknade punkter och såg ut som löptext. Nu sajtens vanliga listform (`.prose`), samma text.
+- [x] `[P2]` Rubriktypsnittet kom sent på långsam mobil, så rubrikerna bytte utseende långt efter att sidan visats. Det förladdas nu. **Evidens:** `ab.js` live, 150 ms, 1,6 Mbit/s, 4x CPU, median av 9 med och utan: rubriktypsnittet klart 1,41 s mot 2,72 s på startsidan, 1,29 mot 2,70 på Excelsidan, 1,38 mot 1,92 på Kontakt; alla typsnitt klara cirka 0,5 s tidigare. Pris: första bilden 8 till 68 ms senare, och Lighthouse simulerade poäng är lägre på startsidan (86 i median av 5, före 99, 99 och 84).
+- Live efter deploy: `live.js`, 31 adresser x 3 motorer vid 393 px (också `/video/`, `/forskning/` och `/konflikt/`, som delar `style.css`): 0 fel. `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 30, `check_layout.js` 29 sidor x 4 bredder 0 overflow.
+
+Kvar:
+
+- [ ] `[P1]` `[needs-Patrik]` "Föreläsaren 4,7" (startsidan, Utvärderingar, Om oss) stämmer inte med underlaget på `case.html`: 4,5 från sex svar och 4,7 från fem ger 4,6 vägt. Om alla fem svarade med heltal kan snittet inte heller bli 4,7 (4,6 eller 4,8). Kontrollera mot originalsvaren.
+- [ ] `[P3]` `systematisk-oversikt.html`: 116 länkar har `target` och `rel` två gånger. Syns inte för besökaren. Rättas i uppsatsrepots `verktyg/bygg_manual.py`, som också ska skriva `style.css?v=2026-12-23c`.
+- [ ] `[P3]` `[needs-Patrik]` Domänen saknar DNSSEC, och DMARC står på `p=none`, så mejl med förfalskad avsändare stoppas inte. Zonändringar, DNSSEC kräver dessutom inloggning hos Strato.

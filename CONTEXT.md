@@ -106,6 +106,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   inline-hanterare (CSP). Ingen begäran går längre till Google, vilket
   integritetspolicyn (version 1.2) säger. Ny vikt eller familj: hämta filerna, lägg
   till `@font-face` i `fonts.css`, aldrig en länk till Google Fonts.
+- **Rubriktypsnittet förladdas** (sedan 2026-12-23): `<link rel="preload" href="/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>` före `fonts.css` på 17 sidor. Byts filen i `fonts.css` måste adressen här följa med, annars hämtas två typsnitt.
+- **Besöksmätningen skickar till `/cdn-cgi/rum` på egen domän**, så `connect-src 'self'` i CSP:n räcker (kontrollerat live 2026-12-23 i Chromium, Firefox och WebKit: 204, inga CSP-fel). En nolla i "Sidvisningar 7d" kan vara Cloudflares sampling: rapporten 2026-11-02 sa 0 totalt men listade 40 visningar per sida. Egna live-kontroller skickar också mätdata, blockera `**/cdn-cgi/rum*` i skripten.
 - **`/ai/` ska förbli 404. Bygg ingen vidarebefordran dit.** Beslutat 2026-08-15.
   Sidan flyttade till `buildapp.se/ai/` och den gamla adressen ligger kvar
   indexerad med visningar, vilket ser ut som samma fel som den döda artikel-URL:en.
@@ -273,27 +275,30 @@ Kontakt: kontakt@orgutveckling.se, 072-221 13 37.
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
 - OWASP Top 10: 2026-10-30, warn, code review (Mistral Large, highs and mediums read by Claude, lows not verified), no live probe; 0 high, 2 medium: headers only in the zone rule; cv.html public with personal data, noindex only
-- Headers: 2026-09-16, pass, 6 of 6 on orgutveckling.se via Cloudflare Transform Rule, HSTS from Edge Certificates
+- Headers: 2026-12-23, pass, 6 of 6 on orgutveckling.se via Cloudflare Transform Rule, HSTS from Edge Certificates
 - Search Console: 2026-09-16, warn, 15 of 21 sitemap URLs indexed, 3 unknown to Google (articles 06-14, 07-06, 08-20), 3 discovered not indexed (03-30, 04-27, integritetspolicy)
-- TLS: 2026-09-16, pass, SSL Labs A+ on orgutveckling.se after TLS 1.2 minimum was set today, HSTS present
-- Lighthouse: 2026-09-16, pass, a11y 100, best practices 100, SEO 100 (mobile, no perf)
-- Markup: 2026-09-16, pass, W3C 0 errors on the start page and the three landing pages, 0 broken links
+- TLS: 2026-12-23, pass, SSL Labs A+ on all 4 endpoints of orgutveckling.se, HSTS present
+- Lighthouse: 2026-12-23, warn, live, mobile, simulated throttling, median of 5: performance 86 start page, 87 Excel, 94 Kontakt; a11y, best practices and SEO 100 on all three. Measured with applied throttling (150 ms, 1,6 Mbit/s, 4x CPU) LCP is 0,8-0,9 s, see BACKLOG "Kvotbatch 2, 2026-12-23"
+- Markup: 2026-12-23, warn, html-validate standard on all 30 built pages: 29 clean, duplicate target/rel on 116 links in systematisk-oversikt.html (generated in uppsats); W3C validator answered 429, not run
 - npm audit: 2026-09-24, n/a, no package.json
-- Secrets: 2026-09-24, pass, gitleaks 0 findings in 102 commits
-- Actions: 2026-09-24, n/a, no GitHub Actions workflows
+- Secrets: 2026-12-23, pass, gitleaks 0 findings in history and working tree; the public IndexNow key is listed in .gitleaksignore
+- Actions: 2026-12-23, pass, zizmor 0 high, 0 medium, 0 low (2 workflows)
 - WCAG 2.2 AA: 2026-11-25, warn, axe 4.14.0 0 violations on orgutveckling.se, 16 pages x 390 and 1440 px (tack.html contrast fixed today); keyboard pass 2026-12-09 in Chromium, Firefox and WebKit, 3 focus bugs fixed (BACKLOG "Nattpass 10"); screen reader not tested
 - Performance: 2026-11-25, pass, live, 390 px with 4x CPU and Slow 4G: LCP 1,5-1,9 s, CLS max 0,045, 230-408 KB per page (fonts 210-355 KB)
-- UX: 2026-09-24, warn, 4 of 6 script checks pass on orgutveckling.se (no --interact): warn Fitts targets; warn Von Restorff primary; screenshot review not done
-- Headers (automated): 2026-10-27, pass, 6 of 6 on orgutveckling.se, Observatory B+ on orgutveckling.se
+- UX: 2026-12-23, warn, 4 of 6 script checks pass on orgutveckling.se: warn Fitts targets (text links under 44 px), warn Von Restorff (4 primary buttons), both design decisions; screenshot review done at 393 px on four pages, 4 defects fixed (BACKLOG "Kvotbatch 2, 2026-12-23")
+- Headers (automated): 2026-12-23, pass, 6 of 6 on orgutveckling.se, Observatory A+ on orgutveckling.se
 - npm audit (automated): 2026-10-06, n/a, No package.json in repository; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/elwyndaz.github.io.json
-- Secrets (automated): 2026-10-06, pass, 2 targets; 0 failed, 0 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/elwyndaz.github.io.json
-- Actions (automated): 2026-10-06, n/a, no GitHub Actions workflows; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a/elwyndaz.github.io.json
-- Markup (automated): 2026-10-27, pass, 1 targets; 0 failed, 0 blocked; evidence C:/dev/aifabriken/.runs/audits/2026-10-27-markup-w/elwyndaz.github.io.json
-- WCAG 2.2 AA (automated): 2026-10-06, needs-review, 1 targets; 0 failed, 0 blocked; manual WCAG review outstanding; evidence C:/dev/aifabriken/.runs/audits/2026-10-06-batch-a2/elwyndaz.github.io.json
+- Secrets (automated): 2026-12-23, pass, gitleaks 0 findings after .gitleaksignore (1 before: the IndexNow key, public by design)
+- Actions (automated): 2026-12-23, pass, zizmor 0 high, 0 medium, 0 low; evidence C:/dev/aifabriken/.runs/audits/2026-12-23-kvot2-elwyndaz/elwyndaz.github.io.json
+- Markup (automated): 2026-12-23, blocked, suite refuses to follow the ?amne= links on the start page; see the Markup line; evidence C:/dev/aifabriken/.runs/audits/2026-12-23-kvot2-elwyndaz/elwyndaz.github.io.json
+- WCAG 2.2 AA (automated): 2026-12-23, needs-review, axe 0 violations on the start page; screen reader not tested; evidence C:/dev/aifabriken/.runs/audits/2026-12-23-kvot2-elwyndaz/elwyndaz.github.io.json
 - OG image: 2026-10-25, pass, 1200x630 PNG, https://orgutveckling.se/og-image.png
 - Database: 2026-10-25, none, static site
 - ZAP baseline: 2026-10-27, n/a, static site on GitHub Pages with no server, cookies or forms; headers, TLS and markup are covered by their own columns, so a passive ZAP scan would repeat them
-- Dependabot: 2026-10-29, pass, 0 open alerts
+- Git history: 2026-12-23, warn, all 205 commits and the three zip files in the history: gitleaks clean, emails, phone numbers and names in the added lines read (images not viewed): no personal data about others found; Patrik's own CV and private Gmail (cv.html, commit author) are there, as on the public cv.html
+- Mutation: 2026-12-23, n/a, no unit tests or package.json; the site is checked in browsers (check_layout.js, check_faq.py, check_csp.py)
+- internet.nl: 2026-12-23, blocked, "Test error" from internet.nl on every try; DNS read separately: IPv6 yes, DNSSEC no, SPF ~all, DMARC p=none
+- Dependabot: 2026-12-23, pass, 0 open alerts
 
 ## Tillväxt
 

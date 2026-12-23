@@ -501,3 +501,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1223v`, gren `kvot/2026-12-23-sidfot` från `2b98099`. reviewedAt 2026-12-23.
 - Sidfotens spalter viker sig efter textstorleken (`@container` i em), `style.css?v=2026-12-23b` på alla sidor. Evidens i BACKLOG "Kvotbatch 2026-12-23, sidfoten".
 - `systematisk-oversikt.html` fick `?v=2026-12-23b` direkt i filen; `bygg_manual.py` i uppsatsrepot skriver annan version och bör ta den aktuella vid nästa körning.
+
+## Session 2026-12-23: kvotbatch 2 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223d`, gren `kvot2/2026-12-23` från `69a750a`. reviewedAt 2026-12-23.
+- Båda godkända förslagen avklarade utan ny kod: besöksmätningen fungerar (nollan var sampling), och ämnesförvalet byggdes 2026-11-24.
+- `d99ff4c`, live: siffran "100 %" i linje på mobil, menyknappar 44 px, läsbar ledtext i formuläret, listpunkter på Excelsidan, rubriktypsnittet förladdat. `45eda3a`: IndexNow-nyckeln i `.gitleaksignore`. Auditraderna i CONTEXT ommätta. Evidens i BACKLOG "Kvotbatch 2, 2026-12-23".
+- Kvar för Patrik: betyget 4,7 för föreläsaren stämmer inte med underlaget. Ej mätt: internet.nl (testfel hos dem), W3C-validatorn (429), Search Console (inloggning).
