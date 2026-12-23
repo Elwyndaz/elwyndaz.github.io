@@ -5,77 +5,66 @@ layout: null
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://orgutveckling.se/</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/utbildningar.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/excel-utbildning-umea.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/bam-utbildning-umea.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/ledarskapsutbildning-umea.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/artiklar/</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>{{ site.posts.first.date | date: '%Y-%m-%d' }}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/case.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/om-oss.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/kontakt.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/lasning.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/lanktips.html</loc>
-    <lastmod>2026-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
   </url>
   <url>
     <loc>https://orgutveckling.se/podcast.html</loc>
-    <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
-  {% comment %}Artiklarna genereras: framtidsdaterade inlägg utesluts av Jekyll (future: false) tills Pages byggs om på datumet, se .github/workflows/veckobygge.yml.{% endcomment %}
+  {% comment %}De statiska sidorna har ingen lastmod: ett datum för hand stod kvar på 2026-08-12 i fyra månader. Artiklarna genereras: framtidsdaterade inlägg utesluts av Jekyll (future: false) tills Pages byggs om på datumet, se .github/workflows/veckobygge.yml.{% endcomment %}
   {%- for post in site.posts %}
   <url>
     <loc>{{ post.url | prepend: site.url }}</loc>
@@ -86,7 +75,6 @@ layout: null
   {%- endfor %}
   <url>
     <loc>https://orgutveckling.se/integritetspolicy.html</loc>
-    <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
