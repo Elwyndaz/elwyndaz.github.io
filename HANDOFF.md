@@ -508,3 +508,11 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Båda godkända förslagen avklarade utan ny kod: besöksmätningen fungerar (nollan var sampling), och ämnesförvalet byggdes 2026-11-24.
 - `d99ff4c`, live: siffran "100 %" i linje på mobil, menyknappar 44 px, läsbar ledtext i formuläret, listpunkter på Excelsidan, rubriktypsnittet förladdat. `45eda3a`: IndexNow-nyckeln i `.gitleaksignore`. Auditraderna i CONTEXT ommätta. Evidens i BACKLOG "Kvotbatch 2, 2026-12-23".
 - Kvar för Patrik: betyget 4,7 för föreläsaren stämmer inte med underlaget. Ej mätt: internet.nl (testfel hos dem), W3C-validatorn (429), Search Console (inloggning).
+
+## Session 2026-12-23: kvotbatch 3 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223g`, gren `kvot3/2026-12-23` från `e1bf4f2`. reviewedAt 2026-12-23.
+- Genomläsning av all egen källkod och alla artiklar, sju fel rättade och live (`c08d3d8` till `e5e5b63`): påhittat deltagarcitat från designkompen bort från Excelsidan, kontrollcellen i ekonomartikeln, förfrågningsrutan utanför skärmen, tomma ytor vid utskrift, IndexNow efter veckobygget, fel datum i sitemapen, sakfel i BAM/SAM-artikeln. Evidens i BACKLOG "Kvotbatch 3, 2026-12-23".
+- Kontrollera efter nästa Veckobygge att IndexNow startade (BACKLOG, samma avsnitt). Den riktiga körningen är inte sedd.
+- Kvar för Patrik: underlaget till "100 % från elva", motstridiga uppgifter om lokal och längd, mejlleverantören i integritetspolicyn.
+- Ingen separat agent granskade diffen: verktyget för det fanns inte i sessionen. Diffen är genomläst av samma session.

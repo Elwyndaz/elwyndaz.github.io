@@ -16,7 +16,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
 
 ## Architecture
 
-- **IndexNow:** `.github/workflows/indexnow.yml` skickar alla sitemap-URL:er till IndexNow (Bing, Yandex) efter varje lyckat Pages-bygge, också veckobyggets. Nyckelfilen `af9ecb8c2d1b048e34d603edab69413a.txt` i reporoten måste ligga kvar, annars avvisas anropen.
+- **IndexNow:** `.github/workflows/indexnow.yml` skickar alla sitemap-URL:er till IndexNow (Bing, Yandex) efter varje lyckat Pages-bygge från en push (`page_build`). Veckobygget startas med `GITHUB_TOKEN` och utlöser inte `page_build`, så `veckobygge.yml` väntar in bygget och startar IndexNow själv (sedan 2026-12-23). Nyckelfilen `af9ecb8c2d1b048e34d603edab69413a.txt` i reporoten måste ligga kvar, annars avvisas anropen.
 - GitHub Pages med domänen `orgutveckling.se`, se `CNAME`. Domänen är registrerad
   hos Strato, DNS och proxy sköts av Cloudflare.
 - **Säkerhetsheaders bor i Cloudflare, inte i repot.** GitHub Pages kan inte
@@ -138,8 +138,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   undvika spam-bottar. Sätt `data-email=""` på ett tomt element där adressen ska
   synas.
 - Bildnamn måste vara ren ASCII. Å, ä och ö har orsakat renderingsproblem.
-- `sitemap.xml`: de statiska sidorna står för hand och måste matcha verkliga
-  URL:er; artiklarna genereras av en Liquid-loop över `site.posts` (sedan
+- `sitemap.xml`: de statiska sidorna står för hand, utan `lastmod` (datumen glömdes
+  bort och var fel), och måste matcha verkliga URL:er; artiklarna genereras av en Liquid-loop över `site.posts` (sedan
   2026-10-28), så en ny artikel behöver ingen sitemaprad. Jekylls
   standardpermalink är `/ÅÅÅÅ/MM/DD/slug.html` där datumet kommer från
   frontmatterns `date`, inte nödvändigtvis från filnamnet. `tack.html` och
@@ -239,7 +239,7 @@ aldrig. Allt respekterar `prefers-reduced-motion`.
   2026-10-31 av Patrik från en i veckan. Artiklar skrivs i förväg och dateras
   **sista onsdagen i månaden**. Mekaniken: framtida `date:`, Pages kör Jekyll med `future: false`
   så artikeln syns varken på sajten, i Kunskap eller i sitemap förrän
-  `.github/workflows/veckobygge.yml` bygger om Pages onsdag 05:00 UTC. Varje
+  `.github/workflows/veckobygge.yml` bygger om Pages. Den är schemalagd till onsdag 05:00 UTC, men GitHub startade de sju första körningarna 7 till 24 timmar senare, så artikeln kommer ofta först på eftermiddagen eller natten till torsdag. Varje
   ny artikel granskas av en separat agent, och formler testas i riktig svensk
   Excel, före commit.
 - **Artiklar ska vara korta och täta.** Patrik 2026-10-29: "ingen orkar läsa så
@@ -274,7 +274,7 @@ Kontakt: kontakt@orgutveckling.se, 072-221 13 37.
 ## Audits
 Read by the cockpit Audits tab. One `- Label: YYYY-MM-DD, result` per check; conventions in elwyn-dash `docs/security.md`.
 
-- OWASP Top 10: 2026-10-30, warn, code review (Mistral Large, highs and mediums read by Claude, lows not verified), no live probe; 0 high, 2 medium: headers only in the zone rule; cv.html public with personal data, noindex only
+- OWASP Top 10: 2026-12-23, warn, code review of all own source files (site.js, cv.js, layout, static pages, checks, both workflows; not podcast.html, the podcast source list or systematisk-oversikt.html, which are generated or data) plus the live CSP header: injection and unsafe HTML pass (form text and ?amne= only reach textContent, value and encodeURIComponent, no innerHTML), access control and login n/a (no server, no accounts), workflows pass (zizmor 0). Unchanged warnings: headers only in the zone rule; cv.html public with personal data, noindex only
 - Headers: 2026-12-23, pass, 6 of 6 on orgutveckling.se via Cloudflare Transform Rule, HSTS from Edge Certificates
 - Search Console: 2026-09-16, warn, 15 of 21 sitemap URLs indexed, 3 unknown to Google (articles 06-14, 07-06, 08-20), 3 discovered not indexed (03-30, 04-27, integritetspolicy)
 - TLS: 2026-12-23, pass, SSL Labs A+ on all 4 endpoints of orgutveckling.se, HSTS present
