@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-09
+reviewedAt: 2026-12-23
 ---
 
 # Handoff: orgutveckling.se
@@ -488,3 +488,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Omfattning: tomma lägen och fellägen (skript som inte laddas, tomt och extremt formulär, ogiltiga `?amne=`, offline, typsnitt saknas).
 - `79afe5b`: formuläret utan `site.js` lade namn, e-post och telefon i adressen och tömde fälten; nu `method="dialog"` plus en anteckning som `site.js` döljer, `site.js?v=2026-12-09c`. Evidens i BACKLOG "Nattpass 14, 2026-12-09".
 - Kvar för Patrik: tom e-postadress i sidfoten utan `site.js` (spamskyddet, BACKLOG samma avsnitt).
+
+## Session 2026-12-23: kvotbatch (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223a`, gren `kvot/2026-12-23` från `b452c07`; källändringen i uppsatsrepot på en gren med samma namn. reviewedAt 2026-12-23.
+- `ffe90e5`: stegrubrikerna i `systematisk-oversikt.html` landar 27 px under sidhuvudet i stället för 43. Därefter: punktlistor inuti numrerade listor får inte längre listans nummer (`style.css?v=2026-12-23`). Evidens i BACKLOG "Kvotbatch 2026-12-23".
+- Word-kopian av manualen i OneDrive är inte ombyggd: bara webbsidans CSS ändrades, texten är densamma.
+- Kommande datum: artikeln om psykologisk arbetsmiljö publiceras 2026-12-30 av veckobygget. Efter nyår ska `&copy; 2026` bytas för hand i sidfoten på 14 statiska sidor och i `docs/podcast.mall.html` (CONTEXT, Constraints).

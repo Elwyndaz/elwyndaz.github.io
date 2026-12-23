@@ -89,7 +89,7 @@ Inga agentklara backlogpunkter kvar (allt öppet är `needs-info`, `needs-Patrik
 Inga agentklara backlogpunkter kvar (samma läge som nattpass 4). Fynden kommer från en kontroll av ankarfixen live.
 
 - [x] `[P2]` "Se utbildningar" på startsidan lade rubriken "Utbildningar" 75 px under sidhuvudet vid 390 px och 113 px vid 1440 px: `scroll-padding-top:96px` lades ovanpå sektionens egen `padding-top` (56–110 px), så besökaren landade på tom yta. **Gjort 2026-12-09:** `section.band` fick `scroll-margin-top` lika med minus sin `padding-top`, `style.css?v=2026-12-09` på 17 sidor plus poddmallen. **Evidens:** `anchors.js` (playwright-core, `C:\Users\patri\AppData\Local\Temp\aifabriken-lanes\natt6-elwyndaz.github.io\`) klickar varje synlig sidintern ankarlänk på alla 25 sitemapsidor plus `/konflikt/`, `/video/`, `/forskning/`, `systematisk-oversikt.html`, `cv.html` och `tack.html` vid 390 och 1440 px och underkänner om rubriken hamnar under sidhuvudet eller mer än 60 px nedanför det: live före FAIL 2 av 38 (gap 75 och 113 px), lokalt bygge efter PASS 34 av 34 (gap 19 och 12 px), live efter deploy PASS 38 av 38. `/forskning/` 27 px och `systematisk-oversikt.html` 43 px live, `/konflikt/`, `/video/` och artiklarna har inga sidinterna ankare. `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 30, `check_layout.js` 17 sidor x 4 bredder 0 overflow.
-- [ ] `[P3]` `systematisk-oversikt.html` har `.manual h2{scroll-margin-top:16px}` ovanpå sajtens 96 px, så stegrubrikerna landar 43 px under sidhuvudet i stället för cirka 27. Inget fel för besökaren, men regeln behövs inte längre. Rättas i uppsatsrepot (`verktyg/bygg_manual.py`, ta bort regeln och skriv `style.css?v=` med aktuellt datum), aldrig här.
+- [x] `[P3]` `systematisk-oversikt.html` har `.manual h2{scroll-margin-top:16px}` ovanpå sajtens 96 px, så stegrubrikerna landar 43 px under sidhuvudet i stället för cirka 27. Inget fel för besökaren, men regeln behövs inte längre. Rättas i uppsatsrepot (`verktyg/bygg_manual.py`, ta bort regeln och skriv `style.css?v=` med aktuellt datum), aldrig här. **Gjort 2026-12-23 (`ffe90e5`):** se "Kvotbatch 2026-12-23".
 
 ## Nattpass 8, 2026-12-09
 
@@ -326,7 +326,9 @@ Om något ska prioriteras i innehåll och backlinks är det den, inte Excel.
 
 - [ ] Överväg att flytta tyngdpunkten mot ledarskap i artikelserien och i
   backlink-arbetet. Två av de fyra oskrivna Excel-artiklarna kan bytas mot
-  ledarskapsämnen.
+  ledarskapsämnen. **2026-12-23:** bytet är inte längre möjligt, alla fyra Excel-artiklar är
+  skrivna (tre publicerade, HR kommer 2027-01-27). Kvar att besluta: ämnen efter
+  februari 2027 och vilken sida länkarbetet ska peka på.
 - [x] **Död URL rättad 2026-08-13.** `/2025/05/23/excel-funktioner-som-sparar-tid.html`
   låg indexerad och svarade 404, med visningar på position 10. Artikeln hade fått
   ett nytt datum i frontmattern, vilket flyttade permalänken till `/2026/01/26/`.
@@ -382,3 +384,11 @@ Underlag: `C:\dev\tillvaxt\docs\research\seo-och-ai-synlighet.md` och veckorappo
 - [ ] `[P2]` "Svara först": första stycket på varje landningssida säger vem, vad, var, format och pris. Artiklar får siffror och källor (GEO-studien, arXiv 2311.09735).
 - [x] (rättad 2026-10-30) `[P3]` Ta bort `AggregateRating` från `LocalBusiness` i `index.html`: Google visar aldrig egna omdömen om det egna företaget som stjärnor.
 - [x] (rättad 2026-10-30) `[P3]` Korta meta description på `om-oss.html` (187) och tre artiklar (166 till 177 tecken).
+
+## Kvotbatch 2026-12-23
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/kvot-elwyndaz.github.io/` (`anchor.js`, `lists.js`).
+
+- [x] `[P3]` Stegrubrikerna i `systematisk-oversikt.html` landade 43 px under sidhuvudet. **Gjort 2026-12-23 (`ffe90e5`):** regeln `.manual h2{scroll-margin-top:16px}` borttagen i uppsatsrepots `verktyg/bygg_manual.py` och sidan genererad om; diffen är bara regeln och `?v=`. **Evidens:** `anchor.js` klickar alla 16 stegrubriker vid 393 och 1280 px: live före 43 px (32 av 32 över gränsen 35), lokalt bygge efter 27 px (32 av 32).
+- [x] `[P2]` Punktlistor inuti numrerade listor fick listans nummer: i manualens steg 5 stod databaserna som 02–06 och "Studieregister", som är punkt 2, som 07. Orsak: `.prose ol li` träffade också punkterna i en `ul` inuti en `ol`. **Gjort 2026-12-23:** `ol>li` och `ul>li` i `style.css`, `style.css?v=2026-12-23` på 17 sidor plus poddmallen. **Evidens:** `lists.js` läser det ritade tecknet på varje listpunkt på manualen och två artiklar i båda bredderna: 138 av 494 fel live före (alla i manualen), 0 av 494 efter. Skärmbilder vid 393 och 1280 px granskade.
+- Kontroller: `check_faq.py` 0 avvikelser, `check_csp.py` 0 av 30, `check_layout.js` 29 sidor x 4 bredder 0 overflow. Bygge med framtida artiklar: 1 195 interna länkar och ankare, 0 brutna, all JSON-LD giltig; artikeln som publiceras 2026-12-30 har en extern länk, HTTP 200.

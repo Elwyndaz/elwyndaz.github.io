@@ -281,10 +281,10 @@ fieldset.field{padding-top:0}
 .prose p{font-size:17px;line-height:1.75;color:var(--brod)}
 .prose ul,.prose ol{padding-left:0}
 .prose li{font-size:17px;line-height:1.75;color:var(--brod);padding:8px 0 8px 28px;border-bottom:1px solid var(--linje);position:relative}
-.prose ul li::before{content:'/';position:absolute;left:0;font:500 15px/1.75 var(--mono);color:var(--accent)}
+.prose ul>li::before{content:'/';position:absolute;left:0;font:500 15px/1.75 var(--mono);color:var(--accent)}
 .prose ol{counter-reset:p}
-.prose ol li{counter-increment:p}
-.prose ol li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;font:500 12px/2.4 var(--mono);color:var(--accent)}
+.prose ol>li{counter-increment:p}
+.prose ol>li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;font:500 12px/2.4 var(--mono);color:var(--accent)}
 .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,67,31,.4)}
 .prose a:hover{color:var(--black);border-color:var(--black)}
 .prose strong{font-weight:600}
