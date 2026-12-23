@@ -130,6 +130,44 @@ const server = http.createServer((req, res) => {
   const cta = await page.evaluate(() => document.querySelector('.mobile-nav-cta').getBoundingClientRect().bottom <= innerHeight);
   if (!cta) fails.push('  index.html 667x375: "Begar forslag" i mobilmenyn gar inte att na');
 
+  // Forfragan ar sajtens enda mal: varje falt ska med i utkastet, i ordning och
+  // utan tomma rader. Filter och menyns fokus har inte heller nagon annan vakt.
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html?amne=bam`);
+  await page.fill('#organisation', 'Räddningstjänsten & Åre');
+  await page.fill('#epost', 'a@b.se');
+  await page.fill('#mal', 'Rad ett\n12,5 timmar');
+  await page.click('#forfragan .chip:text-is("Distans")');
+  await page.click('#forfragan [type=submit]');
+  const utkast = await page.inputValue('#form-draft');
+  const vantat = 'Till: kontakt@orgutveckling.se\nÄmne: Förfrågan från Räddningstjänsten & Åre\n\n' +
+    'Organisation: Räddningstjänsten & Åre\nE-post: a@b.se\nÄmne: Arbetsmiljö & BAM\nFormat: Distans\n' +
+    'Mål med utbildningen: Rad ett\n12,5 timmar';
+  if (utkast !== vantat) fails.push(`  kontakt.html: fel utkast ${JSON.stringify(utkast)}`);
+
+  for (const file of ['lasning.html', 'lanktips.html', 'podcast.html', '_site/artiklar/index.html']) {
+    await page.goto(`http://127.0.0.1:${PORT}/${file}`);
+    const fel = await page.evaluate(() => [...document.querySelectorAll('[data-filter-set] .chip')].filter(chip => {
+      chip.click();
+      const want = chip.dataset.value;
+      const rader = [...document.querySelectorAll(chip.parentElement.dataset.filterSet)];
+      const syns = rader.filter(r => r.offsetHeight);
+      const ratt = rader.filter(r => want === 'all' || r.dataset.cat === want);
+      return !ratt.length || syns.length !== ratt.length || syns.some((r, i) => r !== ratt[i]);
+    }).map(c => c.textContent));
+    if (fel.length) fails.push(`  ${file}: filter visar fel rader: ${fel.join(', ')}`);
+  }
+
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const meny = () => page.evaluate(() => [mobileNav.classList.contains('open'),
+    document.getElementById('innehall').inert, document.activeElement.className].join());
+  await page.click('.menu-btn');
+  const oppen = await meny();
+  await page.keyboard.press('Escape');
+  const stangd = await meny();
+  if (oppen !== 'true,true,mobile-nav-close' || stangd !== 'false,false,menu-btn')
+    fails.push(`  mobilmenyn: oppen,inert,fokus var ${oppen} och efter Escape ${stangd}`);
+
   await browser.close();
   server.close();
 
@@ -137,5 +175,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formularval och lag meny haller: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();
