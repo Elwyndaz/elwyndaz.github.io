@@ -311,7 +311,7 @@ fieldset.field{padding-top:0}
 
 /* footer */
 .site-footer{background:var(--black);color:rgba(242,239,232,.6)}
-.footer-inner{max-width:var(--max);margin:0 auto;padding:56px var(--edge) 40px}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:56px var(--edge) 40px;container-type:inline-size}
 .footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--linje-ljus)}
 .footer-brand .wordmark,.footer-brand .wordmark .a,.footer-brand .wordmark .b{color:var(--papper)}
 .footer-brand .wordmark{margin-bottom:16px}
@@ -362,6 +362,10 @@ fieldset.field{padding-top:0}
   .facts div{grid-template-columns:1fr;gap:6px}
   .numbered li{grid-template-columns:40px 1fr;gap:16px}
 }
+/* Förstorad text (200 %) bröt sidfotens ord mitt i. em följer textstorleken, så vid
+   normal text gäller ingen av dem: 320 px skärm ger 17,5em, 781 px ger drygt 40em. */
+@container(max-width:40em){.footer-cols{grid-template-columns:1fr 1fr;gap:28px}}
+@container(max-width:17em){.footer-cols{grid-template-columns:1fr}}
 /* Windows kontrastläge tar bort bakgrunden, så valt filter såg ut som de andra. */
 @media(forced-colors:active){
   .chip.active,.chip[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}

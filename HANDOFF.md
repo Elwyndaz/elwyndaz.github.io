@@ -495,3 +495,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - `ffe90e5`: stegrubrikerna i `systematisk-oversikt.html` landar 27 px under sidhuvudet i stället för 43. Därefter: punktlistor inuti numrerade listor får inte längre listans nummer (`style.css?v=2026-12-23`). Evidens i BACKLOG "Kvotbatch 2026-12-23".
 - Word-kopian av manualen i OneDrive är inte ombyggd: bara webbsidans CSS ändrades, texten är densamma.
 - Kommande datum: artikeln om psykologisk arbetsmiljö publiceras 2026-12-30 av veckobygget. Efter nyår ska `&copy; 2026` bytas för hand i sidfoten på 14 statiska sidor och i `docs/podcast.mall.html` (CONTEXT, Constraints).
+
+## Session 2026-12-23: sidfoten vid förstorad text (Claude, från video-repot) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223v`, gren `kvot/2026-12-23-sidfot` från `2b98099`. reviewedAt 2026-12-23.
+- Sidfotens spalter viker sig efter textstorleken (`@container` i em), `style.css?v=2026-12-23b` på alla sidor. Evidens i BACKLOG "Kvotbatch 2026-12-23, sidfoten".
+- `systematisk-oversikt.html` fick `?v=2026-12-23b` direkt i filen; `bygg_manual.py` i uppsatsrepot skriver annan version och bör ta den aktuella vid nästa körning.
