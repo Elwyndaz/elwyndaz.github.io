@@ -32,7 +32,7 @@ Tänk på det ungefär som bokföring och en bokföringskurs. Att sköta bokför
 
 ## Varför de blandas ihop
 
-Förväxlingen är begriplig: båda förkortningarna börjar på "A" för arbetsmiljö, båda dyker ofta upp i samma sammanhang, och en stor del av BAM-utbildningens innehåll handlar konkret om SAM. Många organisationer pratar därför slarvigt om "BAM-arbetet" när de egentligen menar det löpande SAM-arbetet.
+Förväxlingen är begriplig: båda förkortningarna slutar på "AM" för arbetsmiljö, båda dyker ofta upp i samma sammanhang, och en stor del av BAM-utbildningens innehåll handlar konkret om SAM. Många organisationer pratar därför slarvigt om "BAM-arbetet" när de egentligen menar det löpande SAM-arbetet.
 
 ## Vad betyder det för er?
 
