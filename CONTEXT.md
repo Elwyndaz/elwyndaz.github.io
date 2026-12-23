@@ -84,7 +84,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   loopback och mäter att ingen sida i reporoten och ingen artikel i `_site/20xx/`
   (sedan 2026-12-09) blir bredare än skärmen på 320, 375, 430 och 768 px.
   Den kontrollerar också att den stängda mobilmenyn har `visibility:hidden`, så att
-  den inte tar tangentbordsfokus. Servern får en ledig port av OS:et och nås på
+  den inte tar tangentbordsfokus, och sedan 2026-12-23 utskriften, menyn på låg skärm, filtren
+  och förfrågningsformuläret (utkastets exakta text, valen efter bakåt). Servern får en ledig port av OS:et och nås på
   `127.0.0.1`: med fast port 8791 och `localhost` mätte den 2026-11-24 en annan
   servers filer och sa OK. Samma roll som `check_faq.py`: en statisk sajt har ingen kompilator, så felet
   ligger annars kvar tills en människa råkar öppna sidan i mobilen. Två

@@ -516,3 +516,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Kontrollera efter nästa Veckobygge att IndexNow startade (BACKLOG, samma avsnitt). Den riktiga körningen är inte sedd.
 - Kvar för Patrik: underlaget till "100 % från elva", motstridiga uppgifter om lokal och längd, mejlleverantören i integritetspolicyn.
 - Ingen separat agent granskade diffen: verktyget för det fanns inte i sessionen. Diffen är genomläst av samma session.
+
+## Session 2026-12-23: kvotbatch 4 (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1223l`, gren `kvot4/2026-12-23` från `255ad40`. reviewedAt 2026-12-23.
+- `280e2f3`: mobilmenyn rullar på låg skärm. `7d119f9`: ämne och format kommer tillbaka när man backar till formuläret. `582e0ad`: `check_layout.js` vaktar utkastets text, filtren och menyns fokus. Evidens i BACKLOG "Kvotbatch 4, 2026-12-23".
+- Kvar för Patrik: ska formuläret överleva en omladdning (BACKLOG, samma avsnitt).
+- Ingen separat agent granskade diffen: verktyget för det fanns inte i sessionen. Inte testat på riktig telefon.
