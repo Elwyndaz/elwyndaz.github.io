@@ -66,7 +66,7 @@ Det kräver att exporterna ser likadana ut varje gång. Gör de inte det är det
 En ekonomifil ska kunna granskas av någon annan än den som byggde den. Några vanor gör stor skillnad:
 
 - **Indata på ett ställe.** Momssats, valutakurs och periodstart i egna celler med tydlig rubrik, aldrig inskrivna i formler.
-- **Avstämning i filen.** Lägg en kontrollcell som jämför rapportens totalsumma med underlagets, till exempel `=OM(ABS(H40-Underlag!D1)<0,01;"OK";"STÄMMER INTE")`. Gränsen 0,01 fångar de små avvikelser på sista decimalen som Excel kan ge när många decimaltal summeras. En skillnad på ett öre eller mer larmar.
+- **Avstämning i filen.** Lägg en kontrollcell som jämför rapportens totalsumma med underlagets, till exempel `=OM(ABS(H40-Underlag!D1)<0,005;"OK";"STÄMMER INTE")`. Gränsen 0,005, ett halvt öre, släpper igenom de små avvikelser på sista decimalen som Excel kan ge när många decimaltal summeras. En skillnad på ett öre eller mer larmar.
 - **Avrunda medvetet.** Formatering visar färre decimaler men räknar med alla. Där summan ska stämma mot bokföringen, använd `AVRUNDA(...;2)`.
 - **OMFEL sparsamt.** Att dölja alla fel med OMFEL gör filen snygg och farlig. Använd den bara där du vet vilket fel du förväntar dig.
 
