@@ -1,5 +1,5 @@
 # Pingar IndexNow (Bing, Yandex, inte Google) efter varje lyckat Pages-bygge,
-# också när veckobygget publicerar en framtidsdaterad artikel. Nyckeln är
+# Veckobygget startar det här själv (workflow_dispatch), page_build gäller bara push. Nyckeln är
 # offentlig per design och ligger i reporoten som <nyckel>.txt.
 name: IndexNow
 

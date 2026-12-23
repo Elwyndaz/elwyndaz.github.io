@@ -10,12 +10,26 @@ on:
 
 permissions:
   pages: write
+  actions: write # startar IndexNow, se nedan
 
 jobs:
   bygg:
     runs-on: ubuntu-latest
     steps:
-      - name: Begär nytt Pages-bygge
+      # Ett bygge som startas med GITHUB_TOKEN utlöser inte page_build, så IndexNow
+      # måste startas härifrån. workflow_dispatch är GitHubs undantag från den regeln.
+      - name: Begär nytt Pages-bygge, vänta in det och pinga IndexNow
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+          REPO: ${{ github.repository }}
+        run: |
+          fore=$(gh api "repos/$REPO/pages/builds/latest" -q .url)
+          gh api -X POST "repos/$REPO/pages/builds"
+          for _ in $(seq 60); do
+            sleep 10
+            read -r url status < <(gh api "repos/$REPO/pages/builds/latest" -q '"\(.url) \(.status)"') || continue
+            [ "$url" = "$fore" ] && continue
+            [ "$status" = errored ] && { echo "Pages-bygget misslyckades"; exit 1; }
+            [ "$status" = built ] && exec gh workflow run indexnow.yml -R "$REPO"
+          done
+          echo "Pages-bygget blev inte klart på tio minuter"; exit 1
