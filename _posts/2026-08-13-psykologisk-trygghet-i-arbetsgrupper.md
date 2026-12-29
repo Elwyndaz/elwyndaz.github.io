@@ -13,7 +13,7 @@ Vi har tidigare skrivit om [vad som kännetecknar bra ledarskap](/2026/05/25/vad
 
 ## Först: vad psykologisk trygghet inte är
 
-Så som begreppet används om arbetsgrupper kommer det från Amy Edmondsons [studie av 51 arbetsgrupper på ett tillverkningsföretag](https://doi.org/10.2307/2666999), publicerad 1999. Upptakten var en äldre studie på sjukhusavdelningar. Hon förväntade sig att de bäst fungerande teamen skulle rapportera **färre** misstag. De rapporterade fler. Skillnaden låg inte i hur många fel som begicks, utan i hur många som kom upp till ytan ([Edmondsons studie från 1996](https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and)).
+Så som begreppet används om arbetsgrupper kommer det från Amy Edmondsons [studie av 51 arbetsgrupper på ett tillverkningsföretag](https://doi.org/10.2307/2666999), publicerad 1999. Upptakten var en äldre studie på sjukhusavdelningar. Hon förväntade sig att de bäst fungerande teamen skulle rapportera **färre** misstag. De rapporterade fler. Siffrorna visade alltså inte bara hur många fel som begicks, utan också hur ofta de upptäcktes och togs upp, och båda delarna skilde sig mellan grupperna ([Edmondsons studie från 1996](https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and)).
 
 Det säger det mesta om vad begreppet betyder, och vad det inte betyder.
 
