@@ -7,6 +7,8 @@ blockers: []
 reviewedAt: 2026-12-29
 ---
 
+**2026-12-29, Cloudflare (1229c):** cacheregeln och Google-värdarna i CSP:n är inte ändrade, inloggad panel saknades. Exakta värden och prov står på de två raderna i `BACKLOG.md` ("fyra timmar" och "CSP:n släpper").
+
 # Handoff: orgutveckling.se
 
 ## Läget
