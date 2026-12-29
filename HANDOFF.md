@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-23
+reviewedAt: 2026-12-29
 ---
 
 # Handoff: orgutveckling.se
@@ -529,3 +529,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1223p`, gren `kvot5/2026-12-23` från `0e4c91c`. reviewedAt 2026-12-23.
 - Oberoende granskning av dagens 17 commits. Ett fel rättat: ett tillfälligt läsfel stoppade veckobygget (`veckobygge.yml`). Inget återställt, övrigt håller. Evidens i BACKLOG "Round 5 review, 2026-12-23".
 - Den riktiga körningen av Veckobygge med IndexNow är fortfarande inte sedd. Den avgör artikeln 2026-12-30.
+
+## Session 2026-12-29: målväljaren på startsidan (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229e`, gren `forska2/2026-12-29` från `d23a411`. reviewedAt 2026-12-29.
+- Ny sektion efter hero på startsidan: kryssa i vad gruppen ska kunna, se vilken utbildning som passar, gå till förfrågan med ämne och mål ifyllda. `style.css` och `site.js` på `?v=2026-12-29`. BAM-sidan fick bara nya versionsparametrar. Evidens i BACKLOG "Målväljaren 2026-12-29".
+- Kvar för Patrik: läs de åtta måltexterna på startsidan, urvalet och ordvalet är smaksak.
+- Inte testat: skärmläsare, riktig telefon.

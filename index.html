@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://orgutveckling.se/">
 <link rel="preload" href="/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=2026-12-23e">
+<link rel="stylesheet" href="/style.css?v=2026-12-29">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Centrum för Organisations-Utveckling">
@@ -141,13 +141,37 @@
     </div>
   </section>
 
+  <section class="band reveal" id="malvaljare" hidden>
+    <div class="section-head">
+      <h2 id="mal-rubrik">Vad ska gruppen kunna efteråt?</h2>
+      <span class="meta">Kryssa i det som stämmer</span>
+    </div>
+    <div class="layout-side">
+      <div role="group" aria-labelledby="mal-rubrik">
+        <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Bygga en sammanställning i Excel utan att fråga ekonomiavdelningen"><span>Bygga en sammanställning i Excel utan att fråga ekonomiavdelningen</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Använda pivottabeller, uppslag och formler på egna underlag"><span>Använda pivottabeller, uppslag och formler på egna underlag</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Automatisera månadsrapporterna"><span>Automatisera månadsrapporterna</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="bam" value="Göra en riktig riskbedömning i den egna verksamheten"><span>Göra en riktig riskbedömning i den egna verksamheten</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="bam" value="Samverka i arbetsmiljöfrågor, chefer och skyddsombud tillsammans"><span>Samverka i arbetsmiljöfrågor, chefer och skyddsombud tillsammans</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="ledarskap" value="Hålla ett svårt samtal utan att skjuta upp det i tre veckor"><span>Hålla ett svårt samtal utan att skjuta upp det i tre veckor</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="ledarskap" value="Ge återkoppling som fungerar och följa upp mål"><span>Ge återkoppling som fungerar och följa upp mål</span></label>
+        <label class="mal-rad"><input type="checkbox" data-amne="organisationsutveckling" value="Förändra något större tillsammans med ledningsgruppen"><span>Förändra något större tillsammans med ledningsgruppen</span></label>
+      </div>
+      <aside class="ask-box" aria-labelledby="mal-passar">
+        <h2 id="mal-passar">Det här passar</h2>
+        <div id="mal-svar" aria-live="polite"><p>Kryssa i ett eller flera mål, så ser ni vilken utbildning som passar.</p></div>
+        <div hidden><a href="/kontakt.html" class="btn-primary" id="mal-begar">Begär förslag med de här målen</a></div>
+      </aside>
+    </div>
+  </section>
+
   <section class="band reveal" id="utbildningar">
     <div class="section-head">
       <h2>Utbildningar</h2>
       <span class="meta">Fyra program &middot; alla företagsinterna</span>
     </div>
 
-    <a href="/excel-utbildning-umea.html" class="register-row">
+    <a href="/excel-utbildning-umea.html" class="register-row" data-amne="excel">
       <span class="register-num" aria-hidden="true">01</span>
       <span class="register-title">Excel</span>
       <span class="register-desc">Grund till avancerad. Vi arbetar i era egna filer: pivottabeller, uppslag och formler på riktiga underlag.</span>
@@ -155,7 +179,7 @@
       <span class="register-arrow">&rarr;</span>
     </a>
 
-    <a href="/bam-utbildning-umea.html" class="register-row">
+    <a href="/bam-utbildning-umea.html" class="register-row" data-amne="bam">
       <span class="register-num" aria-hidden="true">02</span>
       <span class="register-title">Arbetsmiljö &amp; BAM</span>
       <span class="register-desc">Bättre arbetsmiljö för chefer och skyddsombud. Systematiskt arbetsmiljöarbete som faktiskt går att driva vidare på måndagen.</span>
@@ -163,7 +187,7 @@
       <span class="register-arrow">&rarr;</span>
     </a>
 
-    <a href="/ledarskapsutbildning-umea.html" class="register-row">
+    <a href="/ledarskapsutbildning-umea.html" class="register-row" data-amne="ledarskap">
       <span class="register-num" aria-hidden="true">03</span>
       <span class="register-title">Ledarskap</span>
       <span class="register-desc">För nya och erfarna chefer. Svåra samtal, förväntningar och uppföljning: övat, inte föreläst.</span>
@@ -171,7 +195,7 @@
       <span class="register-arrow">&rarr;</span>
     </a>
 
-    <a href="/kontakt.html?amne=organisationsutveckling" class="register-row">
+    <a href="/kontakt.html?amne=organisationsutveckling" class="register-row" data-amne="organisationsutveckling">
       <span class="register-num" aria-hidden="true">04</span>
       <span class="register-title">Organisations&shy;utveckling</span>
       <span class="register-desc">Längre uppdrag tillsammans med er ledningsgrupp. Vi utgår från era förutsättningar, inte en modell.</span>
@@ -353,6 +377,6 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-23b"></script>
+<script src="/site.js?v=2026-12-29"></script>
 </body>
 </html>

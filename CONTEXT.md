@@ -40,10 +40,18 @@ anmälan. Därför finns ingen datumkolumn någonstans.
 - `site.js` sköter mobilmeny, e-postskydd, filterchips, förfrågningsformuläret och
   inzoomningen vid scroll. `kontakt.html?amne=excel` (också `bam`, `ledarskap`,
   `organisationsutveckling`, chippens `data-value`) förväljer ämnet; kurssidornas
-  förfrågningsknappar länkar så. Elementen hittas via `data-email`, `data-mailto` och
+  förfrågningsknappar länkar så. `amne` får stå flera gånger, och `mal` (också flera)
+  fyller målfältet, ett per rad, högst 1 000 tecken (sedan 2026-12-29). Vid bakåt fylls
+  inget i från adressen: Firefox och WebKit skrev annars över ett fält besökaren tömt.
+  Elementen hittas via `data-email`, `data-mailto` och
   `data-filter-set`, så en ny sida behöver ingen egen JavaScript. Öppen mobilmeny sätter
   `inert` på alla andra barn till `body` (sedan 2026-12-09), så `#mobileNav` måste ligga
   direkt under `body`, annars blir menyn själv inert.
+- **Målväljaren på startsidan** (`#malvaljare`, sedan 2026-12-29) kopplar åtta mål till de fyra
+  utbildningarna och skickar valen till formuläret. Målen står i HTML (`data-amne` plus `value`),
+  men namn, länk, längd och plats läses ur registerraderna på samma sida (`data-amne`), så ändra
+  dem bara där. Sektionen är `hidden` tills `site.js` visar den. Målen ska ha täckning i text som
+  redan finns på sajten. Det är ingen test: inga frågor om förmåga och ingen rangordning.
 - `cv.html` står medvetet utanför arkitekturen: ingen nav-länk, `noindex,
   nofollow`, inte i `sitemap.xml`, ingår inte i copyright-årsbumpen. Den har ett
   eget inbyggt `<style>`-block och länkar varken `style.css` eller `site.js` (bara `fonts/fonts.css`),

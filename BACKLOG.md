@@ -454,3 +454,14 @@ Oberoende granskning av dagens ändringar (`b452c07` till `0e4c91c`), gammalt oc
 
 - [x] `[P2]` Veckobygget kunde utebli, och med det artikeln, om en enda avläsning av Pages-status misslyckades: dagens ändring (`6a41124`) läste status före beställningen och avbröt vid fel. **Gjort:** läsfelet stoppar inte längre beställningen. **Evidens:** `vecko.sh` kör skriptet ur filen mot en låtsas-`gh` med fel på första avläsningen: 0 beställda byggen före, 1 efter; utan fel och med fel senare är det oförändrat 1. Känt pris: går just den avläsningen fel kan IndexNow pingas innan det nya bygget är klart.
 - Genomgånget utan fynd: 20 sidor vid 393 och 1280 px skiljer sig bara där dagens ändringar avsåg det (`cmp.js`), rubriktypsnittet hämtas en gång. Formuläret i tre motorer: bakåt, omladdning, avvalt förval, ny länk med annat ämne och skick med Enter ger rätt val. Mobilmenyn i tre storlekar. PDF-utskrift av fem sidor har lika många sidor som förut. Live är samma version som `main` på tio adresser, 0 konsolfel.
+
+## Målväljaren 2026-12-29
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska2-elwyndaz.github.io/` (`shot.js`).
+
+- [x] `[P2]` Sajten frågar vad deltagarna ska kunna efteråt men hjälpte inte besökaren att svara eller att se vilken utbildning som passar. **Gjort 2026-12-29:** startsidan har åtta mål att kryssa i, en ruta med de utbildningar som passar (längd och plats ur registret) och en knapp till förfrågan med ämnen och mål ifyllda. Organisationsutveckling visas utan länk i rutan: den har ingen egen sida, och registrets länk till formuläret hade tappat målen. **Evidens:** `shot.js` mot lokalt bygge, 74 kontroller i Chromium, Firefox och WebKit vid 393 och 1280 px: hela flödet med tangentbord (WebKit: kryssrutan med klick när Tab inte når den), bakåt och framåt, egen och tömd text kvar efter bakåt, okänt ämne, HTML som text, 320 px och 200 % text utan överflöd, axe 0 fel på startsidan och Kontakt. Enda felen var nekade anslutningar från testservern, på olika filer varje gång. `check_layout.js` vaktar flödet och faller när `getAll('amne')` byts till ett enda värde. Skärmbilder granskade.
+- Känt pris: laddas `site.js` 0,4 s sent på mobil skjuts innehållet under hero ned när sektionen visas (CLS 0,07 vid 393x852, 0 vid 1280 och 1440 px; gränsen är 0,1).
+- [ ] `[P3]` `[needs-Patrik]` Läs de åtta måltexterna. De bygger på formuleringar som redan finns på sajten, urvalet är smaksak.
+- [ ] `[P3]` `[needs-triage]` Jämförelse av de fyra programmen sida vid sida på Utbildningar: för vem, längd, form, plats och förberedelser. Registret visar redan det mesta.
+- [ ] `[P3]` `[needs-triage]` Klickbara målförslag under målfältet på Kontakt, för den som går dit direkt utan att ha sett startsidans väljare.
+- [ ] `[P3]` `[needs-triage]` En utskriftsvänlig sammanfattning per utbildning som en chef kan skicka vidare internt.

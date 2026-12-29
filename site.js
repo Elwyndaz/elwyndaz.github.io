@@ -112,9 +112,66 @@
     });
   }
 
+  /* Målväljaren på startsidan: kryssade mål visar vilka utbildningar som passar och
+     följer med till formuläret. Namn, länk och längd läses ur registret på samma sida,
+     så att de bara står på ett ställe. */
+  var valjare = document.getElementById('malvaljare');
+  if (valjare) {
+    var svar = document.getElementById('mal-svar');
+    var begar = document.getElementById('mal-begar');
+    var tomt = svar.firstElementChild;
+    var visat = '';
+    var visaSvar = function () {
+      var kryss = valjare.querySelectorAll('input:checked');
+      var q = new URLSearchParams();
+      var rader = Array.prototype.filter.call(document.querySelectorAll('.register-row[data-amne]'), function (rad) {
+        return valjare.querySelector('input:checked[data-amne="' + rad.getAttribute('data-amne') + '"]');
+      });
+      rader.forEach(function (rad) { q.append('amne', rad.getAttribute('data-amne')); });
+      kryss.forEach(function (k) { q.append('mal', k.value); });
+      begar.href = '/kontakt.html?' + q;
+      begar.parentNode.hidden = !rader.length;
+      /* Rutan läses upp när den ändras. Ett mål till i samma utbildning ändrar inget. */
+      if (visat === q.getAll('amne').join()) return;
+      visat = q.getAll('amne').join();
+      svar.textContent = '';
+      if (!rader.length) svar.appendChild(tomt);
+      rader.forEach(function (rad) {
+        var traff = document.createElement('div');
+        traff.className = 'mal-traff';
+        /* Organisationsutveckling har ingen egen sida, raden går till formuläret. En länk
+           dit härifrån skulle tappa målen, det gör inte knappen. */
+        var namn = document.createElement(rad.pathname === '/kontakt.html' ? 'span' : 'a');
+        if (namn.tagName === 'A') namn.href = rad.href;
+        namn.className = 'mal-namn';
+        namn.textContent = rad.querySelector('.register-title').textContent;
+        traff.appendChild(namn);
+        traff.appendChild(rad.querySelector('.register-meta').cloneNode(true));
+        if (rad.getAttribute('data-amne') === 'ledarskap') {
+          var not = document.createElement('p');
+          not.textContent = 'Temana väljs utifrån kartläggningen vid första tillfället.';
+          traff.appendChild(not);
+        }
+        svar.appendChild(traff);
+      });
+    };
+    valjare.hidden = false;
+    valjare.addEventListener('change', visaSvar);
+    /* Webbläsaren återställer kryssen efter bakåt, klart först vid pageshow. */
+    window.addEventListener('pageshow', visaSvar);
+  }
+
   /* Chips: filter på listsidor, flervalsknappar i formuläret.
-     kontakt.html?amne=excel förväljer ämnet, så länken från en kurssida sparar ett klick. */
-  var amne = new URLSearchParams(window.location.search).get('amne');
+     kontakt.html?amne=excel förväljer ämnet, så länken från en kurssida sparar ett klick.
+     Målväljaren skickar flera amne och målen som mal, ett per rad i fältet. */
+  var params = new URLSearchParams(window.location.search);
+  var amnen = params.getAll('amne');
+  var malFalt = document.getElementById('mal');
+  /* Bakåt: webbläsaren återställer det besökaren skrev, också ett tömt fält. */
+  var nav = performance.getEntriesByType('navigation')[0];
+  if (malFalt && !malFalt.value && !(nav && nav.type === 'back_forward')) {
+    malFalt.value = params.getAll('mal').join('\n').slice(0, 1000);
+  }
   var formChips = document.querySelectorAll('.chip[data-group]');
   /* Backar besökaren till sidan fyller webbläsaren i textfälten igen, men inte
      knapparna: ämne och format föll då tyst bort ur förfrågan. Valen speglas i ett
@@ -127,7 +184,7 @@
     formChips.forEach(function (c) { c.setAttribute('aria-pressed', kept.indexOf(c.textContent) !== -1 ? 'true' : 'false'); });
   });
   formChips.forEach(function (chip) {
-    if (amne && chip.getAttribute('data-group') === 'amne' && chip.getAttribute('data-value') === amne) {
+    if (chip.getAttribute('data-group') === 'amne' && amnen.indexOf(chip.getAttribute('data-value')) !== -1) {
       chip.setAttribute('aria-pressed', 'true');
     }
     chip.addEventListener('click', function () {

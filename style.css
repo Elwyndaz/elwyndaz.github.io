@@ -218,6 +218,19 @@ fieldset{min-inline-size:0}
 .ask-box .ask-mail{display:block;text-align:center;font:400 12.5px/1 var(--mono);color:var(--brod);text-decoration:none;margin-top:16px}
 .ask-box .ask-mail:hover{color:var(--accent)}
 
+/* målväljaren på startsidan */
+.mal-rad{display:grid;grid-template-columns:20px minmax(0,1fr);gap:20px;align-items:center;padding:17px 0;border-bottom:1px solid var(--linje);line-height:1.5;cursor:pointer;transition:background var(--t)}
+.mal-rad:hover{background:var(--papper-mork)}
+.mal-rad input{width:20px;height:20px;accent-color:var(--black);cursor:pointer}
+#mal-svar{font-size:14.5px;line-height:1.6;color:var(--brod)}
+.mal-traff{padding:14px 0;border-bottom:1px solid var(--linje)}
+.mal-traff:first-child{padding-top:0}
+.mal-traff p{margin-top:8px}
+#mal-svar+div{margin-top:22px}
+#malvaljare .ask-box{margin-top:-1px} /* ramen delar linje med rubrikraden */
+.mal-namn{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--black);margin-bottom:6px}
+a.mal-namn:hover{color:var(--accent)}
+
 /* källor / regler och underlag */
 .source-list{border-top:1px solid var(--black)}
 .source-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--linje);text-decoration:none;color:var(--black);transition:background var(--t),padding var(--t)}

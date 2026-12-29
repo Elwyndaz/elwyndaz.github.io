@@ -145,6 +145,38 @@ const server = http.createServer((req, res) => {
     'Mål med utbildningen: Rad ett\n12,5 timmar';
   if (utkast !== vantat) fails.push(`  kontakt.html: fel utkast ${JSON.stringify(utkast)}`);
 
+  // Malvaljaren pa startsidan: ratt utbildningar med registrets uppgifter, och bade
+  // amnen och mal ska folja med till formularet och utkastet (2026-12-29).
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const valjare = () => page.evaluate(() => ({
+    knapp: document.getElementById('mal-begar').offsetHeight > 0,
+    traffar: [...document.querySelectorAll('.mal-traff')].map(t => t.querySelector('.mal-namn').textContent + '|' + t.querySelector('.register-meta').innerHTML).join(),
+    register: ['excel', 'ledarskap'].map(a => document.querySelector(`.register-row[data-amne="${a}"]`))
+      .map(r => r.querySelector('.register-title').textContent + '|' + r.querySelector('.register-meta').innerHTML).join() }));
+  const kryssa = async () => { for (const a of ['excel', 'ledarskap']) await page.click(`.mal-rad:has([data-amne="${a}"])`); };
+  const tomt = await valjare();
+  await kryssa();
+  const valt = await valjare();
+  await kryssa(); // av igen
+  const avkryssat = await valjare();
+  if (tomt.knapp || tomt.traffar || avkryssat.knapp || avkryssat.traffar) fails.push('  index.html: malvaljaren visar knapp eller traff utan kryss');
+  if (!valt.knapp || valt.traffar !== valt.register) fails.push(`  index.html: malvaljaren visar "${valt.traffar}", registret "${valt.register}"`);
+  const mal = await page.evaluate(() => ['excel', 'ledarskap'].map(a => document.querySelector(`.mal-rad [data-amne="${a}"]`).value).join('\n'));
+  await kryssa();
+  await page.click('#mal-begar');
+  await page.waitForURL('**/kontakt.html?*');
+  await page.click('#forfragan [type=submit]');
+  const malUtkast = await page.inputValue('#form-draft');
+  if (!malUtkast.endsWith(`\n\nÄmne: Excel, Ledarskap\nMål med utbildningen: ${mal}`)) fails.push(`  malvaljaren: fel utkast ${JSON.stringify(malUtkast)}`);
+  // Bakat till formularet: besokarens egen andring vinner over malen i adressen, ocksa ett tomt falt.
+  for (const egen of ['Eget mål', '']) {
+    await page.fill('#mal', egen);
+    await page.goto(`http://127.0.0.1:${PORT}/om-oss.html`);
+    await page.goBack();
+    const falt = await page.inputValue('#mal');
+    if (falt !== egen) fails.push(`  kontakt.html: efter bakat star "${falt}" i malfaltet, inte "${egen}"`);
+  }
+
   for (const file of ['lasning.html', 'lanktips.html', 'podcast.html', '_site/artiklar/index.html']) {
     await page.goto(`http://127.0.0.1:${PORT}/${file}`);
     const fel = await page.evaluate(() => [...document.querySelectorAll('[data-filter-set] .chip')].filter(chip => {
@@ -175,5 +207,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();
