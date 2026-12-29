@@ -112,6 +112,21 @@
     });
   }
 
+  /* Före och efter på Excelsidan: ett steg i taget. Utan skriptet står alla tre under
+     varandra. Texten göms inuti sin aria-live-ruta, inte rutan, annars läses den inte upp. */
+  var stegVal = document.querySelectorAll('#fore-efter .steg-val button');
+  if (stegVal.length) {
+    var visaSteg = function (n) {
+      stegVal.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+      document.querySelectorAll('#fore-efter .steg').forEach(function (s, i) {
+        s.querySelectorAll('.blad, .steg-text > div').forEach(function (el) { el.hidden = i !== n; });
+      });
+    };
+    stegVal.forEach(function (b, i) { b.addEventListener('click', function () { visaSteg(i); }); });
+    visaSteg(0);
+    stegVal[0].parentNode.hidden = false;
+  }
+
   /* Målväljaren på startsidan: kryssade mål visar vilka utbildningar som passar och
      följer med till formuläret. Namn, länk och längd läses ur registret på samma sida,
      så att de bara står på ett ställe. */

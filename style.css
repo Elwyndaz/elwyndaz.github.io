@@ -144,6 +144,8 @@ section.band{padding:clamp(56px,7vw,110px) 0 0;scroll-margin-top:calc(-1*clamp(5
 .statement-rule{height:1px;background:rgba(242,239,232,.3);margin-bottom:22px}
 .statement p{font-size:16px;line-height:1.65;color:rgba(242,239,232,.72)}
 
+.statement-grid a{display:inline-block;margin-top:14px;padding:11px 0;color:var(--papper);text-underline-offset:4px}
+
 /* kolumnfält */
 .cols{display:grid;grid-template-columns:repeat(4,1fr)}
 .cols.three{grid-template-columns:repeat(3,1fr)}
@@ -234,6 +236,33 @@ fieldset{min-inline-size:0}
 #malvaljare .ask-box{margin-top:-1px} /* ramen delar linje med rubrikraden */
 .mal-namn{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--black);margin-bottom:6px}
 a.mal-namn:hover{color:var(--accent)}
+
+/* före och efter på Excelsidan. Bladet liknar Excel: rad- och kolumnnamn, och text
+   till vänster i en kolumn där talen står till höger. */
+.steg-val:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;padding-top:24px}
+.steg-val .chip{min-height:44px}
+.steg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);align-items:end}
+.blad{padding-top:28px}
+.formel{display:flex;gap:14px;align-items:baseline;max-width:none;padding:10px 0;border-top:1px solid var(--linje);font:400 13px/1.5 var(--mono)}
+.formel span{flex-shrink:0;color:var(--dampad)}
+.blad table{width:100%;border-collapse:collapse;counter-reset:kol rad 1;font:400 14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.blad .rapport{counter-reset:kol 4 rad 1}
+.blad caption{padding:12px 0;border-top:1px solid var(--linje);font:400 12px/1.4 var(--mono);color:var(--dampad);text-align:left}
+.blad th,.blad td{padding:8px 12px;border:1px solid var(--linje);font-weight:400;text-align:left;vertical-align:baseline}
+.blad tr>:last-child{text-align:right;border-right:none}
+.blad thead th{padding-top:6px;font-weight:500;vertical-align:bottom}
+/* Kolumnbokstav och radnummer är dekor: tom alternativtext, så att de inte läses upp. */
+.blad thead th::before{counter-increment:kol;content:counter(kol,upper-alpha);content:counter(kol,upper-alpha)/"";display:block;font-weight:400;font-size:11px;color:var(--dampad)}
+.blad tr::before{content:"";display:table-cell;vertical-align:baseline;width:28px;padding-right:8px;font-size:11px;color:var(--dampad)}
+.blad table:not(.tabell) tfoot tr::before,.blad tbody tr::before{counter-increment:rad;content:counter(rad);content:counter(rad)/""}
+.blad tfoot th,.blad tfoot td{border-top:1px solid var(--black);border-bottom:1px solid var(--black);font-weight:500}
+.blad tr>.fel{color:var(--accent);text-align:left}
+.fel small{float:right;font-size:11px;line-height:1.8}
+.steg-text p{font-size:17px;line-height:1.65;color:var(--brod);max-width:46ch}
+.steg-text p+p{margin-top:12px}
+.steg-text strong{font-weight:600;color:var(--black)}
+.steg-not{margin-top:28px;font-size:15px;color:var(--brod)}
+.steg-not a{display:inline-block;padding:16px 0;line-height:1.4}
 
 /* källor / regler och underlag */
 .source-list{border-top:1px solid var(--black)}
@@ -366,6 +395,8 @@ fieldset.field{padding-top:0}
   .ask-box{position:static}
   .mal-rad input:checked~.mal-till{display:block}
   .portrait{max-width:420px}
+  .steg{grid-template-columns:minmax(0,640px)}
+  .steg-text>div{padding-top:18px}
 }
 @media(max-width:900px){
   .register-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 0}
@@ -380,6 +411,9 @@ fieldset.field{padding-top:0}
   .link-row .l-meta{grid-column:2;font-size:11.5px}
 }
 @media(max-width:780px){
+  .blad table{font-size:12.5px}
+  .blad th,.blad td{padding:7px 6px}
+  .blad tr::before{width:22px;padding-right:4px}
   .main-nav{display:none}
   .menu-btn{display:flex}
   .hero-top{grid-template-columns:1fr;gap:28px;align-items:start}
@@ -401,6 +435,7 @@ fieldset.field{padding-top:0}
   .person-mer{grid-column:1/-1}
   .numbered li{grid-template-columns:40px 1fr;gap:16px}
 }
+@media(max-width:360px){.blad table{font-size:11px}.blad th,.blad td{padding:7px 4px}.fel small{font-size:10px;line-height:1.6}}
 /* Förstorad text (200 %) bröt sidfotens ord mitt i. em följer textstorleken, så vid
    normal text gäller ingen av dem: 320 px skärm ger 17,5em, 781 px ger drygt 40em. */
 @container(max-width:40em){.footer-cols{grid-template-columns:1fr 1fr;gap:28px}}
@@ -410,7 +445,14 @@ fieldset.field{padding-top:0}
   .chip.active,.chip[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
 }
 /* Sektioner man inte scrollat till är genomskinliga och blev tomma ytor i utskriften. */
-@media print{.reveal.pre{opacity:1;transform:none}}
+@media print{
+  .reveal.pre{opacity:1;transform:none}
+  .steg-val:not([hidden]){display:none}
+  .steg [hidden]{display:block}
+  .steg{display:block;break-inside:avoid}
+  .steg-text>div{padding-top:18px}
+  #fore-efter .section-head{break-after:avoid}
+}
 @media(prefers-reduced-motion:reduce){
   .reveal.pre{opacity:1;transform:none}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}

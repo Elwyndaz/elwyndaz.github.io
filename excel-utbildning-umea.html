@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://orgutveckling.se/excel-utbildning-umea.html">
 <link rel="preload" href="/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=2026-12-29d">
+<link rel="stylesheet" href="/style.css?v=2026-12-29e">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Centrum för Organisations-Utveckling">
@@ -123,6 +123,89 @@
         <div class="fact-label">Upplägg</div>
         <div class="fact-value">Företagsinternt &middot; 4&ndash;15 pers</div>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="fore-efter">
+    <div class="section-head">
+      <h2>Från rörig fil till färdig rapport</h2>
+      <span class="meta">Påhittat exempel</span>
+    </div>
+    <div class="steg-val" role="group" aria-label="Steg i exemplet" hidden>
+      <button type="button" class="chip" aria-pressed="true">1 Som filen ser ut</button>
+      <button type="button" class="chip" aria-pressed="false">2 Städad</button>
+      <button type="button" class="chip" aria-pressed="false">3 Sammanställd</button>
+    </div>
+    <div class="steg">
+      <div class="blad">
+        <p class="formel"><span>Formel</span><code>=SUMMA(C2:C9)</code></p>
+        <table>
+          <caption>Utlägg i mars, som filen ser ut</caption>
+          <thead><tr><th scope="col">Datum</th><th scope="col">Avdelning</th><th scope="col">Belopp</th></tr></thead>
+          <tbody>
+            <tr><td>2026-03-02</td><td>Hemtjänst</td><td>1240</td></tr>
+            <tr><td>2026-03-04</td><td>Förskola</td><td class="fel">860:- <small>text</small></td></tr>
+            <tr><td>2026-03-05 (to)</td><td>hemtj.</td><td>2150</td></tr>
+            <tr><td>2026-03-09</td><td>Kök</td><td>430</td></tr>
+            <tr><td>2026-03-09</td><td>Förskolan</td><td>1300</td></tr>
+            <tr><td>2026-03-12</td><td>Hemtjänst</td><td class="fel">1475:- <small>text</small></td></tr>
+            <tr><td>2026-03-16</td><td>kök</td><td class="fel">390:- <small>text</small></td></tr>
+            <tr><td>2026-03-18</td><td>Förskola</td><td>955</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Summa</th><td>6&nbsp;075</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="steg-text" aria-live="polite"><div>
+        <p><strong>Summan ser rimlig ut men är 2&nbsp;725&nbsp;kr för låg.</strong> Tre belopp är text, och Excel hoppar över dem utan att säga till.</p>
+        <p>Samma avdelning är dessutom skriven på flera sätt.</p>
+      </div></div>
+    </div>
+    <div class="steg">
+      <div class="blad">
+        <p class="formel"><span>Formel</span><code>=SUMMA(Utlägg[Belopp])</code></p>
+        <table class="tabell">
+          <caption>Samma rader, som tabellen Utlägg</caption>
+          <thead><tr><th scope="col">Datum</th><th scope="col">Avdelning</th><th scope="col">Belopp</th></tr></thead>
+          <tbody>
+            <tr><td>2026-03-02</td><td>Hemtjänst</td><td>1&nbsp;240</td></tr>
+            <tr><td>2026-03-04</td><td>Förskola</td><td>860</td></tr>
+            <tr><td>2026-03-05</td><td>Hemtjänst</td><td>2&nbsp;150</td></tr>
+            <tr><td>2026-03-09</td><td>Kök</td><td>430</td></tr>
+            <tr><td>2026-03-09</td><td>Förskola</td><td>1&nbsp;300</td></tr>
+            <tr><td>2026-03-12</td><td>Hemtjänst</td><td>1&nbsp;475</td></tr>
+            <tr><td>2026-03-16</td><td>Kök</td><td>390</td></tr>
+            <tr><td>2026-03-18</td><td>Förskola</td><td>955</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" colspan="2">Summa, i en egen cell</th><td>8&nbsp;800</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="steg-text" aria-live="polite"><div>
+        <p><strong>Nu stämmer summan: 8&nbsp;800&nbsp;kr.</strong> Beloppen är tal, datumen är riktiga datum och varje avdelning stavas på ett sätt.</p>
+        <p>Raderna är en tabell med namnet Utlägg. En ny rad direkt under den kommer med av sig själv.</p>
+      </div></div>
+    </div>
+    <div class="steg">
+      <div class="blad">
+        <p class="formel"><span>Formel</span><code>=SUMMA.OMF(Utlägg[Belopp];Utlägg[Avdelning];E2)</code></p>
+        <table class="rapport">
+          <caption>Utlägg per avdelning</caption>
+          <thead><tr><th scope="col">Avdelning</th><th scope="col">Belopp</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hemtjänst</th><td>4&nbsp;865</td></tr>
+            <tr><th scope="row">Förskola</th><td>3&nbsp;115</td></tr>
+            <tr><th scope="row">Kök</th><td>820</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Summa</th><td>8&nbsp;800</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="steg-text" aria-live="polite"><div>
+        <p><strong>Fyll på med nya rader, så räknar rapporten om sig själv.</strong> Formeln räknar ut raden för Hemtjänst, och de andra raderna har samma formel.</p>
+        <p>En pivottabell ger samma siffror, men den måste uppdateras när det kommer nya rader.</p>
+      </div></div>
+    </div>
+    <div class="steg-not">
+      <p>Exemplet är påhittat. På utbildningen arbetar vi i era egna filer.</p>
+      <a href="/kontakt.html?amne=excel&amp;mal=St%C3%A4da%20en%20r%C3%B6rig%20fil%20och%20f%C3%A5%20en%20sammanst%C3%A4llning%20som%20g%C3%A5r%20att%20lita%20p%C3%A5" class="mono-link">Har ni en sådan fil? Begär förslag</a>
     </div>
   </section>
 
@@ -328,6 +411,6 @@
   </div>
 </footer>
 
-<script src="/site.js?v=2026-12-29b"></script>
+<script src="/site.js?v=2026-12-29c"></script>
 </body>
 </html>

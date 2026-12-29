@@ -64,7 +64,7 @@ const server = http.createServer((req, res) => {
   // den har, sa checken matte fel filer och sa OK (upptackt 2026-11-24).
   await new Promise(r => server.listen(0, '127.0.0.1', r)); // aldrig ut pa natverket
   const PORT = server.address().port;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--mute-audio'] });
   const fails = [];
 
   for (const width of WIDTHS) {
@@ -167,6 +167,47 @@ const server = http.createServer((req, res) => {
     if (avvik.length) fails.push(`  ${file}: star inte ordagrant pa Om oss: ${avvik.join(' | ')}`);
   }
 
+  // Fore och efter pa Excelsidan: ett steg i taget, siffrorna maste ga ihop och lanken ska
+  // fylla i formularet. I utskrift och utan site.js syns alla tre stegen (2026-12-29).
+  const EXCEL = `http://127.0.0.1:${PORT}/excel-utbildning-umea.html`;
+  const steg = p => p.evaluate(() => [...document.querySelectorAll('#fore-efter .steg')].map(s =>
+    +(s.querySelector('table').offsetHeight > 0 && s.querySelector('.steg-text p').offsetHeight > 0)).join(''));
+  await page.goto(EXCEL);
+  const stegKnappar = page.locator('#fore-efter .steg-val button');
+  for (const [i, vantar] of [[-1, '100'], [1, '010'], [2, '001'], [0, '100']]) { // -1: utan klick
+    if (i >= 0) await stegKnappar.nth(i).click();
+    const tryckt = (await stegKnappar.evaluateAll(l => l.map(b => +(b.getAttribute('aria-pressed') === 'true')))).join('');
+    const syns = await steg(page);
+    if (syns !== vantar || tryckt !== vantar) fails.push(`  Excelsidan: efter knapp ${i + 1} syns steg ${syns} och nedtryckt ar ${tryckt}, inte ${vantar}`);
+  }
+  // Summan raknas som Excel gor: text (.fel) hoppas over, och skillnaden ska vara den texten sager.
+  const summor = await page.evaluate(() => [...document.querySelectorAll('#fore-efter .steg')].map(s => {
+    const tal = e => parseInt(e.textContent.replace(/\s/g, ''), 10);
+    const rader = [...s.querySelectorAll('tbody td:last-child')];
+    const namn = s.querySelectorAll('tbody tr').length === 8 ? {} : null;
+    if (namn) s.querySelectorAll('tbody tr').forEach(r => { const n = r.children[1].textContent; namn[n] = (namn[n] || 0) + tal(r.lastElementChild); });
+    return { visad: tal(s.querySelector('tfoot td')), raknad: rader.filter(r => r.className !== 'fel').reduce((a, r) => a + tal(r), 0),
+      text: rader.filter(r => r.className === 'fel').reduce((a, r) => a + tal(r), 0), namn,
+      rapport: [...s.querySelectorAll('tbody tr')].map(r => r.children[0].textContent + tal(r.lastElementChild)).join(),
+      forklaring: s.querySelector('.steg-text').textContent.replace(/\s/g, '') };
+  }));
+  const [rorig, stadad, rapport] = summor;
+  if (summor.some(s => s.visad !== s.raknad) || rorig.visad + rorig.text !== stadad.visad || rapport.visad !== stadad.visad ||
+      !rorig.forklaring.includes(rorig.text + 'kr') || rapport.rapport !== Object.entries(stadad.namn).map(e => e.join('')).join())
+    fails.push(`  Excelsidan: exemplets siffror gar inte ihop ${JSON.stringify(summor)}`);
+  await page.emulateMedia({ media: 'print' });
+  if (await steg(page) !== '111') fails.push('  utskrift Excelsidan: alla tre stegen syns inte');
+  await page.emulateMedia({ media: 'screen' });
+  await page.click('#fore-efter .steg-not a');
+  await page.waitForURL('**/kontakt.html?*');
+  const ifyllt = await page.evaluate(() => [...document.querySelectorAll('#forfragan [aria-pressed="true"]')].map(c => c.textContent) + '|' + document.getElementById('mal').value);
+  if (ifyllt !== 'Excel|Städa en rörig fil och få en sammanställning som går att lita på') fails.push(`  Excelsidan: lanken fyllde i "${ifyllt}"`);
+  const utanJs = await browser.newPage({ javaScriptEnabled: false });
+  await utanJs.goto(EXCEL);
+  const allaSteg = await steg(utanJs); // evaluate gar aven med sidans skript avstangda
+  if (allaSteg !== '111' || await utanJs.locator('.steg-val').isVisible()) fails.push(`  Excelsidan utan skript: steg ${allaSteg}, inte 111, eller knapparna syns`);
+  await utanJs.close();
+
   // Malvaljaren pa startsidan: ratt utbildningar med registrets uppgifter, och bade
   // amnen och mal ska folja med till formularet och utkastet (2026-12-29).
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
@@ -241,5 +282,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, fore och efter, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();
