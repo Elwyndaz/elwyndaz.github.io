@@ -180,6 +180,16 @@ const server = http.createServer((req, res) => {
     const syns = await steg(page);
     if (syns !== vantar || tryckt !== vantar) fails.push(`  Excelsidan: efter knapp ${i + 1} syns steg ${syns} och nedtryckt ar ${tryckt}, inte ${vantar}`);
   }
+  // Pa mobil lag forklaringen under tabellen, utanfor skarmen nar man bytt steg. 393x660: telefon
+  // med webblasarens falt framme. Formeln ska ha sajtens typsnitt, code har annars webblasarens (2026-12-29).
+  await page.setViewportSize({ width: 393, height: 660 });
+  await page.evaluate(() => document.getElementById('fore-efter').scrollIntoView({ behavior: 'instant' }));
+  for (let i = 0; i < 3; i++) {
+    await stegKnappar.nth(i).click();
+    const under = await page.locator('#fore-efter .steg').nth(i).locator('.steg-text p').first().evaluate(p => Math.round(p.getBoundingClientRect().bottom - innerHeight));
+    if (under > 0) fails.push(`  Excelsidan 393x660: forklaringen till steg ${i + 1} slutar ${under} px under skarmen`);
+  }
+  if (!await page.evaluate(() => getComputedStyle(document.querySelector('.formel code')).fontFamily.includes('Plex Mono'))) fails.push('  Excelsidan: formeln har inte sajtens typsnitt');
   // Summan raknas som Excel gor: text (.fel) hoppas over, och skillnaden ska vara den texten sager.
   const summor = await page.evaluate(() => [...document.querySelectorAll('#fore-efter .steg')].map(s => {
     const tal = e => parseInt(e.textContent.replace(/\s/g, ''), 10);

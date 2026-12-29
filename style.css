@@ -245,6 +245,7 @@ a.mal-namn:hover{color:var(--accent)}
 .blad{padding-top:28px}
 .formel{display:flex;gap:14px;align-items:baseline;max-width:none;padding:10px 0;border-top:1px solid var(--linje);font:400 13px/1.5 var(--mono)}
 .formel span{flex-shrink:0;color:var(--dampad)}
+.formel code{font:inherit}
 .blad table{width:100%;border-collapse:collapse;counter-reset:kol rad 1;font:400 14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
 .blad .rapport{counter-reset:kol 4 rad 1}
 .blad caption{padding:12px 0;border-top:1px solid var(--linje);font:400 12px/1.4 var(--mono);color:var(--dampad);text-align:left}
@@ -396,7 +397,8 @@ fieldset.field{padding-top:0}
   .mal-rad input:checked~.mal-till{display:block}
   .portrait{max-width:420px}
   .steg{grid-template-columns:minmax(0,640px)}
-  .steg-text>div{padding-top:18px}
+  .steg-text{order:-1}
+  .steg-text>div{padding-top:28px}
 }
 @media(max-width:900px){
   .register-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 0}
