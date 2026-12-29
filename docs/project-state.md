@@ -9,7 +9,7 @@
 
 ## Om projektet
 
-- **Vad**: Webbplats för Centrum för Organisations-Utveckling (COU) i Umeå.
+- **Vad**: Webbplats för Centrum för organisationsutveckling (COU) i Umeå.
   Excel-utbildning, BAM-utbildning (Bättre Arbetsmiljö), ledarskapsutbildning
   och organisationsutveckling.
 - **Hosting**: GitHub Pages, domän `orgutveckling.se` (se `CNAME`). Domänen

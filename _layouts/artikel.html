@@ -9,12 +9,12 @@
 <title>{{ page.seo_title | default: page.title }}</title>
 <meta name="description" content="{{ page.description }}">
 <link rel="canonical" href="{{ page.url | prepend: site.url }}">
-<link rel="preload" href="/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/newsreader-normal-latin.woff2?v=2026-12-29" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=2026-12-29">
 <link rel="stylesheet" href="/style.css?v=2026-12-29f">
 
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Centrum för Organisations-Utveckling">
+<meta property="og:site_name" content="Centrum för organisationsutveckling">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ page.url | prepend: site.url }}">
@@ -39,7 +39,7 @@
   "author": {"@type": "Person", "name": "Patrik Löfgren", "url": "https://orgutveckling.se/om-oss.html"},
   "publisher": {
     "@type": "Organization",
-    "name": "Centrum för Organisations-Utveckling",
+    "name": "Centrum för organisationsutveckling",
     "url": "https://orgutveckling.se",
     "logo": {"@type": "ImageObject", "url": "https://orgutveckling.se/logo.webp"}
   },
@@ -158,7 +158,7 @@
     <div class="footer-cols">
       <div class="footer-brand">
         <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
-        <p>Centrum för Organisationsutveckling<br>Umeå, Västerbotten<br><a href="tel:+46722211337" style="color:inherit">072-221 13 37</a></p>
+        <p>Centrum för organisationsutveckling<br>Umeå, Västerbotten<br><a href="tel:+46722211337" style="color:inherit">072-221 13 37</a></p>
       </div>
       <div class="footer-col">
         <span class="footer-col-title">Utbildningar</span>
@@ -185,7 +185,7 @@
     <div class="footer-bottom">
       <span>orgutveckling.se</span>
       <a href="/integritetspolicy.html">Integritetspolicy</a>
-      <span>&copy; {{ site.time | date: '%Y' }} Centrum för Organisationsutveckling</span>
+      <span>&copy; {{ site.time | date: '%Y' }} Centrum för organisationsutveckling</span>
     </div>
   </div>
 </footer>
