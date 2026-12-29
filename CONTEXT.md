@@ -57,6 +57,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   `site.js` visar ett i taget med `hidden`, och utskriften visar alla. Radnummer och kolumnbokstäver
   ritas av CSS. Ändras en siffra måste de andra följa med (`check_layout.js` räknar om dem), och
   exemplet ska köras i svensk Excel igen. Siffrorna är påhittade och det ska stå på sidan.
+  Under 1 000 px står förklaringen före tabellen (`order` i CSS), annars syns den inte när man byter steg på mobil.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
   överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra

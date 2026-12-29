@@ -510,3 +510,12 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [ ] `[P3]` `[needs-triage]` "Måste vi gå BAM?" som en kort väljare i den befintliga artikeln: roll, avtal och bransch ger vad som gäller, med länk till reglerna. Varje svar kräver en juridisk källa, och artikeln har redan ett påstående utan stöd (faktafynden 2026-11-18).
 - [ ] `[P3]` `[needs-triage]` Kursplan dag för dag på Excel- och BAM-sidorna. Konkurrenterna har det, men bara Patrik vet vad som händer under dagen, och BAM-sidan är kontrollgrupp. Hör ihop med punkten om innehåll till listorna 01–05.
 - De två andra idéerna från jämförelsen, utskriftsvänlig sammanfattning och programmen sida vid sida, står redan under "Målväljaren 2026-12-29".
+
+## Före och efter provad, 2026-12-29
+
+Oberoende prov av `006163a` och `703c56b` i Chromium och WebKit, sju skärmstorlekar från 320x568 till 1280x800, plus hela diffen läst. Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska7-prov-elwyndaz.github.io/` (`probe.js`).
+
+- [x] `[P2]` På mobil låg förklaringen under tabellen, så den som bytte steg såg inte varför summan var fel eller rätt: på en 393x660-skärm (telefon med webbläsarens fält framme) slutade den 55 till 176 px under skärmkanten. **Gjort:** i en spalt (högst 1 000 px) står förklaringen direkt under knapparna, `style.css?v=2026-12-29f`. Datorvyn är oförändrad.
+- [x] `[P3]` Formeln i exemplet visades i webbläsarens eget typsnitt och bröts mitt i "Avdelning" på mobil. **Gjort:** sajtens typsnitt, och radbrytning efter semikolon.
+- **Evidens:** `check_layout.js` föll på alla tre stegen och på typsnittet före, och går igenom efter. Skärmbilder vid 393 och 1280 px granskade.
+- Genomgånget utan fynd: tangentbord, dubbelklick, omladdning mitt i (börjar om på steg 1), länken till förfrågan med ämne och mål, bakåt, ankaret från startsidan också när `site.js` är 1,5 s sen, utskrift och läget utan skript. Betygen går ihop med underlaget: (6 x 4,5 + 5 x 4,7) / 11 = 4,59. Diffen innehåller inget nytt beroende, inget externt anrop och ingen ändring av CSP eller arbetsflöden.

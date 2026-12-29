@@ -562,3 +562,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - `006163a`: föreläsarens betyg 4,6 i stället för 4,7 och antal svar bredvid varje siffra. `703c56b`: exemplet "Från rörig fil till färdig rapport" på Excelsidan, länkat från startsidan. `style.css?v=2026-12-29e`, `site.js?v=2026-12-29c`. BAM-sidan fick bara nya versionsparametrar. Kontrollerat live. Evidens i BACKLOG "Före och efter 2026-12-29".
 - Kvar för Patrik: originalsvaren från utvärderingarna, och om exemplet liknar deltagarnas filer.
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-29: före och efter provad (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229jr`, gren `forska7-prov/2026-12-29` från `606f66c`. reviewedAt 2026-12-29.
+- Två fel rättade på Excelsidan: förklaringen hamnade utanför skärmen på mobil, och formeln hade fel typsnitt och bröts mitt i ett ord. `style.css?v=2026-12-29f`. BAM-sidan fick bara den nya versionsparametern. Evidens i BACKLOG "Före och efter provad, 2026-12-29".
+- Inte testat: skärmläsare, riktig telefon.
