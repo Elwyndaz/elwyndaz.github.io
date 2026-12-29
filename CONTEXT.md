@@ -2,7 +2,7 @@
 
 ## Product intent
 
-Webbplats för Centrum för Organisations-Utveckling i Umeå. Excelutbildning,
+Webbplats för Centrum för organisationsutveckling i Umeå. Excelutbildning,
 BAM-utbildning och ledarskapsutbildning. Målet är lokal synlighet i sökning, inte
 volym.
 
@@ -120,14 +120,14 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   som `check_faq.py`. JSON-LD är data och berörs inte. `style=`-attribut finns
   kvar, så `style-src` behöver fortfarande `'unsafe-inline'`.
 - **Typsnitten ligger på egen domän, i `fonts/`** (sedan 2026-11-25). `fonts/fonts.css` har
-  `@font-face` för latin och latin-ext, hämtade från Google Fonts samma dag (samma
-  filer, samma `opsz`-axel, skärmbilder av sex sidor i 390 och 1440 px pixelidentiska före och efter); övriga
+  `@font-face` för latin och latin-ext, hämtade från Google Fonts. Newsreader är
+  låst till `opsz` 72 sedan 2026-12-29 (`Newsreader:ital,opsz,wght@0,72,300..400;1,72,300..400`), hälften så tung som med hela axeln; övriga
   delmängder behövs inte för sajtens tecken. Alla sidor och `cv.html` länkar
-  `/fonts/fonts.css` med en vanlig `<link rel="stylesheet">`, ingen preload med
+  `/fonts/fonts.css?v=ÅÅÅÅ-MM-DD` med en vanlig `<link rel="stylesheet">`, ingen preload med
   inline-hanterare (CSP). Ingen begäran går längre till Google, vilket
   integritetspolicyn (version 1.2) säger. Ny vikt eller familj: hämta filerna, lägg
   till `@font-face` i `fonts.css`, aldrig en länk till Google Fonts.
-- **Rubriktypsnittet förladdas** (sedan 2026-12-23): `<link rel="preload" href="/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>` före `fonts.css` på 17 sidor. Byts filen i `fonts.css` måste adressen här följa med, annars hämtas två typsnitt.
+- **Rubriktypsnittet förladdas** (sedan 2026-12-23): `<link rel="preload" href="/fonts/newsreader-normal-latin.woff2?v=2026-12-29" as="font" type="font/woff2" crossorigin>` före `fonts.css` på 17 sidor. Byts filen eller dess `?v=` i `fonts.css` måste adressen här följa med, annars hämtas två typsnitt.
 - **Besöksmätningen skickar till `/cdn-cgi/rum` på egen domän**, så `connect-src 'self'` i CSP:n räcker (kontrollerat live 2026-12-23 i Chromium, Firefox och WebKit: 204, inga CSP-fel). En nolla i "Sidvisningar 7d" kan vara Cloudflares sampling: rapporten 2026-11-02 sa 0 totalt men listade 40 visningar per sida. Egna live-kontroller skickar också mätdata, blockera `**/cdn-cgi/rum*` i skripten.
 - **`/ai/` ska förbli 404. Bygg ingen vidarebefordran dit.** Beslutat 2026-08-15.
   Sidan flyttade till `buildapp.se/ai/` och den gamla adressen ligger kvar
@@ -213,8 +213,8 @@ Petrol, Lera, Papper) och den gamla `.cou-mark`-loggan utgår helt, utom i
 `cv.html`.
 
 Ordmärket är `ORG / UTVECKLING`. Det fullständiga namnet, Centrum för
-Organisationsutveckling, står i footern och i `<title>`. Strukturerad data,
-`og:site_name` och `_config.yml` skriver "Organisations-Utveckling" (se BACKLOG, needs-info).
+organisationsutveckling, skrivs likadant överallt: text, `<title>`, `og:`, strukturerad
+data och `_config.yml` (sedan 2026-12-29, bara första ordet har stor bokstav).
 
 Fyra rörelser, inga fler: registerrad tonar och dras in 12 px vid hover (180 ms),
 sektion tonar in 8 px underifrån en gång vid scroll (av på mobil), mobilmenyn är

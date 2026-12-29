@@ -568,3 +568,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1229jr`, gren `forska7-prov/2026-12-29` från `606f66c`. reviewedAt 2026-12-29.
 - Två fel rättade på Excelsidan: förklaringen hamnade utanför skärmen på mobil, och formeln hade fel typsnitt och bröts mitt i ett ord. `style.css?v=2026-12-29f`. BAM-sidan fick bara den nya versionsparametern. Evidens i BACKLOG "Före och efter provad, 2026-12-29".
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-29: Patriks svar (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229y`, gren `svar2/2026-12-29` från `9caf0f2`. reviewedAt 2026-12-29.
+- Fyra av hans sex svar utförda: lättare rubriktypsnitt, faktafelen i sex artiklar, en stavning av namnet, "litet bolag" borta från Kontakt. `fonts.css` och Newsreaderfilerna har `?v=2026-12-29`. BAM-sidan fick bara namnet, typsnittet och versionsparametrarna. Evidens i BACKLOG "Patriks svar 2026-12-29".
+- Väntar på hans bekräftelse i chatten: cacheregeln och Googles adresser i CSP:n, båda i Cloudflare.
+- Inte testat: skärmläsare, riktig telefon.
