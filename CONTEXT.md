@@ -248,8 +248,11 @@ aldrig. Allt respekterar `prefers-reduced-motion`.
   använder `cv.js` och berörs inte.
 - **FAQ-innehållet ligger kvar** på startsidan och på varje landningssida,
   tillsammans med `FAQPage`-schema. Det är billig och konkret SEO-yta.
-- **Utvärderingssiffrorna 4,8 / 4,7 / 100 % måste vara sanna och stå kvar.** Det
-  är de som skiljer ett påstående från ett löfte. Även kritiken publiceras.
+- **Utvärderingssiffrorna 4,8 / 4,6 / 100 % måste vara sanna och stå kvar.** Det
+  är de som skiljer ett påstående från ett löfte. Även kritiken publiceras. Antalet svar står
+  bredvid varje siffra (sedan 2026-12-29), för de bygger på olika frågor: 4,8 är kurs 1 (sex svar),
+  100 % är kurs 2 (fem av fem), och föreläsaren är båda vägda, (6 × 4,5 + 5 × 4,7) / 11 = 4,59.
+  Källan är betygen per kurs på `case.html`. Där står kurs 2:s 4,7 kvar tills originalsvaren hittas.
 - **Artikelserien** är **en artikel i månaden**, kategoriserad Excel, Arbetsmiljö
   eller Ledarskap, för långsiktig auktoritet snarare än snabba resultat. Ändrat
   2026-10-31 av Patrik från en i veckan. Artiklar skrivs i förväg och dateras
