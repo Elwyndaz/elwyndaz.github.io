@@ -475,3 +475,15 @@ Oberoende prov av `5c3ad6b` i Chromium, Firefox och WebKit vid 393 och 1280 px, 
 - [x] `[P3]` "Skicka förfrågan" gjorde inget om en länk med `?mal=` kapades mitt i en emoji vid 1 000 tecken. Kan bara hända med en egenskriven länk. **Gjort:** det halva tecknet tas bort.
 - Genomgånget utan fynd: länken `/#utbildningar` landar rätt också när `site.js` är 0,6 s sen, åtta mål och fyra ämnen följer med, axe 0 fel på startsidan vid 320, 393, 1000 och 1280 px, 200 % text utan överflöd. Diffen innehåller inget nytt beroende, inget externt anrop och ingen ändring av CSP eller arbetsflöden.
 - Kvar: laddas startsidan om töms kryssen i Chromium och WebKit, Firefox behåller dem. Samma orsak och beslut som formulärets omladdning (Kvotbatch 4).
+
+## Vem ni möter, 2026-12-29
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska5-elwyndaz.github.io/` (`shot.js`, `fore200.js`).
+
+- [x] `[P2]` Startsidan sa aldrig vem som håller utbildningarna, och på Excel och Ledarskap stod varken namn eller telefonnummer i innehållet. **Gjort 2026-12-29:** startsidan har sektionen "Vem ni möter" efter utbildningarna (porträtt, namn, två meningar och tre faktarader från Om oss, telefon), och förfrågningsrutan på Kontakt, Excel och Ledarskap börjar med porträtt och namn som länkar till Om oss. Excel och Ledarskap fick också telefonnumret i rutan. `style.css?v=2026-12-29c`. **Evidens:** `shot.js` mot lokalt bygge i Chromium, Firefox och WebKit vid 320, 393 och 1280 px: porträttet laddas, 0 konsolfel, ingen sida bredare än skärmen, länkarna minst 44 px höga, rutan ryms med knappen vid 1280x720. Axe 0 fel på de fyra sidorna, layoutförskjutningen högst 0,0005 högre än före. Syns utan `site.js` och i utskrift. `check_layout.js` vaktar porträtt, telefonlänk och ordagrann text, och faller när en faktarad eller telefonlänken ändras. Skärmbilder granskade.
+- [x] `[P3]` Porträttet på Om oss var utdraget på höjden: 353x707 px på mobil och 520x707 px på dator, fast stilmallen säger 4:5. Bildens `height`-attribut vann. **Gjort:** `height:auto` på `.portrait`, nu 353x441 och 520x650 px (`fore200.js`).
+- Känt sedan tidigare, oförändrat: vid 200 % text är Kontakt 29 px för bred på 393 px skärm och 102 px på 320 px, startsidan, Excel och Ledarskap 21 px på 320 px. Samma mått före och efter, inget av det nya sticker ut.
+- [ ] `[P3]` `[needs-Patrik]` Ska BAM-sidan få samma personrad? Prevent-diplomet väger tyngst där, men sidan är kontrollgrupp för sökordstestet.
+- [ ] `[P3]` `[needs-triage]` Skriva ut bredvid startsidans betyg att de bygger på elva svar från två Excelutbildningar, med länk till kritiken. Först när siffrorna är kontrollerade (Kvotbatch 2 och 3).
+- [ ] `[P3]` `[needs-triage]` Visa på startsidan vad som händer efter en förfrågan (svar inom en arbetsdag, förslag med pris, datum tillsammans). Står i dag bara på Kontakt och Tack, och överlappar delvis "Hur vi arbetar".
+- De två andra idéerna från jämförelsen, utskriftsvänlig sammanfattning per utbildning och programmen sida vid sida, står redan under "Målväljaren 2026-12-29".

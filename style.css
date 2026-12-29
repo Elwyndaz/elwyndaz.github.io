@@ -272,7 +272,8 @@ fieldset.field{padding-top:0}
 
 /* om oss */
 .about-grid{display:grid;grid-template-columns:520px 1fr;gap:clamp(32px,5vw,72px);align-items:start}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+/* height:auto: annars vinner bildens height-attribut (707) över 4/5. */
+.portrait{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
 .about-text p{font-size:17px;line-height:1.7;color:var(--brod);margin-bottom:20px}
 /* Avslutningen pa om-oss: samma inline-fallla som hero hade, flyttad hit sa att
    mediefragan faktiskt kommer at 260px-spalten. */
@@ -288,6 +289,20 @@ fieldset.field{padding-top:0}
 .stat-cell:last-child{padding-right:0}
 .stat-num{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em}
 .stat-label{font:400 12px/1.4 var(--mono);color:var(--dampad);margin-top:10px}
+
+/* Vem ni möter: startsidan, och raden överst i förfrågningsrutan */
+.person-grid{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px clamp(32px,5vw,72px);align-items:start;padding-top:32px}
+.person-grid .portrait{grid-row:span 2}
+.person-grid h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.03em}
+.person-roll{display:block;font:400 12px/1.6 var(--mono);color:var(--dampad)}
+.person-grid .person-roll{margin-top:12px}
+.person-mer p{font-size:17px;line-height:1.7;color:var(--brod);margin-bottom:12px}
+.person-mer .facts{margin-top:24px}
+.person-lankar{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:12px}
+.person-lankar a{padding:16px 0} /* 44 px att träffa */
+.ask-person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:18px;text-decoration:none}
+.ask-person b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;letter-spacing:-.02em;transition:color var(--t)}
+.ask-person:hover b{color:var(--accent)}
 
 /* artikeltext */
 .prose{max-width:68ch}
@@ -378,6 +393,9 @@ fieldset.field{padding-top:0}
   .quote-side{border-left:none;padding-left:0;border-top:1px solid var(--linje);padding-top:20px;margin-top:8px}
   .footer-cols{grid-template-columns:1fr 1fr;gap:28px}
   .facts div{grid-template-columns:1fr;gap:6px}
+  .person-grid{grid-template-columns:112px minmax(0,1fr);gap:20px;padding-top:24px}
+  .person-grid .portrait{grid-row:auto}
+  .person-mer{grid-column:1/-1}
   .numbered li{grid-template-columns:40px 1fr;gap:16px}
 }
 /* Förstorad text (200 %) bröt sidfotens ord mitt i. em följer textstorleken, så vid

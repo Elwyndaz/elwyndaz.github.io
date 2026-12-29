@@ -53,6 +53,12 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   dem bara där. Sektionen är `hidden` tills `site.js` visar den. Målen ska ha täckning i text som
   redan finns på sajten. Under 1 000 px ligger svarsrutan under alla målen, därför svarar varje kryssad
   rad själv (`.mal-till`, byggs av `site.js`). Det är ingen test: inga frågor om förmåga och ingen rangordning.
+- **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
+  sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
+  överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra
+  texten på Om oss först och sedan i kopiorna: `check_layout.js` faller om de inte står ordagrant
+  likadant, om porträttet inte laddas eller om telefonlänken saknas. BAM-sidan har medvetet
+  ingen rad, den är kontrollgrupp för sökordstestet.
 - `cv.html` står medvetet utanför arkitekturen: ingen nav-länk, `noindex,
   nofollow`, inte i `sitemap.xml`, ingår inte i copyright-årsbumpen. Den har ett
   eget inbyggt `<style>`-block och länkar varken `style.css` eller `site.js` (bara `fonts/fonts.css`),

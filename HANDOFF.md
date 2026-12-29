@@ -542,3 +542,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1229er`, gren `forska2-prov/2026-12-29` från `5c3ad6b`. reviewedAt 2026-12-29.
 - Tre fel rättade: inget synligt svar vid kryss på mobil, avklippta mål på Kontakt, skick som dog på ett halvt tecken. `style.css` och `site.js` på `?v=2026-12-29b`. Evidens i BACKLOG "Målväljaren provad, 2026-12-29".
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-29: vem ni möter (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229h`, gren `forska5/2026-12-29` från `5fa3f33`. reviewedAt 2026-12-29.
+- Ny sektion "Vem ni möter" på startsidan och en personrad i förfrågningsrutan på Kontakt, Excel och Ledarskap. All text är hämtad ordagrant från Om oss. Porträttet på Om oss har fått rätt proportioner. `style.css?v=2026-12-29c`; BAM-sidan fick bara den nya versionsparametern. Evidens i BACKLOG "Vem ni möter, 2026-12-29".
+- Kvar för Patrik: om porträtt och telefonnummer får synas så här mycket (smaksak), och om BAM-sidan ska få raden.
+- Inte testat: skärmläsare, riktig telefon.

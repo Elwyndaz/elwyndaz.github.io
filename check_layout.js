@@ -145,6 +145,24 @@ const server = http.createServer((req, res) => {
     'Mål med utbildningen: Rad ett\n12,5 timmar';
   if (utkast !== vantat) fails.push(`  kontakt.html: fel utkast ${JSON.stringify(utkast)}`);
 
+  // Besokaren ska se vem de moter och kunna ringa. Personens uppgifter upprepas fran
+  // Om oss och ska sta ordagrant likadant dar (2026-12-29).
+  const text = () => page.evaluate(() => document.querySelector('main').textContent.replace(/\s+/g, ' '));
+  await page.goto(`http://127.0.0.1:${PORT}/om-oss.html`);
+  const omOss = await text();
+  for (const file of ['index.html', 'kontakt.html', 'excel-utbildning-umea.html', 'ledarskapsutbildning-umea.html']) {
+    await page.goto(`http://127.0.0.1:${PORT}/${file}`);
+    if (!await page.locator('main a[href="tel:+46722211337"]').count()) fails.push(`  ${file}: telefonlank saknas i main`);
+    const bild = page.locator('main .portrait');
+    if (!await bild.count()) { fails.push(`  ${file}: portrattet saknas`); continue; }
+    await bild.scrollIntoViewIfNeeded(); // loading="lazy"
+    await page.waitForFunction(() => document.querySelector('main .portrait').naturalWidth > 0, null, { timeout: 5000 })
+      .catch(() => fails.push(`  ${file}: portrattet laddas inte`));
+    const avvik = (await page.locator('.person-grid h3, .person-grid p, .person-grid dt, .person-grid dd, .ask-person b, .ask-person .person-roll')
+      .allTextContents()).filter(t => !omOss.includes(t.replace(/\s+/g, ' ')));
+    if (avvik.length) fails.push(`  ${file}: star inte ordagrant pa Om oss: ${avvik.join(' | ')}`);
+  }
+
   // Malvaljaren pa startsidan: ratt utbildningar med registrets uppgifter, och bade
   // amnen och mal ska folja med till formularet och utkastet (2026-12-29).
   await page.goto(`http://127.0.0.1:${PORT}/index.html`);
