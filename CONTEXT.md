@@ -51,7 +51,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   utbildningarna och skickar valen till formuläret. Målen står i HTML (`data-amne` plus `value`),
   men namn, länk, längd och plats läses ur registerraderna på samma sida (`data-amne`), så ändra
   dem bara där. Sektionen är `hidden` tills `site.js` visar den. Målen ska ha täckning i text som
-  redan finns på sajten. Det är ingen test: inga frågor om förmåga och ingen rangordning.
+  redan finns på sajten. Under 1 000 px ligger svarsrutan under alla målen, därför svarar varje kryssad
+  rad själv (`.mal-till`, byggs av `site.js`). Det är ingen test: inga frågor om förmåga och ingen rangordning.
 - `cv.html` står medvetet utanför arkitekturen: ingen nav-länk, `noindex,
   nofollow`, inte i `sitemap.xml`, ingår inte i copyright-årsbumpen. Den har ett
   eget inbyggt `<style>`-block och länkar varken `style.css` eller `site.js` (bara `fonts/fonts.css`),

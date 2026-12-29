@@ -155,6 +155,15 @@
         svar.appendChild(traff);
       });
     };
+    /* I en spalt (style.css, 1000 px) ligger rutan under alla målen, utanför skärmen när man
+       kryssar det första. Raden svarar då själv. aria-hidden: rutan läses redan upp. */
+    valjare.querySelectorAll('input').forEach(function (k) {
+      var till = document.createElement('span');
+      till.className = 'mal-till';
+      till.setAttribute('aria-hidden', 'true');
+      till.textContent = document.querySelector('.register-row[data-amne="' + k.getAttribute('data-amne') + '"] .register-title').textContent + ' passar, se rutan nedanför';
+      k.parentNode.appendChild(till);
+    });
     valjare.hidden = false;
     valjare.addEventListener('change', visaSvar);
     /* Webbläsaren återställer kryssen efter bakåt, klart först vid pageshow. */
@@ -170,7 +179,8 @@
   /* Bakåt: webbläsaren återställer det besökaren skrev, också ett tömt fält. */
   var nav = performance.getEntriesByType('navigation')[0];
   if (malFalt && !malFalt.value && !(nav && nav.type === 'back_forward')) {
-    malFalt.value = params.getAll('mal').join('\n').slice(0, 1000);
+    /* Kapas ett tecken på mitten (emoji) kastar encodeURIComponent vid skick. */
+    malFalt.value = params.getAll('mal').join('\n').slice(0, 1000).replace(/[\uD800-\uDBFF]$/, '');
   }
   var formChips = document.querySelectorAll('.chip[data-group]');
   /* Backar besökaren till sidan fyller webbläsaren i textfälten igen, men inte

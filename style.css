@@ -219,9 +219,10 @@ fieldset{min-inline-size:0}
 .ask-box .ask-mail:hover{color:var(--accent)}
 
 /* målväljaren på startsidan */
-.mal-rad{display:grid;grid-template-columns:20px minmax(0,1fr);gap:20px;align-items:center;padding:17px 0;border-bottom:1px solid var(--linje);line-height:1.5;cursor:pointer;transition:background var(--t)}
+.mal-rad{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 20px;align-items:center;padding:17px 0;border-bottom:1px solid var(--linje);line-height:1.5;cursor:pointer;transition:background var(--t)}
 .mal-rad:hover{background:var(--papper-mork)}
 .mal-rad input{width:20px;height:20px;accent-color:var(--black);cursor:pointer}
+.mal-till{display:none;grid-column:2;font-size:14.5px;color:var(--brod)}
 #mal-svar{font-size:14.5px;line-height:1.6;color:var(--brod)}
 .mal-traff{padding:14px 0;border-bottom:1px solid var(--linje)}
 .mal-traff:first-child{padding-top:0}
@@ -262,6 +263,7 @@ a.mal-namn:hover{color:var(--accent)}
 .field label{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dampad)}
 .field input,.field textarea{font-family:var(--sans);font-size:16px;color:var(--black);background:transparent;border:none;padding:4px 0;width:100%;line-height:1.5}
 .field textarea{resize:vertical;min-height:96px}
+#mal{field-sizing:content} /* ifyllda mål från startsidan ska synas i sin helhet */
 .field input::placeholder,.field textarea::placeholder{color:var(--dampad)}
 .field-note{font-size:13px;color:var(--dampad);margin-top:6px}
 /* legend ritas pa fieldsetets overkant, sa luften maste ligga pa legend sjalv */
@@ -344,6 +346,7 @@ fieldset.field{padding-top:0}
 @media(max-width:1000px){
   .layout-side,.about-grid{grid-template-columns:1fr}
   .ask-box{position:static}
+  .mal-rad input:checked~.mal-till{display:block}
   .portrait{max-width:420px}
 }
 @media(max-width:900px){

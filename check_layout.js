@@ -155,6 +155,11 @@ const server = http.createServer((req, res) => {
       .map(r => r.querySelector('.register-title').textContent + '|' + r.querySelector('.register-meta').innerHTML).join() }));
   const kryssa = async () => { for (const a of ['excel', 'ledarskap']) await page.click(`.mal-rad:has([data-amne="${a}"])`); };
   const tomt = await valjare();
+  // Rutan med svaret ligger under alla mal i smal vy: krysset maste synas ge svar dar man trycker.
+  await page.click('.mal-rad:has([data-amne="excel"])');
+  const till = await page.evaluate(() => [...document.querySelectorAll('.mal-till')].filter(t => t.offsetHeight).map(t => t.textContent).join());
+  if (!till.startsWith('Excel passar')) fails.push(`  index.html 393px: krysset ger inget svar vid raden ("${till}")`);
+  await page.click('.mal-rad:has([data-amne="excel"])');
   await kryssa();
   const valt = await valjare();
   await kryssa(); // av igen
@@ -168,6 +173,13 @@ const server = http.createServer((req, res) => {
   await page.click('#forfragan [type=submit]');
   const malUtkast = await page.inputValue('#form-draft');
   if (!malUtkast.endsWith(`\n\nÄmne: Excel, Ledarskap\nMål med utbildningen: ${mal}`)) fails.push(`  malvaljaren: fel utkast ${JSON.stringify(malUtkast)}`);
+  if (await page.evaluate(() => { const m = document.getElementById('mal'); return m.scrollHeight > m.clientHeight + 1; }))
+    fails.push('  kontakt.html 393px: de ifyllda malen ar avklippta i faltet');
+  // Granser mitt i en emoji gav ett halvt tecken, och da kastade encodeURIComponent vid skick.
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html?mal=${'x'.repeat(999)}${encodeURIComponent('😀')}`);
+  await page.click('#forfragan [type=submit]');
+  if (!(await page.isVisible('#form-status'))) fails.push('  kontakt.html: skick gor inget nar malen kapas mitt i ett tecken');
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html?amne=excel&mal=Test`);
   // Bakat till formularet: besokarens egen andring vinner over malen i adressen, ocksa ett tomt falt.
   for (const egen of ['Eget mål', '']) {
     await page.fill('#mal', egen);

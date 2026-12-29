@@ -536,3 +536,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Ny sektion efter hero på startsidan: kryssa i vad gruppen ska kunna, se vilken utbildning som passar, gå till förfrågan med ämne och mål ifyllda. `style.css` och `site.js` på `?v=2026-12-29`. BAM-sidan fick bara nya versionsparametrar. Evidens i BACKLOG "Målväljaren 2026-12-29".
 - Kvar för Patrik: läs de åtta måltexterna på startsidan, urvalet och ordvalet är smaksak.
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-29: målväljaren provad (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229er`, gren `forska2-prov/2026-12-29` från `5c3ad6b`. reviewedAt 2026-12-29.
+- Tre fel rättade: inget synligt svar vid kryss på mobil, avklippta mål på Kontakt, skick som dog på ett halvt tecken. `style.css` och `site.js` på `?v=2026-12-29b`. Evidens i BACKLOG "Målväljaren provad, 2026-12-29".
+- Inte testat: skärmläsare, riktig telefon.

@@ -465,3 +465,13 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [ ] `[P3]` `[needs-triage]` Jämförelse av de fyra programmen sida vid sida på Utbildningar: för vem, längd, form, plats och förberedelser. Registret visar redan det mesta.
 - [ ] `[P3]` `[needs-triage]` Klickbara målförslag under målfältet på Kontakt, för den som går dit direkt utan att ha sett startsidans väljare.
 - [ ] `[P3]` `[needs-triage]` En utskriftsvänlig sammanfattning per utbildning som en chef kan skicka vidare internt.
+
+## Målväljaren provad, 2026-12-29
+
+Oberoende prov av `5c3ad6b` i Chromium, Firefox och WebKit vid 393 och 1280 px, plus hela diffen läst. Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska2-prov-elwyndaz.github.io/` (`probe.js`, `shot.js`). De tre felen vaktas av `check_layout.js`, som föll på alla tre med den gamla koden.
+
+- [x] `[P2]` På mobil hände inget synligt när man kryssade ett mål: svaret låg 879 px ned på en 852 px hög skärm, även med listan högst upp. **Gjort:** raden visar "Excel passar, se rutan nedanför" direkt vid krysset när sidan är en spalt (under 1 000 px). Datorvyn är oförändrad.
+- [x] `[P2]` De ifyllda målen var avklippta på Kontakt: fältet var 96 px högt och åtta mål 344 px på mobil, 200 px på dator. **Gjort:** fältet växer med texten (`field-sizing:content`). Äldre webbläsare behåller 96 px och kan rulla.
+- [x] `[P3]` "Skicka förfrågan" gjorde inget om en länk med `?mal=` kapades mitt i en emoji vid 1 000 tecken. Kan bara hända med en egenskriven länk. **Gjort:** det halva tecknet tas bort.
+- Genomgånget utan fynd: länken `/#utbildningar` landar rätt också när `site.js` är 0,6 s sen, åtta mål och fyra ämnen följer med, axe 0 fel på startsidan vid 320, 393, 1000 och 1280 px, 200 % text utan överflöd. Diffen innehåller inget nytt beroende, inget externt anrop och ingen ändring av CSP eller arbetsflöden.
+- Kvar: laddas startsidan om töms kryssen i Chromium och WebKit, Firefox behåller dem. Samma orsak och beslut som formulärets omladdning (Kvotbatch 4).
