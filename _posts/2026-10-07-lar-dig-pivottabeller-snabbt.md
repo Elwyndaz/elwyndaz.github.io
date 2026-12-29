@@ -3,6 +3,7 @@ layout: artikel
 title: "Så lär du dig pivottabeller snabbt: från rådata till svar på fem minuter"
 seo_title: "Lär dig pivottabeller snabbt: från rådata till svar"
 date: 2026-10-07
+last_modified_at: 2026-12-29
 description: "Pivottabeller är Excels snabbaste väg från en lång lista till ett svar. Här är de fyra rutorna, ett exempel steg för steg och de fel som stoppar de flesta nybörjare."
 kategori: Excel
 ingress: "Pivottabellen har rykte om sig att vara avancerad, men den är i själva verket det enklaste sättet att summera en lång lista utan att skriva en enda formel. Det som stoppar de flesta är inte verktyget utan underlaget. Här är vad du behöver förstå, i den ordning du behöver det."
@@ -46,7 +47,7 @@ Det är hela arbetet. Vill du i stället se timmar per medarbetare byter du ut P
 
 ## Tre inställningar som är värda att kunna
 
-**Summa eller antal.** Om Värden visar "Antal av Timmar" i stället för "Summa av Timmar" finns det text eller tomma celler i kolumnen. Rätta underlaget, eller högerklicka på ett värde och välj **Sammanfatta värden efter → Summa**.
+**Summa eller antal.** Om Värden visar "Antal av Timmar" i stället för "Summa av Timmar" finns det text eller tomma celler i kolumnen. Rätta underlaget, eller högerklicka på ett värde och välj **Summera data efter → Summa** (i Excel för webben heter det **Summera värden efter**).
 
 **Andelar i stället för belopp.** Högerklicka på ett värde, välj **Visa värden som → % av totalsumma**. Då ser du direkt att ett projekt står för 42,5 % av timmarna, utan att räkna själv.
 

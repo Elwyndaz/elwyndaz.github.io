@@ -2,6 +2,7 @@
 layout: artikel
 title: "Vad ingår i en BAM-utbildning? Innehåll och upplägg"
 date: 2026-04-27
+last_modified_at: 2026-12-29
 description: "BAM-utbildning ger chefer och skyddsombud verktyg för systematiskt arbetsmiljöarbete. Här går vi igenom vad som faktiskt ingår, steg för steg."
 kategori: Arbetsmiljö
 ingress: "BAM (Bättre Arbetsmiljö) är den mest spridda grundutbildningen i arbetsmiljöfrågor på svenska arbetsplatser – men namnet säger inte mycket om vad som faktiskt händer under utbildningsdagarna. Här går vi igenom innehållet område för område, och hur en BAM-utbildning i praktiken brukar vara upplagd."
@@ -40,7 +41,7 @@ En stor del av BAM är praktisk: deltagarna får arbeta med riktiga mallar för 
 
 ## 6. Upplägg: tre dagar, anpassat efter er verksamhet
 
-En BAM-utbildning är vanligtvis tre dagar, med grupper på 4–15 deltagare för att ge utrymme för diskussion. Upplägget blandar genomgångar med praktiska övningar, gruppdiskussioner och – där det går – exempel och situationer från deltagarnas egna arbetsplatser. Det gör att chefer och skyddsombud inte bara lär sig teorin, utan kan börja tillämpa den på sina egna verksamheter redan under utbildningen.
+En BAM-utbildning är vanligtvis tre dagar, med utrymme för diskussion. Upplägget blandar genomgångar med praktiska övningar, gruppdiskussioner och – där det går – exempel och situationer från deltagarnas egna arbetsplatser. Det gör att chefer och skyddsombud inte bara lär sig teorin, utan kan börja tillämpa den på sina egna verksamheter redan under utbildningen.
 
 ---
 

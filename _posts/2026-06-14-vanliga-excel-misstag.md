@@ -2,6 +2,7 @@
 layout: artikel
 title: "6 vanliga Excel-misstag på jobbet – och hur du undviker dem"
 date: 2026-06-14
+last_modified_at: 2026-12-29
 description: "Sex vanliga Excel-misstag som kostar tid och skapar felaktiga siffror – och hur du enkelt undviker dem. Tips från vår Excel-utbildning i Umeå."
 kategori: Excel
 ingress: "De flesta Excel-fel är osynliga tills något går fel – en felräknad summa, ett dokument som inte går att sortera, eller en formel som plötsligt ger helt galet resultat efter en kopiering. Här är sex vanliga fällor vi ofta stöter på under våra utbildningar, och hur du enkelt tar dig runt dem."
@@ -21,11 +22,11 @@ Det här är förmodligen det vanligaste misstaget av alla. När du kopierar en 
 
 Men om formeln refererar till en cell som ska vara *fast*, till exempel en moms- eller valutakurs högst upp i arket, flyttar referensen med ändå – och resultatet blir fel längre ner i listan. Lösningen är att lägga dollartecken framför rad och kolumn för den cell du vill låsa, till exempel `$B$1`. Det kallas en **absolut referens**, och den ändras inte när du kopierar formeln ([Microsofts genomgång av relativa och absoluta referenser](https://support.microsoft.com/sv-se/excel/switch-between-relative-absolute-and-mixed-references)).
 
-## 3. Sammanslagna celler (Merge & Center)
+## 3. Sammanslagna celler (Sammanfoga och centrera)
 
-Att slå ihop celler för att centrera en rubrik över flera kolumner är frestande – det ser ofta snyggt ut. Problemet kommer senare: sammanslagna celler gör det svårare att sortera och filtrera data, kan ge konstiga resultat när du kopierar eller drar formler, och skapar ofta krångel när någon annan ska bygga vidare på arket.
+Att slå ihop celler för att centrera en rubrik över flera kolumner (knappen kan också heta **Centrera över kolumner**) är frestande – det ser ofta snyggt ut. Problemet kommer senare: sammanslagna celler gör det svårare att sortera och filtrera data, kan ge konstiga resultat när du kopierar eller drar formler, och skapar ofta krångel när någon annan ska bygga vidare på arket.
 
-Ett enkelt alternativ är **Centrera över markering**. Markera cellerna, öppna Formatera celler → Justering, och välj horisontell justering "Centrera över markering". Texten centreras visuellt över kolumnerna precis som med Merge, men cellerna förblir separata och går att sortera och referera som vanligt.
+Ett enkelt alternativ är **Centrera över markering**. Markera cellerna, öppna Formatera celler → Justering, och välj horisontell justering "Centrera över markering". Texten centreras visuellt över kolumnerna precis som med sammanslagna celler, men cellerna förblir separata och går att sortera och referera som vanligt.
 
 ## 4. Datum som egentligen är text
 

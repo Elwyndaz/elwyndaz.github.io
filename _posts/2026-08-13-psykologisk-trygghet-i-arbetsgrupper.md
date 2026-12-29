@@ -3,6 +3,7 @@ layout: artikel
 title: "Psykologisk trygghet i arbetsgrupper: fem övningar som fungerar"
 seo_title: "Psykologisk trygghet: fem övningar som fungerar"
 date: 2026-08-13
+last_modified_at: 2026-12-29
 description: "Psykologisk trygghet är inte trivsel och byggs inte av värdegrund. Fem övningar en chef kan börja med på nästa möte, och tre saker som river ner den."
 kategori: Ledarskap
 ingress: "Psykologisk trygghet har blivit ett av de mest använda begreppen i svenskt arbetsliv, och ett av de mest missförstådda. Det handlar inte om att alla ska trivas, och det byggs inte av en workshop om värdegrund. Här är vad det faktiskt betyder i en arbetsgrupp, hur du märker att den saknas, och fem övningar du kan börja med på nästa möte."
@@ -12,7 +13,7 @@ Vi har tidigare skrivit om [vad som kännetecknar bra ledarskap](/2026/05/25/vad
 
 ## Först: vad psykologisk trygghet inte är
 
-Begreppet kommer från Amy Edmondsons forskning på sjukhusavdelningar. Hon förväntade sig att de bäst fungerande teamen skulle rapportera **färre** misstag. De rapporterade fler. Skillnaden låg inte i hur många fel som begicks, utan i hur många som kom upp till ytan ([Edmondsons studie från 1996](https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and)).
+Så som begreppet används om arbetsgrupper kommer det från Amy Edmondsons [studie av 51 arbetsgrupper på ett tillverkningsföretag](https://doi.org/10.2307/2666999), publicerad 1999. Upptakten var en äldre studie på sjukhusavdelningar. Hon förväntade sig att de bäst fungerande teamen skulle rapportera **färre** misstag. De rapporterade fler. Skillnaden låg inte i hur många fel som begicks, utan i hur många som kom upp till ytan ([Edmondsons studie från 1996](https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and)).
 
 Det säger det mesta om vad begreppet betyder, och vad det inte betyder.
 

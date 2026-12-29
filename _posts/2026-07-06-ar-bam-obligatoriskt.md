@@ -2,6 +2,7 @@
 layout: artikel
 title: "Är BAM obligatoriskt? Så funkar reglerna i praktiken"
 date: 2026-07-06
+last_modified_at: 2026-12-29
 description: "BAM är ingen lagstadgad utbildning – men i praktiken kan den ändå vara ett krav. Här är vad som faktiskt gäller: lag, kollektivavtal och branschkrav."
 kategori: Arbetsmiljö
 ingress: "Svaret på \"är BAM obligatoriskt\" är både ja och nej, beroende på vem som frågar. Här reder vi ut vad lagen faktiskt kräver, var kollektivavtal och branschregler kan göra det obligatoriskt ändå, och vad som händer om Arbetsmiljöverket knackar på utan att någon gått utbildningen."
@@ -11,7 +12,7 @@ Vi har tidigare skrivit om [skillnaden mellan BAM och SAM](/2026/02/23/bam-och-s
 
 ## Vad lagen faktiskt säger
 
-Arbetsmiljölagen och Arbetsmiljöverkets föreskrifter nämner inte "BAM" som begrepp – det är inte konstigt, BAM är Prevents varumärke för en specifik kursutformning, inte en juridisk term. Det lagen däremot kräver, i [AFS 2023:1](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20231/) om systematiskt arbetsmiljöarbete – föreskriften som den 1 januari 2025 ersatte den gamla AFS 2001:1 – är att arbetsgivaren ser till att de som får uppgifter i arbetsmiljöarbetet har **tillräckliga kunskaper**: om reglerna, om de risker som finns i verksamheten och om hur ohälsa och olycksfall förebyggs. Arbetsmiljöverket pekar själv ut utbildning som vägen dit, helst för chefer, arbetsledare och skyddsombud tillsammans, eftersom det är just samverkan mellan dem som ska fungera. Vad som räknas som tillräckligt är däremot inte hårdkodat till en specifik kurs – i teorin kan kunskapen komma från erfarenhet, andra utbildningar eller egen inläsning.
+Arbetsmiljölagen och Arbetsmiljöverkets föreskrifter nämner inte "BAM" som begrepp – det är inte konstigt, BAM är Prevents varumärke för en specifik kursutformning, inte en juridisk term. Det lagen däremot kräver, i [AFS 2023:1](https://www.av.se/arbetsmiljoarbete-och-inspektioner/publikationer/foreskrifter/afs-20231/) om systematiskt arbetsmiljöarbete – föreskriften som den 1 januari 2025 ersatte den gamla AFS 2001:1 – är att arbetsgivaren ser till att de som får uppgifter i arbetsmiljöarbetet har **tillräckliga kunskaper**: om reglerna, om de risker som finns i verksamheten och om hur ohälsa och olycksfall förebyggs. Föreskriftens allmänna råd nämner utbildning som ett sätt att ge kunskaper om arbetsmiljön. Att chef och skyddsombud går tillsammans är däremot [Prevents rekommendation för BAM](https://www.prevent.se/bam), inte något som står i föreskriften. Vad som räknas som tillräckligt är inte heller hårdkodat till en specifik kurs – i teorin kan kunskapen komma från erfarenhet, andra utbildningar eller egen inläsning.
 
 I praktiken är det dock svårt att visa upp den kompetensen på ett sätt som håller för en inspektion utan någon form av dokumenterad utbildning, och BAM är den mest spridda och igenkända för det syftet.
 
