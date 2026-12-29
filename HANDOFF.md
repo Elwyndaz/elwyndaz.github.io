@@ -7,7 +7,7 @@ blockers: []
 reviewedAt: 2026-12-29
 ---
 
-**2026-12-29, Cloudflare (1229c):** cacheregeln och Google-värdarna i CSP:n är inte ändrade, inloggad panel saknades. Exakta värden och prov står på de två raderna i `BACKLOG.md` ("fyra timmar" och "CSP:n släpper").
+**2026-12-29, Cloudflare (1229c):** cacheregel för versionerade filer (31 dagar i webbläsaren) och Google-värdarna borta ur CSP:n, båda live i zonen. Värden, mätning och hur man backar: de avbockade raderna i `BACKLOG.md`. En fil som byts under `/fonts/` måste få ny `?v=` i `fonts/fonts.css` och i preload, annars ser återbesökare den gamla i upp till 31 dagar.
 
 # Handoff: orgutveckling.se
 
