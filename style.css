@@ -214,6 +214,9 @@ fieldset{min-inline-size:0}
 .ask-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--linje);font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dampad)}
 .ask-row:last-child{border-bottom:none}
 .ask-row b{font:400 13.5px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--black);text-align:right}
+/* 45 px att träffa; marginalen äter radens egen luft så att raden bara växer 4 px. */
+.ask-row a{display:inline-block;padding:13px 0;margin:-11px 0;color:inherit;text-underline-offset:3px;transition:color var(--t)}
+.ask-row a:hover{color:var(--accent)}
 .ask-box .btn-primary{display:block;text-align:center;padding:15px 0}
 .ask-box .ask-mail{display:block;text-align:center;font:400 12.5px/1 var(--mono);color:var(--brod);text-decoration:none;margin-top:16px}
 .ask-box .ask-mail:hover{color:var(--accent)}

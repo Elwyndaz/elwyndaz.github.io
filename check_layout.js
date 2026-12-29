@@ -153,6 +153,10 @@ const server = http.createServer((req, res) => {
   for (const file of ['index.html', 'kontakt.html', 'excel-utbildning-umea.html', 'ledarskapsutbildning-umea.html']) {
     await page.goto(`http://127.0.0.1:${PORT}/${file}`);
     if (!await page.locator('main a[href="tel:+46722211337"]').count()) fails.push(`  ${file}: telefonlank saknas i main`);
+    // Numret ska ga att traffa med tummen och synas som lank (2026-12-29).
+    const smatt = await page.locator('main a[href^="tel:"], .ask-row a').evaluateAll(l => l.filter(a => a.getBoundingClientRect().height < 44 ||
+      (a.closest('.ask-row') && !getComputedStyle(a).textDecorationLine.includes('underline'))).map(a => a.textContent));
+    if (smatt.length) fails.push(`  ${file}: lank under 44 px eller utan understrykning: ${smatt.join(' | ')}`);
     const bild = page.locator('main .portrait');
     if (!await bild.count()) { fails.push(`  ${file}: portrattet saknas`); continue; }
     await bild.scrollIntoViewIfNeeded(); // loading="lazy"

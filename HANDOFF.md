@@ -549,3 +549,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Ny sektion "Vem ni möter" på startsidan och en personrad i förfrågningsrutan på Kontakt, Excel och Ledarskap. All text är hämtad ordagrant från Om oss. Porträttet på Om oss har fått rätt proportioner. `style.css?v=2026-12-29c`; BAM-sidan fick bara den nya versionsparametern. Evidens i BACKLOG "Vem ni möter, 2026-12-29".
 - Kvar för Patrik: om porträtt och telefonnummer får synas så här mycket (smaksak), och om BAM-sidan ska få raden.
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-29: vem ni möter provad (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1229hr`, gren `forska5-prov/2026-12-29` från `f68bc32`. reviewedAt 2026-12-29.
+- Ett fel rättat: telefonlänken i förfrågningsrutan var 18 px hög och såg inte ut som en länk. `style.css?v=2026-12-29d`. Evidens i BACKLOG "Vem ni möter provad, 2026-12-29".
+- Inte testat: skärmläsare, riktig telefon.

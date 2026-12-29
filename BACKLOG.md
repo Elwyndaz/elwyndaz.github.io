@@ -487,3 +487,11 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [ ] `[P3]` `[needs-triage]` Skriva ut bredvid startsidans betyg att de bygger på elva svar från två Excelutbildningar, med länk till kritiken. Först när siffrorna är kontrollerade (Kvotbatch 2 och 3).
 - [ ] `[P3]` `[needs-triage]` Visa på startsidan vad som händer efter en förfrågan (svar inom en arbetsdag, förslag med pris, datum tillsammans). Står i dag bara på Kontakt och Tack, och överlappar delvis "Hur vi arbetar".
 - De två andra idéerna från jämförelsen, utskriftsvänlig sammanfattning per utbildning och programmen sida vid sida, står redan under "Målväljaren 2026-12-29".
+
+## Vem ni möter provad, 2026-12-29
+
+Oberoende prov av `f68bc32` i Chromium och WebKit, 320 till 1280 px, plus hela diffen läst. Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska5-prov-elwyndaz.github.io/` (`probe.js`, `p3.js`).
+
+- [x] `[P2]` Telefonnumret i förfrågningsrutan på Kontakt, Excel och Ledarskap var svårt att träffa med tummen (93x18 px) och såg inte ut som en länk. Uppgiften ovan att länkarna är minst 44 px gällde inte den raden. På Kontakt fanns felet redan före `f68bc32`. **Gjort:** `.ask-row a` är 45 px hög och understruken, även LinkedIn-raden, `style.css?v=2026-12-29d`. **Evidens:** `check_layout.js` föll på alla tre sidorna före och går igenom efter; `p3.js` ger 45 px i båda motorerna.
+- Genomgånget utan fynd: ingen sida bredare än skärmen vid åtta storlekar, porträttet laddas, fokus rullas i bild, axe 0 fel på de fyra sidorna, ifyllt formulär står kvar efter klick på personraden och bakåt, sektionen syns utan `site.js`. Diffen innehåller inget nytt beroende, inget externt anrop och ingen ändring av CSP eller arbetsflöden.
+- Känt: på Kontakt är rutan cirka 610 px hög, så på en låg datorskärm (under cirka 710 px) syns mejladressen längst ned i den först när man rullat förbi formuläret.
