@@ -53,6 +53,10 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   dem bara där. Sektionen är `hidden` tills `site.js` visar den. Målen ska ha täckning i text som
   redan finns på sajten. Under 1 000 px ligger svarsrutan under alla målen, därför svarar varje kryssad
   rad själv (`.mal-till`, byggs av `site.js`). Det är ingen test: inga frågor om förmåga och ingen rangordning.
+- **Före och efter på Excelsidan** (`#fore-efter`, sedan 2026-12-29): tre steg som alla står i HTML.
+  `site.js` visar ett i taget med `hidden`, och utskriften visar alla. Radnummer och kolumnbokstäver
+  ritas av CSS. Ändras en siffra måste de andra följa med (`check_layout.js` räknar om dem), och
+  exemplet ska köras i svensk Excel igen. Siffrorna är påhittade och det ska stå på sidan.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
   överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra

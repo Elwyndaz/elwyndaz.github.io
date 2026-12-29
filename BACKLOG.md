@@ -275,6 +275,9 @@ stilla" är inte längre ett rent utfall.
   position för `excel-utbildning-umea.html` på 90 dagar och jämför med 7
   visningar / position 16,4. Rör sig ingenting är hypotesen fel och orsaken är
   sökvolym, inte formulering.
+  ⚠️ **2026-12-29:** Excelsidan fick ett nytt avsnitt ("Från rörig fil till färdig rapport", `#fore-efter`)
+  och en ny länk från startsidan. Title, h1, meta, adress och FAQ är orörda, men en rörelse efter det
+  datumet kan bero på innehållet och inte på sökordsformen.
 - [x] **Gjort 2026-08-20, bockad 2026-10-06** (stod kvar som öppen trots att
   resultatet låg i `HANDOFF.md`): `excelkurs umeå` 10–100 sökningar/månad, samma
   som `ledarskapsutbildning umeå`; `excelutbildning` 0–10. Ordet är alltså `kurs`,
@@ -418,7 +421,8 @@ Fynd ur skärmbildsgranskningen och mätningarna, alla rättade i `d99ff4c` (`st
 
 Kvar:
 
-- [ ] `[P1]` `[needs-Patrik]` "Föreläsaren 4,7" (startsidan, Utvärderingar, Om oss) stämmer inte med underlaget på `case.html`: 4,5 från sex svar och 4,7 från fem ger 4,6 vägt. Om alla fem svarade med heltal kan snittet inte heller bli 4,7 (4,6 eller 4,8). Kontrollera mot originalsvaren.
+- [x] `[P1]` "Föreläsaren 4,7" (startsidan, Utvärderingar, Om oss) stämde inte med underlaget på `case.html`: 4,5 från sex svar och 4,7 från fem ger 4,6 vägt. **Gjort 2026-12-29 (`006163a`):** 4,6 på alla tre sidorna, med antalet svar bredvid. Se "Före och efter 2026-12-29".
+- [ ] `[P2]` `[needs-Patrik]` Finns originalsvaren kvar? Fem svar i heltal kan inte ge ledarbetyget 4,7 för den andra kursen (4,6 eller 4,8), och för den första kursen finns ingen uppgift om frågan "skulle rekommendera". Båda går bara att avgöra med originalen.
 - [ ] `[P3]` `systematisk-oversikt.html`: 116 länkar har `target` och `rel` två gånger. Syns inte för besökaren. Rättas i uppsatsrepots `verktyg/bygg_manual.py`, som också ska skriva `style.css?v=2026-12-23c`.
 - [ ] `[P3]` `[needs-Patrik]` Domänen saknar DNSSEC, och DMARC står på `p=none`, så mejl med förfalskad avsändare stoppas inte. Zonändringar, DNSSEC kräver dessutom inloggning hos Strato.
 
@@ -434,7 +438,7 @@ Genomläsning av all egen källkod och alla publicerade och köade artiklar. Int
 - [ ] `[P2]` Bekräfta den riktiga körningen av ovanstående: efter nästa Veckobygge ska `gh run list` visa IndexNow med händelsen `workflow_dispatch`. Kunde inte startas för hand 2026-12-23 (gh var inloggad på ett konto utan rättigheter till repot, 403).
 - [x] `[P3]` Sitemapen angav 2026-08-12 som senaste ändring för nästan alla statiska sidor, också Kunskap som får en ny artikel i månaden. **Gjort (`e5ac82c`):** inga handskrivna datum, `/artiklar/` följer senaste artikeln. Evidens: 25 adresser i bygget, 13 datum live.
 - [x] `[P3]` BAM/SAM-artikeln sa att båda förkortningarna börjar på "A". **Gjort (`ecd16d0`):** de slutar på "AM".
-- [ ] `[P2]` `[needs-Patrik]` "100 % skulle rekommendera, från elva utvärderingar" (Utbildningar, Utvärderingar): i underlaget på `case.html` finns frågan bara för den andra kursen, med fem ja av fem. För den första kursens sex svar finns ingen uppgift. Hör ihop med punkten om 4,7 ovan. Helhetsbetyget 4,8 redovisas också bara för den första kursen.
+- [x] `[P2]` (rättad 2026-12-29, `006163a`: varje siffra säger hur många svar den bygger på) "100 % skulle rekommendera, från elva utvärderingar" (Utbildningar, Utvärderingar): i underlaget på `case.html` finns frågan bara för den andra kursen, med fem ja av fem. För den första kursens sex svar finns ingen uppgift. Hör ihop med punkten om 4,7 ovan. Helhetsbetyget 4,8 redovisas också bara för den första kursen.
 - [ ] `[P3]` `[needs-Patrik]` Sidorna säger emot varandra: startsidan "i egna lokaler i Umeå" mot Excelsidan "på annan lokal"; Excelsidan "1–2 dagar" mot "Halvdag eller heldagar".
 - [ ] `[P3]` `[needs-Patrik]` Integritetspolicyn nämner Cloudflare för leverans men inte att mejl till `kontakt@` går via Cloudflare Email Routing till en brevlåda hos en annan leverantör. Den leverantören bör stå med.
 - [ ] `[P3]` Veckobygget startar 7 till 24 timmar efter schemat (sju körningar). En udda minut i stället för hel timme kan hjälpa, obekräftat.
@@ -484,7 +488,7 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [x] `[P3]` Porträttet på Om oss var utdraget på höjden: 353x707 px på mobil och 520x707 px på dator, fast stilmallen säger 4:5. Bildens `height`-attribut vann. **Gjort:** `height:auto` på `.portrait`, nu 353x441 och 520x650 px (`fore200.js`).
 - Känt sedan tidigare, oförändrat: vid 200 % text är Kontakt 29 px för bred på 393 px skärm och 102 px på 320 px, startsidan, Excel och Ledarskap 21 px på 320 px. Samma mått före och efter, inget av det nya sticker ut.
 - [ ] `[P3]` `[needs-Patrik]` Ska BAM-sidan få samma personrad? Prevent-diplomet väger tyngst där, men sidan är kontrollgrupp för sökordstestet.
-- [ ] `[P3]` `[needs-triage]` Skriva ut bredvid startsidans betyg att de bygger på elva svar från två Excelutbildningar, med länk till kritiken. Först när siffrorna är kontrollerade (Kvotbatch 2 och 3).
+- [x] `[P3]` (gjort 2026-12-29, `006163a`, med antal svar per siffra) Skriva ut bredvid startsidans betyg att de bygger på elva svar från två Excelutbildningar, med länk till kritiken. Först när siffrorna är kontrollerade (Kvotbatch 2 och 3).
 - [ ] `[P3]` `[needs-triage]` Visa på startsidan vad som händer efter en förfrågan (svar inom en arbetsdag, förslag med pris, datum tillsammans). Står i dag bara på Kontakt och Tack, och överlappar delvis "Hur vi arbetar".
 - De två andra idéerna från jämförelsen, utskriftsvänlig sammanfattning per utbildning och programmen sida vid sida, står redan under "Målväljaren 2026-12-29".
 
@@ -495,3 +499,14 @@ Oberoende prov av `f68bc32` i Chromium och WebKit, 320 till 1280 px, plus hela d
 - [x] `[P2]` Telefonnumret i förfrågningsrutan på Kontakt, Excel och Ledarskap var svårt att träffa med tummen (93x18 px) och såg inte ut som en länk. Uppgiften ovan att länkarna är minst 44 px gällde inte den raden. På Kontakt fanns felet redan före `f68bc32`. **Gjort:** `.ask-row a` är 45 px hög och understruken, även LinkedIn-raden, `style.css?v=2026-12-29d`. **Evidens:** `check_layout.js` föll på alla tre sidorna före och går igenom efter; `p3.js` ger 45 px i båda motorerna.
 - Genomgånget utan fynd: ingen sida bredare än skärmen vid åtta storlekar, porträttet laddas, fokus rullas i bild, axe 0 fel på de fyra sidorna, ifyllt formulär står kvar efter klick på personraden och bakåt, sektionen syns utan `site.js`. Diffen innehåller inget nytt beroende, inget externt anrop och ingen ändring av CSP eller arbetsflöden.
 - Känt: på Kontakt är rutan cirka 610 px hög, så på en låg datorskärm (under cirka 710 px) syns mejladressen längst ned i den först när man rullat förbi formuläret.
+
+## Före och efter 2026-12-29
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska7-elwyndaz.github.io/` (`shot.js`, `excel.py`, `mut.sh`).
+
+- [x] `[P2]` Sajten lovar "Vi arbetar i era egna filer", men ingen sida visade vad det betyder. **Gjort 2026-12-29 (`703c56b`):** Excelsidan har avsnittet "Från rörig fil till färdig rapport" med tre steg: filen som den ser ut (summan 2 725 kr för låg), städad, och sammanställd per avdelning. Länk dit från startsidans svarta block, och en länk vidare till förfrågan med ämne och mål ifyllda. `style.css?v=2026-12-29e`, `site.js?v=2026-12-29c`. **Evidens:** exemplet kört i svensk Excel 16: de tre beloppen och "2026-03-05 (to)" blir text, SUMMA ger 6 075 före och 8 800 efter, SUMMA.OMF 4 865, 3 115 och 820, en rad direkt under tabellen kommer med, pivottabellen ändras först vid uppdatering. `shot.js` lokalt och live, 72 sidladdningar i Chromium, Firefox och WebKit vid 320, 393, 820 och 1280 px: 0 fel (bredd, tangentbord, konsol, axe i Chromium på startsidan och Excelsidan). PDF, kontrastläge och 200 % text granskade på skärmbild. `check_layout.js` vaktar stegen, siffrorna, länken, utskriften och läget utan skript, och föll på alla fem avsiktliga fel.
+- [x] `[P1]` Betygen visade mer än underlaget bar. **Gjort 2026-12-29 (`006163a`):** föreläsaren 4,6 i stället för 4,7, antal svar bredvid varje siffra på startsidan, Utvärderingar, Om oss och Utbildningar, och strukturerad data säger sex svar i stället för elva. Sökresultatets korta "Snittbetyg 4,8 av 5" på startsidan och Excelsidan är orört.
+- [ ] `[P3]` `[needs-Patrik]` Liknar exemplet (utlägg per avdelning på en kommunal arbetsplats) filerna deltagarna brukar ha med sig, eller passar en annan sorts fil bättre?
+- [ ] `[P3]` `[needs-triage]` "Måste vi gå BAM?" som en kort väljare i den befintliga artikeln: roll, avtal och bransch ger vad som gäller, med länk till reglerna. Varje svar kräver en juridisk källa, och artikeln har redan ett påstående utan stöd (faktafynden 2026-11-18).
+- [ ] `[P3]` `[needs-triage]` Kursplan dag för dag på Excel- och BAM-sidorna. Konkurrenterna har det, men bara Patrik vet vad som händer under dagen, och BAM-sidan är kontrollgrupp. Hör ihop med punkten om innehåll till listorna 01–05.
+- De två andra idéerna från jämförelsen, utskriftsvänlig sammanfattning och programmen sida vid sida, står redan under "Målväljaren 2026-12-29".
