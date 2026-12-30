@@ -267,8 +267,7 @@ a.mal-namn:hover{color:var(--accent)}
 .kedja tr>:last-child{padding-right:0}
 .kedja th{font:400 12px/1.5 var(--mono);color:var(--dampad)}
 .kedja thead th{padding-top:10px;padding-bottom:10px;font-weight:500;color:var(--black)}
-.kedja .steg-not{margin-top:8px}
-.kedja+.steg-text{align-self:start}
+.kedja+.steg-text{align-self:start;order:0} /* läget först också på mobil: texten talar om "det nya försöket" i tabellen */
 .kedja+.steg-text>div{padding-top:28px} /* på det som göms, annars tar ett dolt läge plats */
 .kedja+.steg-text strong{display:block} /* egen rad: annars hoppade texten efter i sidled när typsnittet laddats (CLS 0,22) */
 .steg-text p{font-size:17px;line-height:1.65;color:var(--brod);max-width:46ch}

@@ -62,6 +62,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   samma kod som Excelexemplet. `site.js` loopar över varje `.steg-val` och tar närmaste `section` som
   rot; det som göms är `.blad`, `.kedja` och texten. Under 780 px är tabellens radrubriksspalt 0 px bred
   och rubriken sticker ut över cellerna, så att tabellen är en riktig tabell för skärmläsare.
+  Här står tabellen före förklaringen också på mobil, tvärtemot Excelexemplet: texten talar om "det nya
+  försöket", som läsaren först måste ha sett.
   Lägena är påhittade och det ska stå på sidan. Det är exempel att läsa: inga frågor om besökaren, ingen poäng.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`

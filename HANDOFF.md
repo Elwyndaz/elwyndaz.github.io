@@ -584,3 +584,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Nytt avsnitt `#vardag` på Ledarskap med tre lägen att välja mellan, två externa källor under Underlag och en länk från startsidan. `style.css` och `site.js` på `?v=2026-12-30`. BAM-sidan fick bara nya versionsparametrar. Evidens i BACKLOG "Lägen ur en chefs vardag, 2026-12-30".
 - Kvar för Patrik: om lägena låter som hans samtal med chefer (smaksak).
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-30: lägen ur en chefs vardag provade (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230br`, gren `forska11-prov/2026-12-30` från `ca30687`. reviewedAt 2026-12-30.
+- Ett fel rättat på Ledarskap: på mobil stod förklaringen före läget den förklarar. `style.css?v=2026-12-30b`. Evidens i BACKLOG "Lägen ur en chefs vardag provade, 2026-12-30".
+- Inte testat: skärmläsare, riktig telefon.

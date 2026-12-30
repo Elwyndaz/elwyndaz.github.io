@@ -185,14 +185,19 @@ const server = http.createServer((req, res) => {
       const syns = await synliga(page, id);
       if (syns !== vantar || tryckt !== vantar) fails.push(`  ${file}: efter knapp ${i + 1} syns steg ${syns} och nedtryckt ar ${tryckt}, inte ${vantar}`);
     }
-    // Pa mobil lag forklaringen under tabellen, utanfor skarmen nar man bytt steg. 393x660: telefon
-    // med webblasarens falt framme (2026-12-29).
+    // Mobil. Excel: forklaringen lag under tabellen, utanfor skarmen nar man bytt steg. 393x660: telefon
+    // med webblasarens falt framme (2026-12-29). Ledarskap: laget forst, for forklaringen talar om
+    // "det nya forsoket" som star i tabellen, och lanken till forfragan sist (2026-12-30).
     await page.setViewportSize({ width: 393, height: 660 });
     await page.evaluate(id => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id);
     for (let i = 0; i < 3; i++) {
       await knappar.nth(i).click();
-      const under = await page.locator(`#${id} .steg`).nth(i).locator('.steg-text p').first().evaluate(p => Math.round(p.getBoundingClientRect().bottom - innerHeight));
-      if (under > 0) fails.push(`  ${file} 393x660: forklaringen till steg ${i + 1} slutar ${under} px under skarmen`);
+      const m = await page.locator(`#${id} .steg`).nth(i).evaluate(s => {
+        const r = q => s.querySelector(q).getBoundingClientRect();
+        return { tabell: r('table'), text: r('.steg-text p'), lank: s.querySelector('a')?.getBoundingClientRect(), under: Math.round(r('.steg-text p').bottom - innerHeight) };
+      });
+      if (id === 'fore-efter' && m.under > 0) fails.push(`  ${file} 393x660: forklaringen till steg ${i + 1} slutar ${m.under} px under skarmen`);
+      if (id === 'vardag' && !(m.tabell.bottom <= m.text.top && m.text.bottom <= m.lank.top)) fails.push(`  ${file} 393x660: lage ${i + 1} star inte i ordningen tabell, forklaring, lank`);
     }
     // Ett dolt steg far inte ta plats (exemplet hoppade 28 px), och Ledarskaps radrubriker, som pa
     // mobil ligger ovanfor cellerna, far inte ga in i texten (2026-12-30).
