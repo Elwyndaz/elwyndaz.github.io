@@ -277,6 +277,40 @@ a.mal-namn:hover{color:var(--accent)}
 .steg-not{margin-top:28px;font-size:15px;color:var(--brod)}
 .steg-not a{display:inline-block;padding:16px 0;line-height:1.4}
 
+/* översättaren på excel-formler.html. Det som ändrats i formeln är accentfärgat. */
+.formel-huvud h1{max-width:none}
+.formel-huvud .ingress{max-width:60ch}
+.formel-yta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);margin-top:clamp(20px,3vw,36px);border-top:1px solid var(--black)}
+.formel-yta .field{align-items:flex-start}
+.formel-etikett{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dampad)}
+.formel-yta .field textarea,#formel-ut{flex-grow:1;width:100%;min-height:112px;padding:4px 0;font:400 18px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.formel-yta textarea{field-sizing:content;max-height:60vh}
+#formel-ut b{font-weight:500;color:var(--accent)}
+.formel-yta button:disabled{opacity:.4;cursor:default}
+.formel-under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,72px);padding-top:20px;font-size:14.5px;color:var(--brod)}
+.formel-riktning{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.formel-riktning .chip{min-height:44px;max-width:100%;white-space:normal}
+#formel-byten{margin-top:8px;font:400 14px/1.8 var(--mono)}
+#formel-byten b{font-weight:500;color:var(--accent)}
+#formel-noter p{margin-top:10px;color:var(--black)}
+.formel-villkor{margin-top:24px;font-size:14.5px;color:var(--brod);max-width:none}
+/* 519 rader: listan rullar i sin egen ruta, så att sidan går att komma förbi på mobil. */
+.namn-tabell{max-height:min(70vh,640px);overflow-y:auto;border-bottom:1px solid var(--black)}
+.namn-tabell table{width:100%;table-layout:fixed;border-collapse:collapse;font:400 15px/1.4 var(--mono)}
+.namn-tabell th{position:sticky;top:0;padding:14px 0;background:var(--papper);font-weight:500;text-align:left}
+.namn-tabell th:has(button){padding:0}
+.namn-tabell th button{width:100%;min-height:44px;font:inherit;text-align:left;color:inherit;background:none;border:none;border-bottom:1px solid var(--black);cursor:pointer}
+.namn-tabell th button:hover{color:var(--accent)}
+.namn-tabell th button:focus-visible{outline-offset:-2px}
+.namn-tabell [aria-sort=ascending] button::after{content:' \2191';color:var(--accent)}
+.namn-tabell [aria-sort=descending] button::after{content:' \2193';color:var(--accent)}
+.namn-tabell td{padding:9px 12px 9px 0;border-bottom:1px solid var(--linje);vertical-align:baseline}
+#namn-falt[hidden]{display:none}
+#namn-tomt{padding:22px 0}
+.namn-sidan{padding-top:22px}
+.namn-sidan p{font-size:15px;line-height:1.65;color:var(--brod)}
+.namn-sidan p+p{margin-top:16px}
+
 /* källor / regler och underlag */
 .source-list{border-top:1px solid var(--black)}
 .source-list a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--linje);text-decoration:none;color:var(--black);transition:background var(--t),padding var(--t)}
@@ -434,6 +468,8 @@ fieldset.field{padding-top:0}
   .kedja tr>*{vertical-align:top;border-left:none}
   .kedja tbody td{padding-top:calc(14px + 1.5em)}
   .kedja tr>:nth-child(2){padding-left:0}
+  .formel-yta,.formel-under{grid-template-columns:minmax(0,1fr)}
+  .formel-yta .field textarea,#formel-ut{min-height:84px;font-size:16px}
   .main-nav{display:none}
   .menu-btn{display:flex}
   .hero-top{grid-template-columns:1fr;gap:28px;align-items:start}
@@ -468,6 +504,7 @@ fieldset.field{padding-top:0}
 @media print{
   .reveal.pre{opacity:1;transform:none}
   .steg-val:not([hidden]){display:none}
+  .namn-tabell{max-height:none}
   .steg [hidden]{display:block}
   .steg{display:block;break-inside:avoid}
   .steg-text>div{padding-top:18px}

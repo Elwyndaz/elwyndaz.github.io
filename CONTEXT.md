@@ -29,7 +29,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   numera på ett ställe i stället för att synkas för hand över tio filer.
 - **Statiska sidor** (`index.html`, `utbildningar.html`, `case.html`,
   `kontakt.html`, `om-oss.html`, `lasning.html`, `lanktips.html`, `podcast.html`, `tack.html`,
-  `404.html`, `underlag.html` och de tre landningssidorna): vanlig HTML utan Jekyll-frontmatter.
+  `404.html`, `underlag.html`, `excel-formler.html` och de tre landningssidorna): vanlig HTML utan Jekyll-frontmatter.
   Header, mobilmeny och footer är kopierad markup i varje fil, eftersom det inte
   finns något include-system för dem.
 - **`podcast.html` är genererad.** Listan över avsnitt av Dumma människor med arbetslivskoppling byggs av `python docs/bygg_podcast.py` ur `docs/dumma-manniskor-arbetsliv.md` (mallen är `docs/podcast.mall.html`; `docs/` är utesluten ur bygget). Redigera aldrig `podcast.html` för hand: ändra md-filen eller mallen och kör om. Listan är en ögonblicksbild av poddens RSS-flöde 2026-11-02 och bedömd på titel och beskrivning, inget avsnitt är lyssnat på.
@@ -75,6 +75,16 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   Mejl och kopia byggs ur bladets HTML; mejlet är hela bladet med en utbildning och kortas med flera, så att länken ryms i 2 000 tecken.
   Pris, nästa steg och kontakt är alltid med. Alla fyra på en gång: målen faller bort.
   Länkas från målväljaren, Excel och Ledarskap. BAM-sidan har ingen länk, den är kontrollgrupp.
+- **Formelöversättaren, `excel-formler.html` och `excel-formler.js`** (sedan 2026-12-30): engelska Excelformler till svenska
+  och tillbaka, i webbläsaren. **Tabellen i HTML är källan till namnen**, skriptet läser den. Tabellen skrivs av
+  `docs/excelnamn.ps1`, som frågar installerad svensk Excel via COM: kör om när Excel fått nya funktioner och ändra då antal
+  och datum i texten (sidan, `meta`, Kunskap). Ett namn Excel inte känner till godtas också av COM, oförändrat, så skriptet
+  slänger det som ger `#NAMN?`. Reglerna för skiljetecken, felvärden och tabelldelar står i skriptet.
+  Excel översätter inte formatkoden i TEXT, så det gör vi: M är månad och m minut, och ett mellanslag efter en siffra är
+  tusentalsavgränsare. `0 %` måste därför bli `0\ %`, annars delas talet med 1 000.
+  `node check_formler.js` före push (ingen webbläsare, en sekund). Ändras en regel: `node check_formler.js --excel`, som
+  jämför med Excel tecken för tecken. Formeln får aldrig hamna i adressen eller sparas, det lovar sidan.
+  `.ps1`-filerna ska ha BOM, annars förvanskar PowerShell 5.1 å, ä och ö.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
   överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra

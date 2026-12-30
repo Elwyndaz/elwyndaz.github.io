@@ -341,6 +341,39 @@ const server = http.createServer((req, res) => {
   if ((await bladen(underlagUtanJs)).split('|').length !== 4 || await underlagUtanJs.locator('#underlag-skriv').isVisible()) fails.push('  underlag.html utan skript: inte fyra blad, eller doda knappar');
   await underlagUtanJs.close();
 
+  // Oversattaren: reglerna provas av check_formler.js, har att sidan visar dem. Exemplets svar star
+  // ocksa i HTML och ska vara det som skriptet ger (2026-12-30).
+  const formler = `http://127.0.0.1:${PORT}/excel-formler.html`;
+  const formelUtanJs = await browser.newPage({ javaScriptEnabled: false });
+  await formelUtanJs.goto(formler);
+  const iHtml = await formelUtanJs.textContent('#formel-ut');
+  if (await formelUtanJs.locator('#oversattare').isVisible() || await formelUtanJs.locator('#namn-falt').isVisible() || !await formelUtanJs.locator('#namn tr').first().isVisible())
+    fails.push('  excel-formler.html utan skript: oversattaren eller soket syns, eller tabellen saknas');
+  await formelUtanJs.close();
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto(formler);
+  const uppe = await page.evaluate(() => document.getElementById('formel').getBoundingClientRect().bottom <= innerHeight);
+  if (!uppe || await page.textContent('#formel-ut') !== iHtml) fails.push('  excel-formler.html: faltet ar utanfor skarmen eller exemplets svar i HTML ar inte skriptets');
+  await page.click('#formel'); // exemplet markeras, sa att inklistringen ersatter det
+  await page.keyboard.insertText('=SUM(FOO(<img src=x>),1.5)');
+  const oversatt = await page.evaluate(() => [document.getElementById('formel-ut').textContent, document.getElementById('formel-byten').textContent,
+    document.getElementById('formel-noter').textContent, document.querySelectorAll('#oversattare img').length].join('|'));
+  if (oversatt !== '=SUMMA(FOO(<img src=x>);1,5)|SUM → SUMMA|Känner inte igen: FOO. Namnet är oförändrat.|0') fails.push(`  excel-formler.html: "${oversatt}"`);
+  await page.click('[data-riktning="en"]');
+  if (await page.textContent('#formel-ut') !== '=SUM(FOO(<img src=x>),1.5)') fails.push('  excel-formler.html: riktningen gar inte att valja');
+  for (const q of ['letarad', 'vlookup']) {
+    await page.fill('#namn-sok', q);
+    const rader = await page.locator('#namn tr:visible').allTextContents();
+    if (rader.join() !== 'VLOOKUPLETARAD') fails.push(`  excel-formler.html: sok pa ${q} gav "${rader}"`);
+  }
+  await page.fill('#namn-sok', '');
+  const sorterat = [];
+  for (const i of [1, 1, 0]) {
+    await page.locator('.namn-tabell th button').nth(i).click();
+    sorterat.push(await page.evaluate(() => document.querySelector('#namn tr').textContent + [...document.querySelectorAll('.namn-tabell th')].map(t => t.getAttribute('aria-sort'))));
+  }
+  if (sorterat.join(' ') !== 'ABSABSnone,ascending TRANSLATEÖVERSÄTTnone,descending ABSABSascending,none') fails.push(`  excel-formler.html: sorteringen gav ${sorterat.join(' ')}`);
+
   for (const file of ['lasning.html', 'lanktips.html', 'podcast.html', '_site/artiklar/index.html']) {
     await page.goto(`http://127.0.0.1:${PORT}/${file}`);
     const fel = await page.evaluate(() => [...document.querySelectorAll('[data-filter-set] .chip')].filter(chip => {
@@ -371,5 +404,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, underlag, fore och efter, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, underlag, fore och efter, formeloversattaren, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();

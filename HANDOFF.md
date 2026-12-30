@@ -605,3 +605,11 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1230er`, gren `forska14-prov/2026-12-30` från `b4909b1`. reviewedAt 2026-12-30.
 - Ett fel rättat: mejlet till chefen saknade utbildare, pris och nästa steg. `underlag.js?v=2026-12-30d`. Evidens i BACKLOG "Underlag till chefen provat, 2026-12-30".
 - Inte testat: skärmläsare, riktig telefon, riktig Outlook, utskrift i Safari och Firefox.
+
+## Session 2026-12-30: formelöversättaren (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230h`, gren `forska17/2026-12-30` från `7160296`. reviewedAt 2026-12-30.
+- Ny sida `/excel-formler.html` med `excel-formler.js`, namntabell ur Excel (`docs/excelnamn.ps1`) och `check_formler.js`. Länkad från Kunskap, startsidan, Excelsidan och AI-artikeln, där också ett felaktigt funktionsnamn rättades. `style.css?v=2026-12-30d`, BAM-sidan fick bara versionsparametern. Evidens i BACKLOG "Formelöversättaren, 2026-12-30".
+- För avläsningen i Search Console: Excelsidan fick en ny intern länk 2026-12-30.
+- Kvar för Patrik: rubrikens ton och verktygets plats på startsidan.
+- Inte testat: skärmläsare, riktig telefon, Excel för webben och Mac.

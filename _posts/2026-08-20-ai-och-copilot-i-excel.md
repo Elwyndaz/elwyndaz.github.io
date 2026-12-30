@@ -3,6 +3,7 @@ layout: artikel
 title: "AI och Copilot i Excel: vad fungerar, vad är en gimmick och vad behöver du kunna själv?"
 seo_title: "AI och Copilot i Excel: vad fungerar, vad är gimmick?"
 date: 2026-08-20
+last_modified_at: 2026-12-30
 description: "AI lovar att bygga dina kalkylark åt dig. Här är vad Copilot och ChatGPT faktiskt klarar i Excel, var riskerna ligger och varför grundkunskapen behövs."
 kategori: Excel
 ingress: "Microsoft Copilot och ChatGPT marknadsförs som att du aldrig mer behöver skriva en formel själv. På ett verkligt kontor med stökiga exporter och svenska bokföringsfiler ser verkligheten annorlunda ut. Här är vad AI faktiskt löser i Excel, var fällorna finns och hur du granskar resultatet."
@@ -16,11 +17,11 @@ AI är ett kraftfullt verktyg i Excel, förutsatt att du vet exakt vad du ber om
 
 Använd AI för syntax, felsökning och mönster, inte för att göra själva uträkningen i prompten.
 
-**Hitta rätt formel snabbt.** I stället för att leta syntax i dokumentationen: beskriv vad du vill göra (*"slå ihop kolumn A och B, men bara om datumet i C är under 2026"*). Du får oftast en fungerande `XLETAUPP` eller kapslad formel på några sekunder.
+**Hitta rätt formel snabbt.** I stället för att leta syntax i dokumentationen: beskriv vad du vill göra (*"slå ihop kolumn A och B, men bara om datumet i C är under 2026"*). Du får oftast en fungerande `XLETAUPP` eller kapslad formel på några sekunder. Kommer den på engelska kan du [översätta formeln till svenska](/excel-formler.html).
 
 **Förklara monsterformler.** Har du ärvt ett kalkylark med formler på fyra rader som ingen vågar röra? Klistra in formeln i AI och be om en rad-för-rad-förklaring av vad den faktiskt gör.
 
-**Städa textdata.** Rensa telefonnummer, extrahera förnamn ur e-postadresser eller dela upp adresser med `TEXTDELA` eller regex. Mönsterigenkänning är språkmodellernas starkaste sida.
+**Städa textdata.** Rensa telefonnummer, extrahera förnamn ur e-postadresser eller dela upp adresser med `DELATEXT` eller regex. Mönsterigenkänning är språkmodellernas starkaste sida.
 
 **Skriva enkla VBA-makron.** Att be om ett skript som exporterar valda flikar till PDF eller rensar tomma rader sparar timmar för den som inte programmerar själv.
 

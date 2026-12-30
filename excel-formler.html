@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="512x512" href="/logo.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<title>Översätt Excelformler mellan engelska och svenska</title>
+<meta name="description" content="Klistra in en engelsk Excelformel från ChatGPT, Copilot eller en guide och få den på svenska. Plus alla 519 funktionsnamn på båda språken.">
+<link rel="canonical" href="https://orgutveckling.se/excel-formler.html">
+<link rel="preload" href="/fonts/newsreader-normal-latin.woff2?v=2026-12-29" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=2026-12-29">
+<link rel="stylesheet" href="/style.css?v=2026-12-30d">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Centrum för organisationsutveckling">
+<meta property="og:title" content="Översätt Excelformler mellan engelska och svenska">
+<meta property="og:description" content="Klistra in en formel från ChatGPT, Copilot eller en guide och få den på svenska, färdig för svensk Excel.">
+<meta property="og:url" content="https://orgutveckling.se/excel-formler.html">
+<meta property="og:image" content="https://orgutveckling.se/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Översätt Excelformler mellan engelska och svenska">
+<meta name="twitter:description" content="Klistra in en formel från ChatGPT, Copilot eller en guide och få den på svenska, färdig för svensk Excel.">
+<meta name="twitter:image" content="https://orgutveckling.se/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Hem", "item": "https://orgutveckling.se/"},
+    {"@type": "ListItem", "position": 2, "name": "Kunskap", "item": "https://orgutveckling.se/artiklar/"},
+    {"@type": "ListItem", "position": 3, "name": "Översätt Excelformler", "item": "https://orgutveckling.se/excel-formler.html"}
+  ]
+}
+</script>
+<noscript><style>#oversattare{display:none}</style></noscript>
+</head>
+<body>
+
+<a href="#innehall" class="skip-link">Hoppa till innehållet</a>
+
+<header class="site-header">
+  <a href="/" class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></a>
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <a href="/utbildningar.html">Utbildningar</a>
+    <a href="/artiklar/" aria-current="page">Kunskap</a>
+    <a href="/om-oss.html">Om oss</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/kontakt.html" class="btn-nav">Begär förslag</a>
+  </nav>
+  <button class="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny">
+  <div class="mobile-nav-top">
+    <a href="/" class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></a>
+    <button class="mobile-nav-close" aria-label="Stäng meny">&times;</button>
+  </div>
+  <div class="mobile-nav-list">
+    <a href="/utbildningar.html"><span aria-hidden="true">01</span>Utbildningar</a>
+    <a href="/artiklar/"><span aria-hidden="true">02</span>Kunskap</a>
+    <a href="/om-oss.html"><span aria-hidden="true">03</span>Om oss</a>
+    <a href="/kontakt.html"><span aria-hidden="true">04</span>Kontakt</a>
+  </div>
+  <a href="/kontakt.html" class="mobile-nav-cta">Begär förslag</a>
+</nav>
+
+<main id="innehall">
+<div class="wrap">
+
+  <section class="page-head formel-huvud">
+    <h1>Översätt en Excelformel till svenska</h1>
+    <p class="ingress">Svensk Excel förstår inte engelska funktionsnamn. Klistra in formeln från ChatGPT, Copilot eller en guide och kopiera den svenska.</p>
+    <noscript><p class="ingress">Översättaren behöver JavaScript. Alla funktionsnamn på båda språken står i tabellen här nedanför.</p></noscript>
+  </section>
+
+  <section id="oversattare" aria-label="Översättare">
+    <div class="formel-yta">
+      <div class="field">
+        <label for="formel">Klistra in formeln</label>
+        <textarea id="formel" rows="4" readonly spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" translate="no">=IFERROR(VLOOKUP(A2,Priser!$A$2:$C$50,2,FALSE),"saknas")</textarea>
+        <button type="button" class="btn-outline" id="formel-tom">Töm</button>
+      </div>
+      <div class="field">
+        <span class="formel-etikett" id="formel-resultat">Översatt formel</span>
+        <pre id="formel-ut" role="group" aria-labelledby="formel-resultat" translate="no">=<b>OMFEL</b>(<b>LETARAD</b>(A2<b>;</b>Priser!$A$2:$C$50<b>;</b>2<b>;</b><b>FALSKT</b>)<b>;</b>"saknas")</pre>
+        <button type="button" class="btn-primary" id="formel-kopiera">Kopiera formeln</button>
+      </div>
+    </div>
+    <div class="formel-under">
+      <div>
+        <div class="formel-riktning" role="group" aria-label="Riktning">
+          <button type="button" class="chip" data-riktning="sv" aria-pressed="true">Engelska till svenska</button>
+          <button type="button" class="chip" data-riktning="en" aria-pressed="false">Svenska till engelska</button>
+        </div>
+        <p id="formel-val">Riktningen känns igen automatiskt.</p>
+      </div>
+      <div>
+        <p id="formel-status" role="status">Översatt till svenska, 2 funktionsnamn bytta.</p>
+        <ul id="formel-byten" translate="no"><li><span>IFERROR </span><b>→ OMFEL</b></li><li><span>VLOOKUP </span><b>→ LETARAD</b></li></ul>
+        <div id="formel-noter"></div>
+      </div>
+    </div>
+    <p class="formel-villkor">Kontrollera resultatet mot en rad du vet svaret på. Formeln översätts i din webbläsare och skickas inte någonstans.</p>
+  </section>
+
+  <section class="band">
+    <div class="section-head">
+      <h2 id="namn-rubrik">Alla funktioner på svenska och engelska</h2>
+      <span class="meta" id="namn-antal" role="status">519 funktioner</span>
+    </div>
+    <div class="layout-side">
+      <div>
+        <div class="field" id="namn-falt" hidden>
+          <label for="namn-sok">Sök på svenska eller engelska</label>
+          <input type="search" id="namn-sok" placeholder="Till exempel LETARAD eller VLOOKUP" autocapitalize="off" autocomplete="off" spellcheck="false">
+        </div>
+        <p id="namn-tomt" hidden>Ingen funktion heter så. Prova en del av namnet.</p>
+        <div class="namn-tabell" tabindex="0" role="region" aria-labelledby="namn-rubrik">
+        <table translate="no">
+        <thead><tr><th scope="col" aria-sort="ascending">Engelska</th><th scope="col" aria-sort="none">Svenska</th></tr></thead>
+        <tbody id="namn">
+          <tr><td>ABS</td><td>ABS</td></tr>
+          <tr><td>ACCRINT</td><td>UPPLRÄNTA</td></tr>
+          <tr><td>ACCRINTM</td><td>UPPLOBLRÄNTA</td></tr>
+          <tr><td>ACOS</td><td>ARCCOS</td></tr>
+          <tr><td>ACOSH</td><td>ARCCOSH</td></tr>
+          <tr><td>ACOT</td><td>ARCCOT</td></tr>
+          <tr><td>ACOTH</td><td>ARCCOTH</td></tr>
+          <tr><td>ADDRESS</td><td>ADRESS</td></tr>
+          <tr><td>AGGREGATE</td><td>MÄNGD</td></tr>
+          <tr><td>AMORDEGRC</td><td>AMORDEGRC</td></tr>
+          <tr><td>AMORLINC</td><td>AMORLINC</td></tr>
+          <tr><td>AND</td><td>OCH</td></tr>
+          <tr><td>ARABIC</td><td>ARABISKA</td></tr>
+          <tr><td>AREAS</td><td>OMRÅDEN</td></tr>
+          <tr><td>ARRAYTOTEXT</td><td>MATRISTILLTEXT</td></tr>
+          <tr><td>ASC</td><td>ASC</td></tr>
+          <tr><td>ASIN</td><td>ARCSIN</td></tr>
+          <tr><td>ASINH</td><td>ARCSINH</td></tr>
+          <tr><td>ATAN</td><td>ARCTAN</td></tr>
+          <tr><td>ATAN2</td><td>ARCTAN2</td></tr>
+          <tr><td>ATANH</td><td>ARCTANH</td></tr>
+          <tr><td>AVEDEV</td><td>MEDELAVV</td></tr>
+          <tr><td>AVERAGE</td><td>MEDEL</td></tr>
+          <tr><td>AVERAGEA</td><td>AVERAGEA</td></tr>
+          <tr><td>AVERAGEIF</td><td>MEDEL.OM</td></tr>
+          <tr><td>AVERAGEIFS</td><td>MEDEL.OMF</td></tr>
+          <tr><td>BAHTTEXT</td><td>BAHTTEXT</td></tr>
+          <tr><td>BASE</td><td>BAS</td></tr>
+          <tr><td>BESSELI</td><td>BESSELI</td></tr>
+          <tr><td>BESSELJ</td><td>BESSELJ</td></tr>
+          <tr><td>BESSELK</td><td>BESSELK</td></tr>
+          <tr><td>BESSELY</td><td>BESSELY</td></tr>
+          <tr><td>BETA.DIST</td><td>BETA.FÖRD</td></tr>
+          <tr><td>BETADIST</td><td>BETAFÖRD</td></tr>
+          <tr><td>BETAINV</td><td>BETAINV</td></tr>
+          <tr><td>BIN2DEC</td><td>BIN.TILL.DEC</td></tr>
+          <tr><td>BIN2HEX</td><td>BIN.TILL.HEX</td></tr>
+          <tr><td>BIN2OCT</td><td>BIN.TILL.OKT</td></tr>
+          <tr><td>BINOM.DIST</td><td>BINOM.FÖRD</td></tr>
+          <tr><td>BINOM.DIST.RANGE</td><td>BINOM.FÖRD.INTERVALL</td></tr>
+          <tr><td>BINOM.INV</td><td>BINOM.INV</td></tr>
+          <tr><td>BINOMDIST</td><td>BINOMFÖRD</td></tr>
+          <tr><td>BITAND</td><td>BITOCH</td></tr>
+          <tr><td>BITLSHIFT</td><td>BITVSKIFT</td></tr>
+          <tr><td>BITOR</td><td>BITELLER</td></tr>
+          <tr><td>BITRSHIFT</td><td>BITHSKIFT</td></tr>
+          <tr><td>BITXOR</td><td>BITXELLER</td></tr>
+          <tr><td>BYCOL</td><td>BYCOL</td></tr>
+          <tr><td>BYROW</td><td>BYROW</td></tr>
+          <tr><td>CEILING</td><td>RUNDA.UPP</td></tr>
+          <tr><td>CEILING.MATH</td><td>RUNDA.UPP.MATEMATISKT</td></tr>
+          <tr><td>CEILING.PRECISE</td><td>RUNDA.UPP.EXAKT</td></tr>
+          <tr><td>CELL</td><td>CELL</td></tr>
+          <tr><td>CHAR</td><td>TECKENKOD</td></tr>
+          <tr><td>CHIDIST</td><td>CHI2FÖRD</td></tr>
+          <tr><td>CHIINV</td><td>CHI2INV</td></tr>
+          <tr><td>CHISQ.DIST</td><td>CHI2.FÖRD</td></tr>
+          <tr><td>CHISQ.DIST.RT</td><td>CHI2.FÖRD.RT</td></tr>
+          <tr><td>CHISQ.INV</td><td>CHI2.INV</td></tr>
+          <tr><td>CHISQ.INV.RT</td><td>CHI2.INV.RT</td></tr>
+          <tr><td>CHISQ.TEST</td><td>CHI2.TEST</td></tr>
+          <tr><td>CHITEST</td><td>CHI2TEST</td></tr>
+          <tr><td>CHOOSE</td><td>VÄLJ</td></tr>
+          <tr><td>CHOOSECOLS</td><td>VÄLJKOL</td></tr>
+          <tr><td>CHOOSEROWS</td><td>VÄLJRADER</td></tr>
+          <tr><td>CLEAN</td><td>STÄDA</td></tr>
+          <tr><td>CODE</td><td>KOD</td></tr>
+          <tr><td>COLUMN</td><td>KOLUMN</td></tr>
+          <tr><td>COLUMNS</td><td>KOLUMNER</td></tr>
+          <tr><td>COMBIN</td><td>KOMBIN</td></tr>
+          <tr><td>COMBINA</td><td>KOMBINA</td></tr>
+          <tr><td>COMPLEX</td><td>KOMPLEX</td></tr>
+          <tr><td>CONCAT</td><td>SAMMAN</td></tr>
+          <tr><td>CONCATENATE</td><td>SAMMANFOGA</td></tr>
+          <tr><td>CONFIDENCE</td><td>KONFIDENS</td></tr>
+          <tr><td>CONFIDENCE.NORM</td><td>KONFIDENS.NORM</td></tr>
+          <tr><td>CONFIDENCE.T</td><td>KONFIDENS.T</td></tr>
+          <tr><td>CONVERT</td><td>KONVERTERA</td></tr>
+          <tr><td>CORREL</td><td>KORREL</td></tr>
+          <tr><td>COS</td><td>COS</td></tr>
+          <tr><td>COSH</td><td>COSH</td></tr>
+          <tr><td>COT</td><td>COT</td></tr>
+          <tr><td>COTH</td><td>COTH</td></tr>
+          <tr><td>COUNT</td><td>ANTAL</td></tr>
+          <tr><td>COUNTA</td><td>ANTALV</td></tr>
+          <tr><td>COUNTBLANK</td><td>ANTAL.TOMMA</td></tr>
+          <tr><td>COUNTIF</td><td>ANTAL.OM</td></tr>
+          <tr><td>COUNTIFS</td><td>ANTAL.OMF</td></tr>
+          <tr><td>COUPDAYBS</td><td>KUPDAGBB</td></tr>
+          <tr><td>COUPDAYS</td><td>KUPDAGB</td></tr>
+          <tr><td>COUPDAYSNC</td><td>KUPDAGNK</td></tr>
+          <tr><td>COUPNCD</td><td>KUPNKD</td></tr>
+          <tr><td>COUPNUM</td><td>KUPANT</td></tr>
+          <tr><td>COUPPCD</td><td>KUPFKD</td></tr>
+          <tr><td>COVAR</td><td>KOVAR</td></tr>
+          <tr><td>COVARIANCE.P</td><td>KOVARIANS.P</td></tr>
+          <tr><td>COVARIANCE.S</td><td>KOVARIANS.S</td></tr>
+          <tr><td>CRITBINOM</td><td>KRITBINOM</td></tr>
+          <tr><td>CSC</td><td>CSC</td></tr>
+          <tr><td>CSCH</td><td>CSCH</td></tr>
+          <tr><td>CUBEKPIMEMBER</td><td>KUBKPIMEDLEM</td></tr>
+          <tr><td>CUBEMEMBER</td><td>KUBMEDLEM</td></tr>
+          <tr><td>CUBEMEMBERPROPERTY</td><td>KUBMEDLEMSEGENSKAP</td></tr>
+          <tr><td>CUBERANKEDMEMBER</td><td>KUBRANGORDNADMEDLEM</td></tr>
+          <tr><td>CUBESET</td><td>KUBUPPSÄTTNING</td></tr>
+          <tr><td>CUBESETCOUNT</td><td>KUBUPPSÄTTNINGANTAL</td></tr>
+          <tr><td>CUBEVALUE</td><td>KUBVÄRDE</td></tr>
+          <tr><td>CUMIPMT</td><td>KUMRÄNTA</td></tr>
+          <tr><td>CUMPRINC</td><td>KUMPRIS</td></tr>
+          <tr><td>DATE</td><td>DATUM</td></tr>
+          <tr><td>DATEDIF</td><td>DATEDIF</td></tr>
+          <tr><td>DATEVALUE</td><td>DATUMVÄRDE</td></tr>
+          <tr><td>DAVERAGE</td><td>DMEDEL</td></tr>
+          <tr><td>DAY</td><td>DAG</td></tr>
+          <tr><td>DAYS</td><td>DAGAR</td></tr>
+          <tr><td>DAYS360</td><td>DAGAR360</td></tr>
+          <tr><td>DB</td><td>DB</td></tr>
+          <tr><td>DBCS</td><td>DBCS</td></tr>
+          <tr><td>DCOUNT</td><td>DANTAL</td></tr>
+          <tr><td>DCOUNTA</td><td>DANTALV</td></tr>
+          <tr><td>DDB</td><td>DEGAVSKR</td></tr>
+          <tr><td>DEC2BIN</td><td>DEC.TILL.BIN</td></tr>
+          <tr><td>DEC2HEX</td><td>DEC.TILL.HEX</td></tr>
+          <tr><td>DEC2OCT</td><td>DEC.TILL.OKT</td></tr>
+          <tr><td>DECIMAL</td><td>DECIMAL</td></tr>
+          <tr><td>DEGREES</td><td>GRADER</td></tr>
+          <tr><td>DELTA</td><td>DELTA</td></tr>
+          <tr><td>DETECTLANGUAGE</td><td>IDENTIFIERASPRÅK</td></tr>
+          <tr><td>DEVSQ</td><td>KVADAVV</td></tr>
+          <tr><td>DGET</td><td>DHÄMTA</td></tr>
+          <tr><td>DISC</td><td>DISK</td></tr>
+          <tr><td>DMAX</td><td>DMAX</td></tr>
+          <tr><td>DMIN</td><td>DMIN</td></tr>
+          <tr><td>DOLLAR</td><td>VALUTA</td></tr>
+          <tr><td>DOLLARDE</td><td>DECTAL</td></tr>
+          <tr><td>DOLLARFR</td><td>BRÅK</td></tr>
+          <tr><td>DPRODUCT</td><td>DPRODUKT</td></tr>
+          <tr><td>DROP</td><td>UTESLUT</td></tr>
+          <tr><td>DSTDEV</td><td>DSTDAV</td></tr>
+          <tr><td>DSTDEVP</td><td>DSTDAVP</td></tr>
+          <tr><td>DSUM</td><td>DSUMMA</td></tr>
+          <tr><td>DURATION</td><td>LÖPTID</td></tr>
+          <tr><td>DVAR</td><td>DVARIANS</td></tr>
+          <tr><td>DVARP</td><td>DVARIANSP</td></tr>
+          <tr><td>EDATE</td><td>EDATUM</td></tr>
+          <tr><td>EFFECT</td><td>EFFRÄNTA</td></tr>
+          <tr><td>ENCODEURL</td><td>KODAWEBBADRESS</td></tr>
+          <tr><td>EOMONTH</td><td>SLUTMÅNAD</td></tr>
+          <tr><td>ERF</td><td>FELF</td></tr>
+          <tr><td>ERF.PRECISE</td><td>FELF.EXAKT</td></tr>
+          <tr><td>ERFC</td><td>FELFK</td></tr>
+          <tr><td>ERFC.PRECISE</td><td>FELFK.EXAKT</td></tr>
+          <tr><td>ERROR.TYPE</td><td>FEL.TYP</td></tr>
+          <tr><td>EVEN</td><td>JÄMN</td></tr>
+          <tr><td>EXACT</td><td>EXAKT</td></tr>
+          <tr><td>EXP</td><td>EXP</td></tr>
+          <tr><td>EXPAND</td><td>EXPANDERA</td></tr>
+          <tr><td>EXPON.DIST</td><td>EXPON.FÖRD</td></tr>
+          <tr><td>EXPONDIST</td><td>EXPONFÖRD</td></tr>
+          <tr><td>F.DIST</td><td>F.FÖRD</td></tr>
+          <tr><td>F.DIST.RT</td><td>F.FÖRD.RT</td></tr>
+          <tr><td>F.INV</td><td>F.INV</td></tr>
+          <tr><td>F.INV.RT</td><td>F.INV.RT</td></tr>
+          <tr><td>F.TEST</td><td>F.TEST</td></tr>
+          <tr><td>FACT</td><td>FAKULTET</td></tr>
+          <tr><td>FACTDOUBLE</td><td>DUBBELFAKULTET</td></tr>
+          <tr><td>FALSE</td><td>FALSKT</td></tr>
+          <tr><td>FDIST</td><td>FFÖRD</td></tr>
+          <tr><td>FIELDVALUE</td><td>FÄLTVÄRDE</td></tr>
+          <tr><td>FILTER</td><td>FILTER</td></tr>
+          <tr><td>FILTERXML</td><td>FILTRERAXML</td></tr>
+          <tr><td>FIND</td><td>HITTA</td></tr>
+          <tr><td>FINDB</td><td>HITTAB</td></tr>
+          <tr><td>FINV</td><td>FINV</td></tr>
+          <tr><td>FISHER</td><td>FISHER</td></tr>
+          <tr><td>FISHERINV</td><td>FISHERINV</td></tr>
+          <tr><td>FIXED</td><td>FASTTAL</td></tr>
+          <tr><td>FLOOR</td><td>RUNDA.NER</td></tr>
+          <tr><td>FLOOR.MATH</td><td>RUNDA.NER.MATEMATISKT</td></tr>
+          <tr><td>FLOOR.PRECISE</td><td>RUNDA.NER.EXAKT</td></tr>
+          <tr><td>FORECAST</td><td>PREDIKTION</td></tr>
+          <tr><td>FORECAST.ETS</td><td>PROGNOS.ETS</td></tr>
+          <tr><td>FORECAST.ETS.CONFINT</td><td>PROGNOS.ETS.KONFINT</td></tr>
+          <tr><td>FORECAST.ETS.SEASONALITY</td><td>PROGNOS.ETS.SÄSONGSBEROENDE</td></tr>
+          <tr><td>FORECAST.ETS.STAT</td><td>PROGNOS.ETS.STAT</td></tr>
+          <tr><td>FORECAST.LINEAR</td><td>PROGNOS.LINJÄR</td></tr>
+          <tr><td>FORMULATEXT</td><td>FORMELTEXT</td></tr>
+          <tr><td>FREQUENCY</td><td>FREKVENS</td></tr>
+          <tr><td>FTEST</td><td>FTEST</td></tr>
+          <tr><td>FV</td><td>SLUTVÄRDE</td></tr>
+          <tr><td>FVSCHEDULE</td><td>FÖRRÄNTNING</td></tr>
+          <tr><td>GAMMA</td><td>GAMMA</td></tr>
+          <tr><td>GAMMA.DIST</td><td>GAMMA.FÖRD</td></tr>
+          <tr><td>GAMMA.INV</td><td>GAMMA.INV</td></tr>
+          <tr><td>GAMMADIST</td><td>GAMMAFÖRD</td></tr>
+          <tr><td>GAMMAINV</td><td>GAMMAINV</td></tr>
+          <tr><td>GAMMALN</td><td>GAMMALN</td></tr>
+          <tr><td>GAMMALN.PRECISE</td><td>GAMMALN.EXAKT</td></tr>
+          <tr><td>GAUSS</td><td>GAUSS</td></tr>
+          <tr><td>GCD</td><td>SGD</td></tr>
+          <tr><td>GEOMEAN</td><td>GEOMEDEL</td></tr>
+          <tr><td>GESTEP</td><td>SLSTEG</td></tr>
+          <tr><td>GETPIVOTDATA</td><td>HÄMTA.PIVOTDATA</td></tr>
+          <tr><td>GROUPBY</td><td>GRUPPERAEFTER</td></tr>
+          <tr><td>GROWTH</td><td>EXPTREND</td></tr>
+          <tr><td>HARMEAN</td><td>HARMMEDEL</td></tr>
+          <tr><td>HEX2BIN</td><td>HEX.TILL.BIN</td></tr>
+          <tr><td>HEX2DEC</td><td>HEX.TILL.DEC</td></tr>
+          <tr><td>HEX2OCT</td><td>HEX.TILL.OKT</td></tr>
+          <tr><td>HLOOKUP</td><td>LETAKOLUMN</td></tr>
+          <tr><td>HOUR</td><td>TIMME</td></tr>
+          <tr><td>HSTACK</td><td>HSTACK</td></tr>
+          <tr><td>HYPERLINK</td><td>HYPERLÄNK</td></tr>
+          <tr><td>HYPGEOM.DIST</td><td>HYPGEOM.FÖRD</td></tr>
+          <tr><td>HYPGEOMDIST</td><td>HYPGEOMFÖRD</td></tr>
+          <tr><td>IF</td><td>OM</td></tr>
+          <tr><td>IFERROR</td><td>OMFEL</td></tr>
+          <tr><td>IFNA</td><td>OMSAKNAS</td></tr>
+          <tr><td>IFS</td><td>IFS</td></tr>
+          <tr><td>IMABS</td><td>IMABS</td></tr>
+          <tr><td>IMAGE</td><td>BILD</td></tr>
+          <tr><td>IMAGINARY</td><td>IMAGINÄR</td></tr>
+          <tr><td>IMARGUMENT</td><td>IMARGUMENT</td></tr>
+          <tr><td>IMCONJUGATE</td><td>IMKONJUGAT</td></tr>
+          <tr><td>IMCOS</td><td>IMCOS</td></tr>
+          <tr><td>IMCOSH</td><td>IMCOSH</td></tr>
+          <tr><td>IMCOT</td><td>IMCOT</td></tr>
+          <tr><td>IMCSC</td><td>IMCSC</td></tr>
+          <tr><td>IMCSCH</td><td>IMCSCH</td></tr>
+          <tr><td>IMDIV</td><td>IMDIV</td></tr>
+          <tr><td>IMEXP</td><td>IMEUPPHÖJT</td></tr>
+          <tr><td>IMLN</td><td>IMLN</td></tr>
+          <tr><td>IMLOG10</td><td>IMLOG10</td></tr>
+          <tr><td>IMLOG2</td><td>IMLOG2</td></tr>
+          <tr><td>IMPORTCSV</td><td>IMPORTCSV</td></tr>
+          <tr><td>IMPORTTEXT</td><td>IMPORTTEXT</td></tr>
+          <tr><td>IMPOWER</td><td>IMUPPHÖJT</td></tr>
+          <tr><td>IMPRODUCT</td><td>IMPRODUKT</td></tr>
+          <tr><td>IMREAL</td><td>IMREAL</td></tr>
+          <tr><td>IMSEC</td><td>IMSEK</td></tr>
+          <tr><td>IMSECH</td><td>IMSEKH</td></tr>
+          <tr><td>IMSIN</td><td>IMSIN</td></tr>
+          <tr><td>IMSINH</td><td>IMSINH</td></tr>
+          <tr><td>IMSQRT</td><td>IMROT</td></tr>
+          <tr><td>IMSUB</td><td>IMDIFF</td></tr>
+          <tr><td>IMSUM</td><td>IMSUM</td></tr>
+          <tr><td>IMTAN</td><td>IMTAN</td></tr>
+          <tr><td>INDEX</td><td>INDEX</td></tr>
+          <tr><td>INDIRECT</td><td>INDIREKT</td></tr>
+          <tr><td>INFO</td><td>INFO</td></tr>
+          <tr><td>INT</td><td>HELTAL</td></tr>
+          <tr><td>INTERCEPT</td><td>SKÄRNINGSPUNKT</td></tr>
+          <tr><td>INTRATE</td><td>ÅRSRÄNTA</td></tr>
+          <tr><td>IPMT</td><td>RBETALNING</td></tr>
+          <tr><td>IRR</td><td>IR</td></tr>
+          <tr><td>ISBLANK</td><td>ÄRTOM</td></tr>
+          <tr><td>ISERR</td><td>ÄRF</td></tr>
+          <tr><td>ISERROR</td><td>ÄRFEL</td></tr>
+          <tr><td>ISEVEN</td><td>ÄRJÄMN</td></tr>
+          <tr><td>ISFORMULA</td><td>ÄRFORMEL</td></tr>
+          <tr><td>ISLOGICAL</td><td>ÄRLOGISK</td></tr>
+          <tr><td>ISNA</td><td>ÄRSAKNAD</td></tr>
+          <tr><td>ISNONTEXT</td><td>ÄREJTEXT</td></tr>
+          <tr><td>ISNUMBER</td><td>ÄRTAL</td></tr>
+          <tr><td>ISO.CEILING</td><td>ISO.RUNDA.UPP</td></tr>
+          <tr><td>ISODD</td><td>ÄRUDDA</td></tr>
+          <tr><td>ISOMITTED</td><td>ÄRUTELÄMNAT</td></tr>
+          <tr><td>ISOWEEKNUM</td><td>ISOVECKONR</td></tr>
+          <tr><td>ISPMT</td><td>RALÅN</td></tr>
+          <tr><td>ISREF</td><td>ÄRREF</td></tr>
+          <tr><td>ISTEXT</td><td>ÄRTEXT</td></tr>
+          <tr><td>KURT</td><td>TOPPIGHET</td></tr>
+          <tr><td>LAMBDA</td><td>LAMBDA</td></tr>
+          <tr><td>LARGE</td><td>STÖRSTA</td></tr>
+          <tr><td>LCM</td><td>MGM</td></tr>
+          <tr><td>LEFT</td><td>VÄNSTER</td></tr>
+          <tr><td>LEFTB</td><td>VÄNSTERB</td></tr>
+          <tr><td>LEN</td><td>LÄNGD</td></tr>
+          <tr><td>LENB</td><td>LÄNGDB</td></tr>
+          <tr><td>LET</td><td>LET</td></tr>
+          <tr><td>LINEST</td><td>REGR</td></tr>
+          <tr><td>LN</td><td>LN</td></tr>
+          <tr><td>LOG</td><td>LOG</td></tr>
+          <tr><td>LOG10</td><td>LOG10</td></tr>
+          <tr><td>LOGEST</td><td>EXPREGR</td></tr>
+          <tr><td>LOGINV</td><td>LOGINV</td></tr>
+          <tr><td>LOGNORM.DIST</td><td>LOGNORM.FÖRD</td></tr>
+          <tr><td>LOGNORM.INV</td><td>LOGNORM.INV</td></tr>
+          <tr><td>LOGNORMDIST</td><td>LOGNORMFÖRD</td></tr>
+          <tr><td>LOOKUP</td><td>LETAUPP</td></tr>
+          <tr><td>LOWER</td><td>GEMENER</td></tr>
+          <tr><td>MAKEARRAY</td><td>MAKEARRAY</td></tr>
+          <tr><td>MAP</td><td>MAP</td></tr>
+          <tr><td>MATCH</td><td>PASSA</td></tr>
+          <tr><td>MAX</td><td>MAX</td></tr>
+          <tr><td>MAXA</td><td>MAXA</td></tr>
+          <tr><td>MAXIFS</td><td>MAXIFS</td></tr>
+          <tr><td>MDETERM</td><td>MDETERM</td></tr>
+          <tr><td>MDURATION</td><td>MLÖPTID</td></tr>
+          <tr><td>MEDIAN</td><td>MEDIAN</td></tr>
+          <tr><td>MID</td><td>EXTEXT</td></tr>
+          <tr><td>MIDB</td><td>EXTEXTB</td></tr>
+          <tr><td>MIN</td><td>MIN</td></tr>
+          <tr><td>MINA</td><td>MINA</td></tr>
+          <tr><td>MINIFS</td><td>MINIFS</td></tr>
+          <tr><td>MINUTE</td><td>MINUT</td></tr>
+          <tr><td>MINVERSE</td><td>MINVERT</td></tr>
+          <tr><td>MIRR</td><td>MODIR</td></tr>
+          <tr><td>MMULT</td><td>MMULT</td></tr>
+          <tr><td>MOD</td><td>REST</td></tr>
+          <tr><td>MODE</td><td>TYPVÄRDE</td></tr>
+          <tr><td>MODE.MULT</td><td>TYPVÄRDE.FLERA</td></tr>
+          <tr><td>MODE.SNGL</td><td>TYPVÄRDE.ETT</td></tr>
+          <tr><td>MONTH</td><td>MÅNAD</td></tr>
+          <tr><td>MROUND</td><td>MAVRUNDA</td></tr>
+          <tr><td>MULTINOMIAL</td><td>MULTINOMIAL</td></tr>
+          <tr><td>MUNIT</td><td>MENHET</td></tr>
+          <tr><td>N</td><td>N</td></tr>
+          <tr><td>NA</td><td>SAKNAS</td></tr>
+          <tr><td>NEGBINOM.DIST</td><td>NEGBINOM.FÖRD</td></tr>
+          <tr><td>NEGBINOMDIST</td><td>NEGBINOMFÖRD</td></tr>
+          <tr><td>NETWORKDAYS</td><td>NETTOARBETSDAGAR</td></tr>
+          <tr><td>NETWORKDAYS.INTL</td><td>NETTOARBETSDAGAR.INT</td></tr>
+          <tr><td>NOMINAL</td><td>NOMRÄNTA</td></tr>
+          <tr><td>NORM.DIST</td><td>NORM.FÖRD</td></tr>
+          <tr><td>NORM.INV</td><td>NORM.INV</td></tr>
+          <tr><td>NORM.S.DIST</td><td>NORM.S.FÖRD</td></tr>
+          <tr><td>NORM.S.INV</td><td>NORM.S.INV</td></tr>
+          <tr><td>NORMDIST</td><td>NORMFÖRD</td></tr>
+          <tr><td>NORMINV</td><td>NORMINV</td></tr>
+          <tr><td>NORMSDIST</td><td>NORMSFÖRD</td></tr>
+          <tr><td>NORMSINV</td><td>NORMSINV</td></tr>
+          <tr><td>NOT</td><td>ICKE</td></tr>
+          <tr><td>NOW</td><td>NU</td></tr>
+          <tr><td>NPER</td><td>PERIODER</td></tr>
+          <tr><td>NPV</td><td>NETNUVÄRDE</td></tr>
+          <tr><td>NUMBERVALUE</td><td>TALVÄRDE</td></tr>
+          <tr><td>OCT2BIN</td><td>OKT.TILL.BIN</td></tr>
+          <tr><td>OCT2DEC</td><td>OKT.TILL.DEC</td></tr>
+          <tr><td>OCT2HEX</td><td>OKT.TILL.HEX</td></tr>
+          <tr><td>ODD</td><td>UDDA</td></tr>
+          <tr><td>ODDFPRICE</td><td>UDDAFPRIS</td></tr>
+          <tr><td>ODDFYIELD</td><td>UDDAFAVKASTNING</td></tr>
+          <tr><td>ODDLPRICE</td><td>UDDASPRIS</td></tr>
+          <tr><td>ODDLYIELD</td><td>UDDASAVKASTNING</td></tr>
+          <tr><td>OFFSET</td><td>FÖRSKJUTNING</td></tr>
+          <tr><td>OR</td><td>ELLER</td></tr>
+          <tr><td>PDURATION</td><td>PLÖPTID</td></tr>
+          <tr><td>PEARSON</td><td>PEARSON</td></tr>
+          <tr><td>PERCENTILE</td><td>PERCENTIL</td></tr>
+          <tr><td>PERCENTILE.EXC</td><td>PERCENTIL.EXK</td></tr>
+          <tr><td>PERCENTILE.INC</td><td>PERCENTIL.INK</td></tr>
+          <tr><td>PERCENTOF</td><td>PROCENTAV</td></tr>
+          <tr><td>PERCENTRANK</td><td>PROCENTRANG</td></tr>
+          <tr><td>PERCENTRANK.EXC</td><td>PROCENTRANG.EXK</td></tr>
+          <tr><td>PERCENTRANK.INC</td><td>PROCENTRANG.INK</td></tr>
+          <tr><td>PERMUT</td><td>PERMUT</td></tr>
+          <tr><td>PERMUTATIONA</td><td>PERMUTATIONA</td></tr>
+          <tr><td>PHI</td><td>PHI</td></tr>
+          <tr><td>PHONETIC</td><td>PHONETIC</td></tr>
+          <tr><td>PI</td><td>PI</td></tr>
+          <tr><td>PIVOTBY</td><td>PIVOTERAEFTER</td></tr>
+          <tr><td>PMT</td><td>BETALNING</td></tr>
+          <tr><td>POISSON</td><td>POISSON</td></tr>
+          <tr><td>POISSON.DIST</td><td>POISSON.FÖRD</td></tr>
+          <tr><td>POWER</td><td>UPPHÖJT.TILL</td></tr>
+          <tr><td>PPMT</td><td>AMORT</td></tr>
+          <tr><td>PRICE</td><td>PRIS</td></tr>
+          <tr><td>PRICEDISC</td><td>PRISDISK</td></tr>
+          <tr><td>PRICEMAT</td><td>PRISFÖRF</td></tr>
+          <tr><td>PROB</td><td>SANNOLIKHET</td></tr>
+          <tr><td>PRODUCT</td><td>PRODUKT</td></tr>
+          <tr><td>PROPER</td><td>INITIAL</td></tr>
+          <tr><td>PV</td><td>NUVÄRDE</td></tr>
+          <tr><td>QUARTILE</td><td>KVARTIL</td></tr>
+          <tr><td>QUARTILE.EXC</td><td>KVARTIL.EXK</td></tr>
+          <tr><td>QUARTILE.INC</td><td>KVARTIL.INK</td></tr>
+          <tr><td>QUOTIENT</td><td>KVOT</td></tr>
+          <tr><td>RADIANS</td><td>RADIANER</td></tr>
+          <tr><td>RAND</td><td>SLUMP</td></tr>
+          <tr><td>RANDARRAY</td><td>SLUMPMATRIS</td></tr>
+          <tr><td>RANDBETWEEN</td><td>SLUMP.MELLAN</td></tr>
+          <tr><td>RANK</td><td>RANG</td></tr>
+          <tr><td>RANK.AVG</td><td>RANG.MED</td></tr>
+          <tr><td>RANK.EQ</td><td>RANG.EKV</td></tr>
+          <tr><td>RATE</td><td>RÄNTA</td></tr>
+          <tr><td>RECEIVED</td><td>BELOPP</td></tr>
+          <tr><td>REDUCE</td><td>REDUCE</td></tr>
+          <tr><td>REGEXEXTRACT</td><td>REGEXUTDRAG</td></tr>
+          <tr><td>REGEXREPLACE</td><td>REGEXERSÄTT</td></tr>
+          <tr><td>REGEXTEST</td><td>REGEXTEST</td></tr>
+          <tr><td>REPLACE</td><td>ERSÄTT</td></tr>
+          <tr><td>REPLACEB</td><td>ERSÄTTB</td></tr>
+          <tr><td>REPT</td><td>REP</td></tr>
+          <tr><td>RIGHT</td><td>HÖGER</td></tr>
+          <tr><td>RIGHTB</td><td>HÖGERB</td></tr>
+          <tr><td>ROMAN</td><td>ROMERSK</td></tr>
+          <tr><td>ROUND</td><td>AVRUNDA</td></tr>
+          <tr><td>ROUNDDOWN</td><td>AVRUNDA.NEDÅT</td></tr>
+          <tr><td>ROUNDUP</td><td>AVRUNDA.UPPÅT</td></tr>
+          <tr><td>ROW</td><td>RAD</td></tr>
+          <tr><td>ROWS</td><td>RADER</td></tr>
+          <tr><td>RRI</td><td>AVKPÅINVEST</td></tr>
+          <tr><td>RSQ</td><td>RKV</td></tr>
+          <tr><td>RTD</td><td>RTD</td></tr>
+          <tr><td>SCAN</td><td>SCAN</td></tr>
+          <tr><td>SEARCH</td><td>SÖK</td></tr>
+          <tr><td>SEARCHB</td><td>SÖKB</td></tr>
+          <tr><td>SEC</td><td>SEK</td></tr>
+          <tr><td>SECH</td><td>SEKH</td></tr>
+          <tr><td>SECOND</td><td>SEKUND</td></tr>
+          <tr><td>SEQUENCE</td><td>SEKVENS</td></tr>
+          <tr><td>SERIESSUM</td><td>SERIESUMMA</td></tr>
+          <tr><td>SHEET</td><td>BLAD</td></tr>
+          <tr><td>SHEETS</td><td>ANTALBLAD</td></tr>
+          <tr><td>SIGN</td><td>TECKEN</td></tr>
+          <tr><td>SIN</td><td>SIN</td></tr>
+          <tr><td>SINH</td><td>SINH</td></tr>
+          <tr><td>SKEW</td><td>SNEDHET</td></tr>
+          <tr><td>SKEW.P</td><td>SNEDHET.P</td></tr>
+          <tr><td>SLN</td><td>LINAVSKR</td></tr>
+          <tr><td>SLOPE</td><td>LUTNING</td></tr>
+          <tr><td>SMALL</td><td>MINSTA</td></tr>
+          <tr><td>SORT</td><td>SORTERA</td></tr>
+          <tr><td>SORTBY</td><td>SORTERAEFTER</td></tr>
+          <tr><td>SQRT</td><td>ROT</td></tr>
+          <tr><td>SQRTPI</td><td>ROTPI</td></tr>
+          <tr><td>STANDARDIZE</td><td>STANDARDISERA</td></tr>
+          <tr><td>STDEV</td><td>STDAV</td></tr>
+          <tr><td>STDEV.P</td><td>STDAV.P</td></tr>
+          <tr><td>STDEV.S</td><td>STDAV.S</td></tr>
+          <tr><td>STDEVA</td><td>STDEVA</td></tr>
+          <tr><td>STDEVP</td><td>STDAVP</td></tr>
+          <tr><td>STDEVPA</td><td>STDEVPA</td></tr>
+          <tr><td>STEYX</td><td>STDFELYX</td></tr>
+          <tr><td>STOCKHISTORY</td><td>AKTIEHISTORIK</td></tr>
+          <tr><td>SUBSTITUTE</td><td>BYT.UT</td></tr>
+          <tr><td>SUBTOTAL</td><td>DELSUMMA</td></tr>
+          <tr><td>SUM</td><td>SUMMA</td></tr>
+          <tr><td>SUMIF</td><td>SUMMA.OM</td></tr>
+          <tr><td>SUMIFS</td><td>SUMMA.OMF</td></tr>
+          <tr><td>SUMPRODUCT</td><td>PRODUKTSUMMA</td></tr>
+          <tr><td>SUMSQ</td><td>KVADRATSUMMA</td></tr>
+          <tr><td>SUMX2MY2</td><td>SUMMAX2MY2</td></tr>
+          <tr><td>SUMX2PY2</td><td>SUMMAX2PY2</td></tr>
+          <tr><td>SUMXMY2</td><td>SUMMAXMY2</td></tr>
+          <tr><td>SWITCH</td><td>VÄXLA</td></tr>
+          <tr><td>SYD</td><td>ÅRSAVSKR</td></tr>
+          <tr><td>T</td><td>T</td></tr>
+          <tr><td>T.DIST</td><td>T.FÖRD</td></tr>
+          <tr><td>T.DIST.2T</td><td>T.FÖRD.2T</td></tr>
+          <tr><td>T.DIST.RT</td><td>T.FÖRD.RT</td></tr>
+          <tr><td>T.INV</td><td>T.INV</td></tr>
+          <tr><td>T.INV.2T</td><td>T.INV.2T</td></tr>
+          <tr><td>T.TEST</td><td>T.TEST</td></tr>
+          <tr><td>TAKE</td><td>TA</td></tr>
+          <tr><td>TAN</td><td>TAN</td></tr>
+          <tr><td>TANH</td><td>TANH</td></tr>
+          <tr><td>TBILLEQ</td><td>SSVXEKV</td></tr>
+          <tr><td>TBILLPRICE</td><td>SSVXPRIS</td></tr>
+          <tr><td>TBILLYIELD</td><td>SSVXRÄNTA</td></tr>
+          <tr><td>TDIST</td><td>TFÖRD</td></tr>
+          <tr><td>TEXT</td><td>TEXT</td></tr>
+          <tr><td>TEXTAFTER</td><td>TEXTEFTER</td></tr>
+          <tr><td>TEXTBEFORE</td><td>TEXTFÖRE</td></tr>
+          <tr><td>TEXTJOIN</td><td>TEXTJOIN</td></tr>
+          <tr><td>TEXTSPLIT</td><td>DELATEXT</td></tr>
+          <tr><td>TIME</td><td>KLOCKSLAG</td></tr>
+          <tr><td>TIMEVALUE</td><td>TIDVÄRDE</td></tr>
+          <tr><td>TINV</td><td>TINV</td></tr>
+          <tr><td>TOCOL</td><td>TILLKOL</td></tr>
+          <tr><td>TODAY</td><td>IDAG</td></tr>
+          <tr><td>TOROW</td><td>TILLRAD</td></tr>
+          <tr><td>TRANSLATE</td><td>ÖVERSÄTT</td></tr>
+          <tr><td>TRANSPOSE</td><td>TRANSPONERA</td></tr>
+          <tr><td>TREND</td><td>TREND</td></tr>
+          <tr><td>TRIM</td><td>RENSA</td></tr>
+          <tr><td>TRIMMEAN</td><td>TRIMMEDEL</td></tr>
+          <tr><td>TRIMRANGE</td><td>KLIPPOMRÅDE</td></tr>
+          <tr><td>TRUE</td><td>SANT</td></tr>
+          <tr><td>TRUNC</td><td>AVKORTA</td></tr>
+          <tr><td>TTEST</td><td>TTEST</td></tr>
+          <tr><td>TYPE</td><td>VÄRDETYP</td></tr>
+          <tr><td>UNICHAR</td><td>UNITECKENKOD</td></tr>
+          <tr><td>UNICODE</td><td>UNICODE</td></tr>
+          <tr><td>UNIQUE</td><td>UNIK</td></tr>
+          <tr><td>UPPER</td><td>VERSALER</td></tr>
+          <tr><td>VALUE</td><td>TEXTNUM</td></tr>
+          <tr><td>VALUETOTEXT</td><td>VÄRDETILLTEXT</td></tr>
+          <tr><td>VAR</td><td>VARIANS</td></tr>
+          <tr><td>VAR.P</td><td>VARIANS.P</td></tr>
+          <tr><td>VAR.S</td><td>VARIANS.S</td></tr>
+          <tr><td>VARA</td><td>VARA</td></tr>
+          <tr><td>VARP</td><td>VARIANSP</td></tr>
+          <tr><td>VARPA</td><td>VARPA</td></tr>
+          <tr><td>VDB</td><td>VDEGRAVSKR</td></tr>
+          <tr><td>VLOOKUP</td><td>LETARAD</td></tr>
+          <tr><td>VSTACK</td><td>VSTACK</td></tr>
+          <tr><td>WEBSERVICE</td><td>WEBBTJÄNST</td></tr>
+          <tr><td>WEEKDAY</td><td>VECKODAG</td></tr>
+          <tr><td>WEEKNUM</td><td>VECKONR</td></tr>
+          <tr><td>WEIBULL</td><td>WEIBULL</td></tr>
+          <tr><td>WEIBULL.DIST</td><td>WEIBULL.FÖRD</td></tr>
+          <tr><td>WORKDAY</td><td>ARBETSDAGAR</td></tr>
+          <tr><td>WORKDAY.INTL</td><td>ARBETSDAGAR.INT</td></tr>
+          <tr><td>WRAPCOLS</td><td>BRYTKOLUMN</td></tr>
+          <tr><td>WRAPROWS</td><td>BRYTRAD</td></tr>
+          <tr><td>XIRR</td><td>XIRR</td></tr>
+          <tr><td>XLOOKUP</td><td>XLETAUPP</td></tr>
+          <tr><td>XMATCH</td><td>XMATCHNING</td></tr>
+          <tr><td>XNPV</td><td>XNUVÄRDE</td></tr>
+          <tr><td>XOR</td><td>XELLER</td></tr>
+          <tr><td>YEAR</td><td>ÅR</td></tr>
+          <tr><td>YEARFRAC</td><td>ÅRDEL</td></tr>
+          <tr><td>YIELD</td><td>NOMAVK</td></tr>
+          <tr><td>YIELDDISC</td><td>NOMAVKDISK</td></tr>
+          <tr><td>YIELDMAT</td><td>NOMAVKFÖRF</td></tr>
+          <tr><td>Z.TEST</td><td>Z.TEST</td></tr>
+          <tr><td>ZTEST</td><td>ZTEST</td></tr>
+        </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="namn-sidan">
+        <p>Namnen är lästa ur svensk Excel 16, <span style="white-space:nowrap">2026-12-30</span>. Har du en äldre version kan de nyaste funktionerna saknas.</p>
+        <p>Vill ni kunna skriva och granska formlerna själva? Vi håller <a href="/excel-utbildning-umea.html" class="inline-link">Excelkurser i Umeå</a>, i era egna filer. <a href="/kontakt.html?amne=excel" class="inline-link">Fråga om en kurs</a></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="cta-band">
+  <div class="cta-inner">
+    <h2>Berätta vad ni behöver kunna.</h2>
+    <div>
+      <p>Kostnadsfritt samtal på tjugo minuter. Vi säger till om vi inte är rätt för uppdraget.</p>
+      <div class="cta-actions">
+        <a href="/kontakt.html?amne=excel" class="btn-primary">Begär förslag</a>
+        <span data-email="cta-email"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <p>Centrum för organisationsutveckling<br>Umeå, Västerbotten<br><a href="tel:+46722211337" style="color:inherit">072-221 13 37</a></p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Utbildningar</span>
+        <a href="/excel-utbildning-umea.html">Excel</a>
+        <a href="/bam-utbildning-umea.html">Arbetsmiljö &amp; BAM</a>
+        <a href="/ledarskapsutbildning-umea.html">Ledarskap</a>
+        <a href="/utbildningar.html">Alla utbildningar</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Kunskap</span>
+        <a href="/artiklar/">Artiklar</a>
+        <a href="/lasning.html">Läslistan</a>
+        <a href="/lanktips.html">Länktips</a>
+        <a href="/podcast.html">Podd</a>
+        <a href="/case.html">Utvärderingar</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Kontakt</span>
+        <span data-email=""></span>
+        <a href="/om-oss.html">Om oss</a>
+        <a href="/kontakt.html">Begär förslag</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>orgutveckling.se</span>
+      <a href="/integritetspolicy.html">Integritetspolicy</a>
+      <span>&copy; 2026 Centrum för organisationsutveckling</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-30c"></script>
+<script src="/excel-formler.js?v=2026-12-30"></script>
+</body>
+</html>
