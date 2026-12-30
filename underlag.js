@@ -33,18 +33,19 @@
       return [ren(b.querySelector('h2')), '', ren(b.querySelector('.underlag-ingress')), ''].concat(mal(b), rader(b)).join('\n');
     }).join('\n\n\n');
   };
-  /* Outlook på Windows kan kapa långa mailto-länkar: över 2 000 tecken går bara det nödvändigaste med. */
+  /* Outlook på Windows kan kapa långa mailto-länkar. Mejlet är hela bladet så länge länken ryms i
+     2 000 tecken, annars färre rader per utbildning och det gemensamma en gång sist. */
   var mejlLank = function () {
-    var bygg = function (kort) {
-      var delar = valda().map(function (b) {
-        return [ren(b.querySelector('h2'))].concat(kort ? [] : mal(b), rader(b, kort ? ['Längd', 'Läs mer'] : ['Längd', 'Plats', 'Läs mer'])).join('\n');
-      });
-      var amnen = valda().map(function (b) { return ren(b.querySelector('h2')).replace('Underlag: ', ''); }).join(', ');
-      return 'mailto:?subject=' + encodeURIComponent('Underlag: ' + amnen) +
-        '&body=' + encodeURIComponent(delar.concat(rader(valda()[0], ['Kontakt'])).join('\n\n'));
+    var kort = function (medMal, namn) {
+      return valda().map(function (b) {
+        return [ren(b.querySelector('h2'))].concat(medMal ? mal(b) : [], rader(b, namn)).join('\n');
+      }).concat(rader(valda()[0], ['Pris', 'Nästa steg', 'Kontakt']).join('\n')).join('\n\n');
     };
-    var lank = bygg(false);
-    return lank.length > 2000 ? bygg(true) : lank;
+    var amnen = valda().map(function (b) { return ren(b.querySelector('h2')).replace('Underlag: ', ''); }).join(', ');
+    var lankar = [helText(), kort(true, ['Längd', 'Plats', 'Hålls av', 'Läs mer']), kort(true, ['Längd', 'Läs mer']), kort(false, ['Längd', 'Läs mer'])].map(function (t) {
+      return 'mailto:?subject=' + encodeURIComponent('Underlag: ' + amnen) + '&body=' + encodeURIComponent(t);
+    });
+    return lankar.filter(function (l) { return l.length <= 2000; })[0] || lankar[3];
   };
 
   var visa = function () {

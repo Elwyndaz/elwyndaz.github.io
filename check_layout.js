@@ -324,8 +324,13 @@ const server = http.createServer((req, res) => {
     for (const ruta of await page.locator('.underlag-val input:visible').all()) await ruta.check();
     const sidor = ((await page.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
     if (sidor !== val.length) fails.push(`  utskrift underlag.html ${val}: ${sidor} sidor, inte ${val.length}`);
-    const langd = (await page.getAttribute('#underlag-mejl', 'href')).length;
-    if (langd > 2000) fails.push(`  underlag.html ${val}: mejllanken ar ${langd} tecken`);
+    const lank = await page.getAttribute('#underlag-mejl', 'href');
+    if (lank.length > 2000) fails.push(`  underlag.html ${val}: mejllanken ar ${lank.length} tecken`);
+    // Chefen laser mejlet, inte bladet: med en utbildning ska varje rad vara med, med flera atminstone pris, nasta steg och kontakt.
+    const saknas = await page.evaluate(([text, alla]) => [...document.querySelectorAll('.underlag')].filter(b => b.offsetHeight)
+      .flatMap(b => [...b.querySelectorAll('.facts div')]).map(d => d.firstElementChild.textContent)
+      .filter(n => (alla || ['Pris', 'Nästa steg', 'Kontakt'].includes(n)) && !text.includes(`\n${n}: `)), [decodeURIComponent(lank), val.length === 1]);
+    if (saknas.length) fails.push(`  underlag.html ${val}: mejlet saknar ${saknas.join(', ')}`);
   }
   await page.goto(`${underlag}?amne=<b>x</b>&amne=excel&mal=<img src=x>&mal=Egen text`);
   if (await bladen(page) !== 'excel:') fails.push(`  underlag.html: egen text i adressen gav "${await bladen(page)}"`);

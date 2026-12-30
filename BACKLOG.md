@@ -559,3 +559,11 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [ ] `[P3]` `[needs-Patrik]` Ska BAM-sidan också få länken? Ska bladet visa ett pris eller spann när priserna är bestämda? I dag står det att priset finns i förslaget.
 - [ ] `[P3]` `[needs-triage]` En egen sida för Organisationsutveckling, det enda programmet som leder rakt till formuläret. Sajten har bara två meningar om tjänsten, så det kräver ett verkligt eller typiskt uppdrag från Patrik: vad ni gör, hur länge och vad ledningsgruppen får.
 - De tre andra idéerna från jämförelsen står redan ovan som `needs-triage`: programmen sida vid sida och målförslag på Kontakt under "Målväljaren 2026-12-29", "Måste vi gå BAM?" under "Före och efter 2026-12-29".
+
+## Underlag till chefen provat, 2026-12-30
+
+Oberoende prov av `b4909b1` i Chromium och WebKit vid 393 och 1280 px, plus hela diffen läst. Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska14-prov-elwyndaz.github.io/` (`probe.js`, `mail.js`).
+
+- [x] `[P2]` Mejlet till chefen sa inte vem som håller utbildningen, vad som händer sedan eller något om pris, fast bladet gör det och länken hade gott om plats (668 tecken av 2 000). **Gjort:** med en utbildning är mejlet hela bladet. Med flera kortas det, men pris, nästa steg och kontakt är alltid med. `underlag.js?v=2026-12-30d`. **Evidens:** `check_layout.js` föll på alla fem urvalen före och går igenom efter. `mail.js`: alla 15 kombinationer av utbildningar, med och utan mål, i båda motorerna, längsta länken 1 860 tecken.
+- Genomgånget utan fynd: vägen från målväljaren, omladdning, bakåt, versaler, dubbletter, trasig kodning och mål från fel utbildning i adressen, tangentbord, kopiering (WebKit kopierar, Chromium utan behörighet markerar texten), utskrift till PDF i A4 (en sida per utbildning), 0 konsolfel och 0 externa anrop. Bladens uppgifter stämmer med kurssidorna och Tack. Diffen innehåller inget nytt beroende och ingen ändring av CSP eller arbetsflöden.
+- Känt: utan vald utbildning är knapparna avstängda, men Ctrl+P ger ett tomt papper. Med alla fyra utbildningarna ryms inte målen i mejlet, bara i utskriften och i "Kopiera texten".

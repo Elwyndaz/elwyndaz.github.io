@@ -599,3 +599,9 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Ändras längd, plats, grupp eller betyg på en kurssida ska bladet i `underlag.html` ändras också.
 - Kvar för Patrik: läs bladens texter, och avgör om BAM-sidan ska få länken.
 - Inte testat: skärmläsare, riktig telefon, riktig Outlook, utskrift i Safari och Firefox.
+
+## Session 2026-12-30: underlag till chefen provat (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230er`, gren `forska14-prov/2026-12-30` från `b4909b1`. reviewedAt 2026-12-30.
+- Ett fel rättat: mejlet till chefen saknade utbildare, pris och nästa steg. `underlag.js?v=2026-12-30d`. Evidens i BACKLOG "Underlag till chefen provat, 2026-12-30".
+- Inte testat: skärmläsare, riktig telefon, riktig Outlook, utskrift i Safari och Firefox.

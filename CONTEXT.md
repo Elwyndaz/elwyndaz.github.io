@@ -72,7 +72,8 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   (`amne` och `mal`, samma som till Kontakt) och skrivs om vid varje ändring, så bakåt och omladdning ger samma blad.
   Bara värden som redan finns på sidan godtas, annars kunde en länk visa egen text i Patriks namn. Lägg därför
   aldrig till ett fritextfält. På bladet är "vi" alltid arbetsplatsen och Patrik "utbildaren", för en kollega är avsändare.
-  Mejl och kopia byggs ur bladets HTML; över 2 000 tecken kortas mejlet till längd och länk per utbildning.
+  Mejl och kopia byggs ur bladets HTML; mejlet är hela bladet med en utbildning och kortas med flera, så att länken ryms i 2 000 tecken.
+  Pris, nästa steg och kontakt är alltid med. Alla fyra på en gång: målen faller bort.
   Länkas från målväljaren, Excel och Ledarskap. BAM-sidan har ingen länk, den är kontrollgrupp.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
