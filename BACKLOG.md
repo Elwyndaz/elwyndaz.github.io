@@ -468,7 +468,7 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - [ ] `[P3]` `[needs-Patrik]` Läs de åtta måltexterna. De bygger på formuleringar som redan finns på sajten, urvalet är smaksak.
 - [ ] `[P3]` `[needs-triage]` Jämförelse av de fyra programmen sida vid sida på Utbildningar: för vem, längd, form, plats och förberedelser. Registret visar redan det mesta.
 - [ ] `[P3]` `[needs-triage]` Klickbara målförslag under målfältet på Kontakt, för den som går dit direkt utan att ha sett startsidans väljare.
-- [ ] `[P3]` `[needs-triage]` En utskriftsvänlig sammanfattning per utbildning som en chef kan skicka vidare internt.
+- [x] `[P3]` En utskriftsvänlig sammanfattning per utbildning som en chef kan skicka vidare internt. **Gjort 2026-12-30**, se "Underlag till chefen, 2026-12-30".
 
 ## Målväljaren provad, 2026-12-29
 
@@ -547,3 +547,15 @@ Oberoende prov av `ca30687` i Chromium och WebKit vid 320, 393, 781, 1000 och 12
 
 - [x] `[P2]` På mobil och platta stod förklaringen före läget, så besökaren läste "Det nya försöket ändrar inte frågan" innan något försök hade visats. Ordningen var ärvd från Excelexemplet. **Gjort:** tabellen först, sedan förklaringen, sist länken till förfrågan. På dator ligger länken nu under förklaringen i högerspalten. `style.css?v=2026-12-30b`; BAM-sidan fick bara den nya versionsparametern. **Evidens:** `check_layout.js` föll på alla tre lägena före och går igenom efter. Skärmbilder vid 393 och 1280 px, utskrift, kontrastläge och 200 % text granskade.
 - Genomgånget utan fynd: tangentbord (Chromium), omladdning (börjar om på första läget), länken från startsidan, bakåt från Kontakt och byte av läge (målet byts, inget gammalt ligger kvar), 0 konsolfel och 0 externa anrop, axe 0 fel på avsnittet, 200 % text utan överflöd. Grill 2025 stämmer med sidans text: chefer i en kommun, sex enskilda tillfällen om 90 minuter, återkopplingen förbättrades mer än i kontrollgruppen. Diffen innehåller inget nytt beroende och ingen ändring av CSP eller arbetsflöden.
+
+## Underlag till chefen, 2026-12-30
+
+Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska14-elwyndaz.github.io/` (`prov.js`, `mut.sh`).
+
+- [x] `[P2]` Den som hittat rätt utbildning hade inget att visa för den som beslutar: utskriften av en kurssida är sju till åtta sidor. **Gjort 2026-12-30:** `/underlag.html` ger ett blad per vald utbildning (målen, längd, plats, vem som håller den, vad som behövs, nästa steg, kontakt) att skriva ut, spara som PDF, öppna som mejl eller kopiera. Länk från målväljaren på startsidan, med målen ifyllda, och från förfrågningsrutan på Excel och Ledarskap. Inget sparas och inget skickas av sajten. `style.css` och `site.js` på `?v=2026-12-30c`; BAM-sidan fick bara versionsparametrarna. **Evidens:** `prov.js` mot lokalt bygge i Chromium, Firefox och WebKit vid 320, 393 och 1280 px: rätt mål på rätt blad, val med tangentbord, bakåt från Kontakt, omladdning, påhittat mål och HTML i adressen visas inte, 0 konsolfel, ingen sida bredare än skärmen, knappar minst 44 px. Axe 0 fel på underlaget, startsidan, Excel och Ledarskap. PDF i A4 med alla mål valda: en sida för var och en av de fyra, två för två, fyra för fyra. Mejllänken är högst 668 tecken med en utbildning. Utan skript syns alla fyra blad och inga knappar. Skärmbilder vid 393 och 1280 px, PDF, kontrastläge och 200 % text granskade. `check_layout.js` vaktar flödet och föll på fyra avsiktliga fel: länken utan val, mål på fel blad, fel längd och för lång mejllänk.
+- Känt sedan tidigare: vid 200 % text på 320 px är sidan 21 px för bred, samma mått som på startsidan, Excel och Ledarskap.
+- ⚠️ **För Search Console:** Excel och Ledarskap fick en ny intern länk 2026-12-30. Title, h1, meta, FAQ och JSON-LD är orörda.
+- [ ] `[P3]` `[needs-Patrik]` Läs de fyra bladen: är det något du vill att en chef får i handen utan att du är med?
+- [ ] `[P3]` `[needs-Patrik]` Ska BAM-sidan också få länken? Ska bladet visa ett pris eller spann när priserna är bestämda? I dag står det att priset finns i förslaget.
+- [ ] `[P3]` `[needs-triage]` En egen sida för Organisationsutveckling, det enda programmet som leder rakt till formuläret. Sajten har bara två meningar om tjänsten, så det kräver ett verkligt eller typiskt uppdrag från Patrik: vad ni gör, hur länge och vad ledningsgruppen får.
+- De tre andra idéerna från jämförelsen står redan ovan som `needs-triage`: programmen sida vid sida och målförslag på Kontakt under "Målväljaren 2026-12-29", "Måste vi gå BAM?" under "Före och efter 2026-12-29".

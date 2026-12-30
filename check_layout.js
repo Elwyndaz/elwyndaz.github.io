@@ -291,6 +291,51 @@ const server = http.createServer((req, res) => {
     if (falt !== egen) fails.push(`  kontakt.html: efter bakat star "${falt}" i malfaltet, inte "${egen}"`);
   }
 
+  // Underlaget till chefen: malen fran startsidan ska hamna pa ratt blad, i utskrift (en A4 per
+  // utbildning), mejl och formular. Fakta ar upprepade fran startsidan och kurssidorna, och en
+  // adress med egen text far inte synas pa sidan (2026-12-30).
+  const underlag = `http://127.0.0.1:${PORT}/underlag.html`;
+  const bladen = p => p.evaluate(() => [...document.querySelectorAll('.underlag')].filter(b => b.offsetHeight)
+    .map(b => b.dataset.amne + ':' + [...b.querySelectorAll('.underlag-mal li')].map(l => l.textContent)).join('|'));
+  await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const start = await page.evaluate(() => ({ mal: [...document.querySelectorAll('.mal-rad')].map(r => r.querySelector('input').dataset.amne + r.querySelector('input').value).join(),
+    langd: ['excel', 'bam'].map(a => document.querySelector(`.register-row[data-amne="${a}"] .register-meta`).lastChild.textContent).join() }));
+  await kryssa();
+  await page.click('#mal-underlag');
+  await page.waitForURL('**/underlag.html?*');
+  const vantatBlad = mal.split('\n').map((m, i) => ['excel', 'ledarskap'][i] + ':' + m).join('|');
+  if (await bladen(page) !== vantatBlad) fails.push(`  underlag.html: bladen ar "${await bladen(page)}", inte "${vantatBlad}"`);
+  const har = await page.evaluate(() => ({ mal: [...document.querySelectorAll('.mal-rad')].map(r => r.querySelector('input').dataset.amne + r.querySelector('input').value).join(),
+    langd: ['excel', 'bam'].map(a => document.querySelector(`.underlag[data-amne="${a}"] dd`).textContent).join() }));
+  if (JSON.stringify(har) !== JSON.stringify(start)) fails.push('  underlag.html: malen eller langderna ar inte desamma som pa startsidan');
+  await page.click('.underlag-val .chip[data-amne="excel"]'); // av: malet ska bort overallt
+  const mejl = decodeURIComponent(await page.getAttribute('#underlag-mejl', 'href'));
+  if (await bladen(page) !== vantatBlad.split('|')[1] || /excel/i.test(mejl) || !mejl.includes(mal.split('\n')[1]) || !mejl.includes('072-221 13 37'))
+    fails.push(`  underlag.html: fel blad eller mejl nar Excel valts bort: ${mejl}`);
+  await page.click('#underlag-begar');
+  await page.waitForURL('**/kontakt.html?*');
+  const fyllt = await page.evaluate(() => [...document.querySelectorAll('#forfragan [aria-pressed="true"]')].map(c => c.textContent) + '|' + document.getElementById('mal').value);
+  if (fyllt !== `Ledarskap|${mal.split('\n')[1]}`) fails.push(`  underlag.html: lanken till formularet fyllde i "${fyllt}"`);
+  await page.goBack();
+  if (await bladen(page) !== vantatBlad.split('|')[1]) fails.push(`  underlag.html: efter bakat ar bladen "${await bladen(page)}"`);
+  await page.emulateMedia({ media: null }); // 'screen' ovan hade galler ocksa page.pdf
+  for (const val of [['excel'], ['bam'], ['ledarskap'], ['organisationsutveckling'], ['excel', 'bam', 'ledarskap', 'organisationsutveckling']]) {
+    await page.goto(`${underlag}?${val.map(a => 'amne=' + a).join('&')}`);
+    for (const ruta of await page.locator('.underlag-val input:visible').all()) await ruta.check();
+    const sidor = ((await page.pdf({ preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+    if (sidor !== val.length) fails.push(`  utskrift underlag.html ${val}: ${sidor} sidor, inte ${val.length}`);
+    const langd = (await page.getAttribute('#underlag-mejl', 'href')).length;
+    if (langd > 2000) fails.push(`  underlag.html ${val}: mejllanken ar ${langd} tecken`);
+  }
+  await page.goto(`${underlag}?amne=<b>x</b>&amne=excel&mal=<img src=x>&mal=Egen text`);
+  if (await bladen(page) !== 'excel:') fails.push(`  underlag.html: egen text i adressen gav "${await bladen(page)}"`);
+  await page.goto(underlag);
+  if (await bladen(page) || !await page.isDisabled('#underlag-skriv') || await page.getAttribute('#underlag-mejl', 'href')) fails.push('  underlag.html: utan val syns ett blad eller fungerar knapparna');
+  const underlagUtanJs = await browser.newPage({ javaScriptEnabled: false });
+  await underlagUtanJs.goto(underlag);
+  if ((await bladen(underlagUtanJs)).split('|').length !== 4 || await underlagUtanJs.locator('#underlag-skriv').isVisible()) fails.push('  underlag.html utan skript: inte fyra blad, eller doda knappar');
+  await underlagUtanJs.close();
+
   for (const file of ['lasning.html', 'lanktips.html', 'podcast.html', '_site/artiklar/index.html']) {
     await page.goto(`http://127.0.0.1:${PORT}/${file}`);
     const fel = await page.evaluate(() => [...document.querySelectorAll('[data-filter-set] .chip')].filter(chip => {
@@ -321,5 +366,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, fore och efter, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, underlag, fore och efter, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
 })();

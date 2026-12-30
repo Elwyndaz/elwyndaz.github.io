@@ -146,6 +146,7 @@
       rader.forEach(function (rad) { q.append('amne', rad.getAttribute('data-amne')); });
       kryss.forEach(function (k) { q.append('mal', k.value); });
       begar.href = '/kontakt.html?' + q;
+      document.getElementById('mal-underlag').href = '/underlag.html?' + q;
       begar.parentNode.hidden = !rader.length;
       /* Rutan läses upp när den ändras. Ett mål till i samma utbildning ändrar inget. */
       if (visat === q.getAll('amne').join()) return;

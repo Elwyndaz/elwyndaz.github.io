@@ -29,7 +29,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   numera på ett ställe i stället för att synkas för hand över tio filer.
 - **Statiska sidor** (`index.html`, `utbildningar.html`, `case.html`,
   `kontakt.html`, `om-oss.html`, `lasning.html`, `lanktips.html`, `podcast.html`, `tack.html`,
-  `404.html` och de tre landningssidorna): vanlig HTML utan Jekyll-frontmatter.
+  `404.html`, `underlag.html` och de tre landningssidorna): vanlig HTML utan Jekyll-frontmatter.
   Header, mobilmeny och footer är kopierad markup i varje fil, eftersom det inte
   finns något include-system för dem.
 - **`podcast.html` är genererad.** Listan över avsnitt av Dumma människor med arbetslivskoppling byggs av `python docs/bygg_podcast.py` ur `docs/dumma-manniskor-arbetsliv.md` (mallen är `docs/podcast.mall.html`; `docs/` är utesluten ur bygget). Redigera aldrig `podcast.html` för hand: ändra md-filen eller mallen och kör om. Listan är en ögonblicksbild av poddens RSS-flöde 2026-11-02 och bedömd på titel och beskrivning, inget avsnitt är lyssnat på.
@@ -65,6 +65,15 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   Här står tabellen före förklaringen också på mobil, tvärtemot Excelexemplet: texten talar om "det nya
   försöket", som läsaren först måste ha sett.
   Lägena är påhittade och det ska stå på sidan. Det är exempel att läsa: inga frågor om besökaren, ingen poäng.
+- **Underlag till chefen, `underlag.html` och `underlag.js`** (sedan 2026-12-30): ett blad per utbildning att
+  skriva ut (en A4 var), mejla eller kopiera. `noindex, follow` och inte i sitemap, eftersom texten upprepar
+  kurssidorna. Fakta (längd, plats, grupp, betyg, kontakt) står alltså på två ställen och måste ändras på båda;
+  `check_layout.js` jämför bara de åtta målen och längderna för Excel och BAM med startsidan. Valen ligger i adressen
+  (`amne` och `mal`, samma som till Kontakt) och skrivs om vid varje ändring, så bakåt och omladdning ger samma blad.
+  Bara värden som redan finns på sidan godtas, annars kunde en länk visa egen text i Patriks namn. Lägg därför
+  aldrig till ett fritextfält. På bladet är "vi" alltid arbetsplatsen och Patrik "utbildaren", för en kollega är avsändare.
+  Mejl och kopia byggs ur bladets HTML; över 2 000 tecken kortas mejlet till längd och länk per utbildning.
+  Länkas från målväljaren, Excel och Ledarskap. BAM-sidan har ingen länk, den är kontrollgrupp.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
   överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra

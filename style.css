@@ -221,6 +221,7 @@ fieldset{min-inline-size:0}
 .ask-row a:hover{color:var(--accent)}
 .ask-box .btn-primary{display:block;text-align:center;padding:15px 0}
 .ask-box .ask-mail{display:block;text-align:center;font:400 12.5px/1 var(--mono);color:var(--brod);text-decoration:none;margin-top:16px}
+.ask-box .mono-link{display:block;text-align:center;padding:16px 0;margin-bottom:-14px}
 .ask-box .ask-mail:hover{color:var(--accent)}
 
 /* målväljaren på startsidan */

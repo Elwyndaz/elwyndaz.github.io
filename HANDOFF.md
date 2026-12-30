@@ -590,3 +590,12 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1230br`, gren `forska11-prov/2026-12-30` från `ca30687`. reviewedAt 2026-12-30.
 - Ett fel rättat på Ledarskap: på mobil stod förklaringen före läget den förklarar. `style.css?v=2026-12-30b`. Evidens i BACKLOG "Lägen ur en chefs vardag provade, 2026-12-30".
 - Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-30: underlag till chefen (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230e`, gren `forska14/2026-12-30` från `24b3b9a`. reviewedAt 2026-12-30.
+- Ny sida `/underlag.html` med `underlag.js`: ett blad per utbildning att skriva ut, mejla eller kopiera. Länkad från målväljaren, Excel och Ledarskap. `style.css` och `site.js` på `?v=2026-12-30c`, BAM-sidan fick bara versionsparametrarna. Evidens i BACKLOG "Underlag till chefen, 2026-12-30".
+- För avläsningen i Search Console: Excel och Ledarskap fick en ny intern länk 2026-12-30.
+- Ändras längd, plats, grupp eller betyg på en kurssida ska bladet i `underlag.html` ändras också.
+- Kvar för Patrik: läs bladens texter, och avgör om BAM-sidan ska få länken.
+- Inte testat: skärmläsare, riktig telefon, riktig Outlook, utskrift i Safari och Firefox.

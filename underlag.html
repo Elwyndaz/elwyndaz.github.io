@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" sizes="512x512" href="/logo.png"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<title>Underlag till beslut | Centrum för organisationsutveckling</title>
+<link rel="preload" href="/fonts/newsreader-normal-latin.woff2?v=2026-12-29" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=2026-12-29">
+<link rel="stylesheet" href="/style.css?v=2026-12-30c">
+<style>
+.underlag-yta{grid-template-rows:auto 1fr;row-gap:0}
+.underlag-yta .ask-box{grid-area:1/2/3/3}
+.underlag-val .chips{flex-wrap:wrap;overflow-x:visible;padding:24px 0 clamp(36px,5vw,56px)}
+.underlag-val .mal-rad[hidden]{display:none}
+.underlag-val .chip{min-height:44px;max-width:100%;white-space:normal;line-height:1.3}
+.ask-box .btn-primary,.ask-box .btn-outline{display:block;width:100%;padding:15px 0;text-align:center;line-height:1}
+.ask-box .btn-outline{margin-top:10px}
+.ask-box .btn-primary:disabled,.ask-box .btn-outline:disabled,.ask-box .btn-outline:not([href],button){background:none;color:var(--dampad);border-color:var(--linje);cursor:not-allowed}
+.ask-box .field-note{margin-top:14px}
+#underlag-status{font-size:14.5px;line-height:1.5}
+#underlag-status:not(:empty){margin-top:14px}
+#underlag-text{width:100%;height:220px;margin-top:14px;padding:10px;border:1px solid var(--linje);background:none;color:var(--black);font:400 14px/1.5 var(--sans)}
+#underlag-tomt{color:var(--brod)}
+.underlag{margin-top:clamp(44px,6vw,72px);padding-top:28px;border-top:1px solid var(--black)}
+.underlag h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1;letter-spacing:-.03em;margin-top:32px}
+.underlag-ingress{font-size:18px;line-height:1.6;color:var(--brod);margin-top:18px;text-wrap:pretty}
+.underlag-mal{margin-top:32px}
+.underlag h3{font-size:16px;font-weight:600;line-height:1.4;margin-bottom:12px}
+.underlag .facts{margin-top:36px}
+.underlag-vidare{padding-top:32px}
+.underlag-vidare a{display:inline-block;padding:16px 0}
+@media(max-width:1000px){.underlag-yta .ask-box{grid-area:auto;margin-top:36px}}
+/* Bara bladen skrivs ut, ett per A4. Pappret är smalare än mobilbrytpunkten, så faktaraderna får sina två spalter här. */
+@page{size:A4;margin:16mm 18mm}
+@media print{
+  .skip-link,.site-header,.mobile-nav,.site-footer,.page-head,.underlag-val,.ask-box,.underlag-vidare{display:none!important}
+  html,body{background:#fff;color:#000}
+  .wrap,section.band{max-width:none;padding:0}
+  .underlag-yta{display:block}
+  .underlag{margin:0;padding:0;border:none;break-inside:avoid}
+  .underlag:not([hidden])~.underlag{break-before:page}
+  .underlag h2{font-size:30pt;margin-top:9mm}
+  .underlag-ingress{font-size:11.5pt;line-height:1.5;margin-top:4mm}
+  .underlag-mal{margin-top:7mm}
+  .underlag h3{font-size:11pt;margin-bottom:2mm}
+  .underlag .check-list li{padding:2mm 0 2mm 7mm;font-size:10.5pt;line-height:1.45}
+  .underlag .check-list li::before{top:2mm;line-height:1.45}
+  .underlag .facts{margin-top:7mm}
+  .underlag .facts div{grid-template-columns:38mm 1fr;gap:5mm;padding:2.4mm 0}
+  .underlag .facts dd{font-size:10.5pt;line-height:1.45}
+  .underlag *,.underlag .facts dt{color:#000}
+  .underlag a{border:none}
+}
+</style>
+</head>
+<body>
+
+<a href="#innehall" class="skip-link">Hoppa till innehållet</a>
+
+<header class="site-header">
+  <a href="/" class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></a>
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <a href="/utbildningar.html">Utbildningar</a>
+    <a href="/artiklar/">Kunskap</a>
+    <a href="/om-oss.html">Om oss</a>
+    <a href="/kontakt.html">Kontakt</a>
+    <a href="/kontakt.html" class="btn-nav">Begär förslag</a>
+  </nav>
+  <button class="menu-btn" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobilmeny">
+  <div class="mobile-nav-top">
+    <a href="/" class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></a>
+    <button class="mobile-nav-close" aria-label="Stäng meny">&times;</button>
+  </div>
+  <div class="mobile-nav-list">
+    <a href="/utbildningar.html"><span aria-hidden="true">01</span>Utbildningar</a>
+    <a href="/artiklar/"><span aria-hidden="true">02</span>Kunskap</a>
+    <a href="/om-oss.html"><span aria-hidden="true">03</span>Om oss</a>
+    <a href="/kontakt.html"><span aria-hidden="true">04</span>Kontakt</a>
+  </div>
+  <a href="/kontakt.html" class="mobile-nav-cta">Begär förslag</a>
+</nav>
+
+<main id="innehall">
+<div class="wrap">
+
+  <section class="page-head">
+    <h1>Underlag till beslut</h1>
+    <p class="ingress">En sida att skriva ut eller skicka till den som beslutar.</p>
+  </section>
+
+  <section class="band">
+    <div class="layout-side underlag-yta">
+      <div class="underlag-val" hidden>
+        <div class="section-head">
+          <h2 id="val-amne">Utbildning</h2>
+          <span class="meta">En eller flera</span>
+        </div>
+        <div class="chips" role="group" aria-labelledby="val-amne">
+          <button type="button" class="chip" data-amne="excel" aria-pressed="false">Excel</button>
+          <button type="button" class="chip" data-amne="bam" aria-pressed="false">Arbetsmiljö &amp; BAM</button>
+          <button type="button" class="chip" data-amne="ledarskap" aria-pressed="false">Ledarskap</button>
+          <button type="button" class="chip" data-amne="organisationsutveckling" aria-pressed="false">Organisationsutveckling</button>
+        </div>
+        <p id="underlag-tomt" hidden>Välj en utbildning, så visas underlaget.</p>
+        <div id="val-mal" role="group" aria-labelledby="val-mal-rubrik">
+          <div class="section-head">
+            <h2 id="val-mal-rubrik">Vad ska gruppen kunna efteråt?</h2>
+            <span class="meta">Kryssa i det som stämmer</span>
+          </div>
+          <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Bygga en sammanställning i Excel utan att fråga ekonomiavdelningen"><span>Bygga en sammanställning i Excel utan att fråga ekonomiavdelningen</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Använda pivottabeller, uppslag och formler på egna underlag"><span>Använda pivottabeller, uppslag och formler på egna underlag</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="excel" value="Automatisera månadsrapporterna"><span>Automatisera månadsrapporterna</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="bam" value="Göra en riktig riskbedömning i den egna verksamheten"><span>Göra en riktig riskbedömning i den egna verksamheten</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="bam" value="Samverka i arbetsmiljöfrågor, chefer och skyddsombud tillsammans"><span>Samverka i arbetsmiljöfrågor, chefer och skyddsombud tillsammans</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="ledarskap" value="Hålla ett svårt samtal utan att skjuta upp det i tre veckor"><span>Hålla ett svårt samtal utan att skjuta upp det i tre veckor</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="ledarskap" value="Ge återkoppling som fungerar och följa upp mål"><span>Ge återkoppling som fungerar och följa upp mål</span></label>
+          <label class="mal-rad"><input type="checkbox" data-amne="organisationsutveckling" value="Förändra något större tillsammans med ledningsgruppen"><span>Förändra något större tillsammans med ledningsgruppen</span></label>
+        </div>
+      </div>
+
+      <aside class="ask-box" aria-labelledby="visa-chefen" hidden>
+        <h2 id="visa-chefen">Visa för chefen</h2>
+        <button type="button" class="btn-primary" id="underlag-skriv">Skriv ut eller spara som PDF</button>
+        <a class="btn-outline" id="underlag-mejl" role="link">Öppna som mejl</a>
+        <button type="button" class="btn-outline" id="underlag-kopiera">Kopiera texten</button>
+        <p class="field-note">Öppnas inget mejl? Kopiera texten i stället.</p>
+        <p id="underlag-status" role="status"></p>
+        <textarea id="underlag-text" aria-label="Underlaget som text" readonly hidden></textarea>
+      </aside>
+
+      <div>
+      <article class="underlag" data-amne="excel">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <h2>Underlag: Excel</h2>
+        <p class="underlag-ingress">Utbildaren samlar in gruppens egna arbetsfiler i förväg och bygger utbildningen utifrån dem.</p>
+        <div class="underlag-mal" hidden>
+          <h3>Det här vill vi att gruppen ska kunna</h3>
+          <ul class="check-list"></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Längd</dt><dd>1&ndash;2 dagar</dd></div>
+          <div><dt>Plats</dt><dd>På vår arbetsplats, i Umeå eller på distans</dd></div>
+          <div><dt>Grupp</dt><dd>4&ndash;15 deltagare</dd></div>
+          <div><dt>Hålls av</dt><dd>Patrik Löfgren, utbildare i Umeå</dd></div>
+          <div><dt>Omdöme</dt><dd>Helhetsbetyg 4,8 av 5 från en tidigare excelutbildning, sex svar</dd></div>
+          <div><dt>Behövs från oss</dt><dd>Arbetsfiler från deltagarna, före utbildningen</dd></div>
+          <div><dt>Pris</dt><dd>Står i förslaget och beror på grupp och upplägg.</dd></div>
+          <div><dt>Nästa steg</dt><dd>Förfrågan besvaras inom en arbetsdag. Efter ett kostnadsfritt samtal på tjugo minuter kommer ett förslag med upplägg, längd och pris. Datum bestäms tillsammans, och inget är bindande innan dess.</dd></div>
+          <div><dt>Kontakt</dt><dd>Patrik Löfgren<br><a href="tel:+46722211337" class="inline-link">072-221&nbsp;13&nbsp;37</a><br><span data-email="inline-link"></span></dd></div>
+          <div><dt>Läs mer</dt><dd><a href="/excel-utbildning-umea.html" class="inline-link">orgutveckling.se/excel-utbildning-umea.html</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="underlag" data-amne="bam">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <h2>Underlag: Arbetsmiljö &amp; BAM</h2>
+        <p class="underlag-ingress">BAM, Bättre Arbetsmiljö, är en grundutbildning i arbetsmiljö framtagen av Prevent. Den vänder sig till chefer och skyddsombud och anpassas efter arbetsplatsens egna risker.</p>
+        <div class="underlag-mal" hidden>
+          <h3>Det här vill vi att gruppen ska kunna</h3>
+          <ul class="check-list"></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Längd</dt><dd>3 dagar</dd></div>
+          <div><dt>Plats</dt><dd>På vår arbetsplats, i Umeå eller på distans</dd></div>
+          <div><dt>För vem</dt><dd>Chefer och skyddsombud</dd></div>
+          <div><dt>Hålls av</dt><dd>Patrik Löfgren, diplomerad BAM-handledare via Prevent</dd></div>
+          <div><dt>Behövs från oss</dt><dd>Hur vår arbetsmiljöorganisation ser ut</dd></div>
+          <div><dt>Pris</dt><dd>Står i förslaget och beror på grupp och upplägg.</dd></div>
+          <div><dt>Nästa steg</dt><dd>Förfrågan besvaras inom en arbetsdag. Efter ett kostnadsfritt samtal på tjugo minuter kommer ett förslag med upplägg, längd och pris. Datum bestäms tillsammans, och inget är bindande innan dess.</dd></div>
+          <div><dt>Kontakt</dt><dd>Patrik Löfgren<br><a href="tel:+46722211337" class="inline-link">072-221&nbsp;13&nbsp;37</a><br><span data-email="inline-link"></span></dd></div>
+          <div><dt>Läs mer</dt><dd><a href="/bam-utbildning-umea.html" class="inline-link">orgutveckling.se/bam-utbildning-umea.html</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="underlag" data-amne="ledarskap">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <h2>Underlag: Ledarskap</h2>
+        <p class="underlag-ingress">Handledning för chefer, byggd på Funktionellt ledarskap, en manual som är RCT-testad (prövad i en studie med kontrollgrupp) vid Göteborgs universitet. Cheferna provar i sin egen vardag mellan tillfällena.</p>
+        <div class="underlag-mal" hidden>
+          <h3>Det här vill vi att gruppen ska kunna</h3>
+          <ul class="check-list"></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Längd</dt><dd>Sex tillfällen om 90 minuter</dd></div>
+          <div><dt>Plats</dt><dd>På vår arbetsplats, i Umeå eller på distans</dd></div>
+          <div><dt>För vem</dt><dd>Nya och erfarna chefer</dd></div>
+          <div><dt>Hålls av</dt><dd>Patrik Löfgren, utbildare. Psykologprogrammet, med praktik inom arbets- och organisationspsykologi</dd></div>
+          <div><dt>Behövs från oss</dt><dd>Var våra chefer står i dag</dd></div>
+          <div><dt>Pris</dt><dd>Står i förslaget och beror på grupp och upplägg.</dd></div>
+          <div><dt>Nästa steg</dt><dd>Förfrågan besvaras inom en arbetsdag. Efter ett kostnadsfritt samtal på tjugo minuter kommer ett förslag med upplägg, längd och pris. Datum bestäms tillsammans, och inget är bindande innan dess.</dd></div>
+          <div><dt>Kontakt</dt><dd>Patrik Löfgren<br><a href="tel:+46722211337" class="inline-link">072-221&nbsp;13&nbsp;37</a><br><span data-email="inline-link"></span></dd></div>
+          <div><dt>Läs mer</dt><dd><a href="/ledarskapsutbildning-umea.html" class="inline-link">orgutveckling.se/ledarskapsutbildning-umea.html</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="underlag" data-amne="organisationsutveckling">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <h2>Underlag: Organisations&shy;utveckling</h2>
+        <p class="underlag-ingress">Ett längre uppdrag tillsammans med ledningsgruppen, som utgår från våra egna förutsättningar och inte från en färdig modell.</p>
+        <div class="underlag-mal" hidden>
+          <h3>Det här vill vi att gruppen ska kunna</h3>
+          <ul class="check-list"></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Längd</dt><dd>Efter behov</dd></div>
+          <div><dt>Plats</dt><dd>På vår arbetsplats</dd></div>
+          <div><dt>För vem</dt><dd>Ledningsgruppen</dd></div>
+          <div><dt>Hålls av</dt><dd>Patrik Löfgren, utbildare. Psykologprogrammet, med praktik inom arbets- och organisationspsykologi</dd></div>
+          <div><dt>Pris</dt><dd>Står i förslaget och beror på grupp och upplägg.</dd></div>
+          <div><dt>Nästa steg</dt><dd>Förfrågan besvaras inom en arbetsdag. Efter ett kostnadsfritt samtal på tjugo minuter kommer ett förslag med upplägg, längd och pris. Datum bestäms tillsammans, och inget är bindande innan dess.</dd></div>
+          <div><dt>Kontakt</dt><dd>Patrik Löfgren<br><a href="tel:+46722211337" class="inline-link">072-221&nbsp;13&nbsp;37</a><br><span data-email="inline-link"></span></dd></div>
+          <div><dt>Läs mer</dt><dd><a href="/utbildningar.html" class="inline-link">orgutveckling.se/utbildningar.html</a></dd></div>
+        </dl>
+      </article>
+
+      <p class="underlag-vidare"><a href="/kontakt.html" class="mono-link" id="underlag-begar">Begär förslag</a></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div style="height:clamp(56px,7vw,110px)" class="underlag-vidare"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <div class="wordmark"><span class="a">ORG</span><span class="slash">/</span><span class="b">UTVECKLING</span></div>
+        <p>Centrum för organisationsutveckling<br>Umeå, Västerbotten<br><a href="tel:+46722211337" style="color:inherit">072-221 13 37</a></p>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Utbildningar</span>
+        <a href="/excel-utbildning-umea.html">Excel</a>
+        <a href="/bam-utbildning-umea.html">Arbetsmiljö &amp; BAM</a>
+        <a href="/ledarskapsutbildning-umea.html">Ledarskap</a>
+        <a href="/utbildningar.html">Alla utbildningar</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Kunskap</span>
+        <a href="/artiklar/">Artiklar</a>
+        <a href="/lasning.html">Läslistan</a>
+        <a href="/lanktips.html">Länktips</a>
+        <a href="/podcast.html">Podd</a>
+        <a href="/case.html">Utvärderingar</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-title">Kontakt</span>
+        <span data-email=""></span>
+        <a href="/om-oss.html">Om oss</a>
+        <a href="/kontakt.html">Begär förslag</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>orgutveckling.se</span>
+      <a href="/integritetspolicy.html">Integritetspolicy</a>
+      <span>&copy; 2026 Centrum för organisationsutveckling</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js?v=2026-12-30c"></script>
+<script src="/underlag.js?v=2026-12-30c"></script>
+</body>
+</html>
