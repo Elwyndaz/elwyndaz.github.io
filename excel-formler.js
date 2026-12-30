@@ -86,8 +86,13 @@
   }
 
   /* par: [[engelska, svenska], ...]. riktning: 'sv' (till svenska), 'en' (till engelska) eller tomt = känn igen.
-     Ger { riktning, bitar: [[text, ändrad]], namn: [[från, till]], okanda, format, formatRef, decimal }. */
+     Ger { riktning, bitar: [[text, ändrad]], namn: [[från, till]], okanda, format, formatRef, decimal, matris }. */
   function oversatt(kalla, par, riktning) {
+    /* Chattens ``` och ` samt luft runt formeln: Excel hade läst den som text. */
+    kalla = kalla.trim().replace(/^`+(?:\w*\n)?|`+$/g, '').trim();
+    /* {=SUM(...)} är hur guider visar en matrisformel. Klamrarna går inte att skriva in, Excel sätter dem. */
+    var matris = /^\{\s*=/.test(kalla);
+    if (matris) kalla = kalla.replace(/^\{\s*|\s*\}$/g, '');
     var enSv = tabell(par, true), svEn = tabell(par, false);
     var delar = dela(kalla, false);
     var poang = 0, semikolon = false, komman = 0, decimal = false, yttre = false, djup = 0, klammer = false;
@@ -121,7 +126,7 @@
 
     var till = tillSv ? enSv : svEn, fran = tillSv ? svEn : enSv;
     var fel = tabell(FEL, tillSv), sant = tabell(SANT, tillSv), del = tillSv ? tabell(DELAR, true) : DELAR_EN;
-    var svar = { riktning: tillSv ? 'sv' : 'en', bitar: [], namn: [], okanda: [], format: [], formatRef: false, decimal: gissat };
+    var svar = { riktning: tillSv ? 'sv' : 'en', bitar: [], namn: [], okanda: [], format: [], formatRef: false, decimal: gissat, matris: matris };
     var stack = [], lokala = Object.create(null), fore = null, anrop = '';
     klammer = false;
     var notera = function (lista, a, b) {
@@ -246,8 +251,10 @@
     if (svar.format.length) noter.push('Formatkoden i TEXT är också översatt. Det gör inte Excel själv.');
     if (svar.formatRef) noter.push('Formatkoden i TEXT hämtas från ett annat ställe. Kontrollera att den är skriven på rätt språk där.');
     if (svar.decimal) noter.push('Kommat är läst som decimalkomma. Skiljer det två argument, skriv ett mellanslag efter det.');
-    if (!tom && !/^\s*[={]/.test(falt.value)) noter.push('En formel börjar med likhetstecken. Lägg till = först.');
-    if (!tom && svar.text === falt.value) noter.push('Inget behövde ändras. Formeln skrivs likadant på båda språken, eller är redan på ' + (svar.riktning === 'sv' ? 'svenska.' : 'engelska.'));
+    if (svar.matris) noter.push('Klamrarna runt formeln är borttagna, dem sätter Excel. I Excel 2019 och äldre: avsluta med Ctrl+Skift+Enter.');
+    if (/^=.*\n\s*[^\s=]/.test(svar.text)) noter.push('Formeln har flera rader. Klistra in den i formelfältet, inte direkt i en cell.');
+    if (!tom && svar.text[0] !== '=') noter.push('En formel börjar med likhetstecken. Ta bort det som står före, eller lägg till = först.');
+    if (!tom && svar.text === falt.value.trim()) noter.push('Inget behövde ändras. Formeln skrivs likadant på båda språken, eller är redan på ' + (svar.riktning === 'sv' ? 'svenska.' : 'engelska.'));
     id('formel-noter').textContent = '';
     noter.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; id('formel-noter').appendChild(p); });
 
@@ -266,10 +273,13 @@
   falt.addEventListener('input', visa);
   falt.addEventListener('paste', function () { vald = ''; }); /* en ny formel får en ny gissning */
   var markera = function () {
-    if (falt.value === exempel && !markerat) falt.select();
+    if (falt.value !== exempel || markerat) return;
+    falt.select();
+    /* Safari tar bort markeringen efter händelsen, och inklistringen hamnar bredvid exemplet. */
+    setTimeout(function () { if (falt.value === exempel) falt.select(); });
   };
   falt.addEventListener('focus', markera);
-  falt.addEventListener('click', function () { markera(); markerat = true; }); /* klicket tar annars bort markeringen */
+  falt.addEventListener('click', function () { markera(); markerat = true; });
   falt.addEventListener('blur', function () { markerat = true; });
   id('formel-tom').addEventListener('click', function () { falt.value = ''; vald = ''; visa(); falt.focus(); });
   knappar.forEach(function (k) {

@@ -578,3 +578,15 @@ Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forsk
 - Känt: en engelsk matris `{1,2}` i en formel som i övrigt har semikolon läses som svensk. Funktioner som bara finns i nyare Excel än bygge 20729 visas som okända.
 - [ ] `[P3]` `[needs-Patrik]` Är rubriken "Översätt en Excelformel till svenska" rätt ton, och räcker länken i det svarta blocket på startsidan eller ska verktyget ha en egen plats? Vill du nämna det på LinkedIn eller i Umeågrupperna?
 - De fyra andra idéerna från jämförelsen står redan ovan som `needs-triage`: programmen sida vid sida och målförslag på Kontakt under "Målväljaren 2026-12-29", "Måste vi gå BAM?" och kursplan dag för dag under "Före och efter 2026-12-29". Jämförelsen ändrade inte ordningen.
+
+## Formelöversättaren provad, 2026-12-30
+
+Oberoende prov av `a3c9a5c` i Chromium och WebKit vid 393 och 1280 px, 90 udda inklistringar i skriptet, frågor till installerad svensk Excel, plus hela diffen läst. Skript utanför repot, `C:/Users/patri/AppData/Local/Temp/aifabriken-lanes/forska17-prov-elwyndaz.github.io/` (`probe.js`, `sel.js`, `odd.js`, `x.ps1`).
+
+- [x] `[P1]` I Safari (WebKit) ersatte inklistringen inte exemplet: den hamnade före eller efter det, och svaret blev två hopslagna formler. WebKit tar bort markeringen efter `focus` och `click`. **Gjort:** exemplet markeras en gång till efter händelsen.
+- [x] `[P2]` En matrisformel som guider visar den, `{=SUM(A1,A2)}`, blev `{=SUMMA(A1\A2)}`. **Gjort:** klamrarna tas bort, kommat blir semikolon och en rad förklarar Ctrl+Skift+Enter.
+- [x] `[P2]` Mellanslag före formeln och chattens ` och ``` följde med till svaret. Svensk Excel tar emot det som text, inte som formel (`x.ps1`). **Gjort:** de tas bort. En formel på flera rader får rådet att klistras in i formelfältet; det rådet är inte provat i Excel, eftersom det kräver datorns urklipp.
+- [x] `[P3]` I Chromium var formeln borta när man backade till sidan (utan bfcache). **Gjort:** `autocomplete="off"` borta från fältet.
+- **Evidens:** `check_formler.js` föll på fyra nya fall och `check_layout.js` på bakåt, klick och tabb i WebKit före, båda går igenom efter. `check_formler.js --excel` håller. `excel-formler.js?v=2026-12-30b`.
+- Genomgånget utan fynd: ångra, töm, omladdning (exemplet kommer tillbaka), val av riktning, sök och tomt sökresultat, vägen från Kunskap, axe 0 fel, 0 konsolfel, 0 externa anrop, ingen sida bredare än skärmen. Diffen innehåller inget nytt beroende och ingen ändring av CSP eller arbetsflöden.
+- Känt: `=LET(f,SUM,f(A1))`, en funktion som värde i LET, lämnar SUM oöversatt och ger `#NAMN?`. Det går inte att skilja säkert från ett eget namn som heter likadant.

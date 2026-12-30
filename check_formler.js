@@ -66,6 +66,9 @@ const ENKLA = [
   ['=SUM(‘My, sheet’!A1,2)', "=SUMMA('My, sheet'!A1;2)"],
   ['=vlookup(a1,b:c,2,false)', '=LETARAD(a1;b:c;2;FALSKT)'],
   ['=SUM (A1,2)', '=SUMMA(A1;2)'],
+  // Det som följer med från chatten eller guiden. Excel tar emot alla fyra som text i stället för formel.
+  ['```excel\n=SUM(A1,1.5)\n```', '=SUMMA(A1;1,5)'], ['`=SUM(A1,2)`', '=SUMMA(A1;2)'], [' =SUM(A1,2)\n', '=SUMMA(A1;2)'],
+  ['{=SUM(IF(A1:A3>1,B1:B3,{1,2}))}', '=SUMMA(OM(A1:A3>1;B1:B3;{1\\2}))'],
   ['=IF(\n  A1>1,\n  SUM(B:B)\n)', '=OM(\n  A1>1;\n  SUMMA(B:B)\n)'],
   ['=SUM(T[[#This Row],[N]])', '=SUMMA(T[[#Denna rad];[N]])'],
   ["=SUM(T[[a'],'[#All']]],1)", "=SUMMA(T[[a'],'[#All']]];1)"],

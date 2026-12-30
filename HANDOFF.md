@@ -613,3 +613,10 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - För avläsningen i Search Console: Excelsidan fick en ny intern länk 2026-12-30.
 - Kvar för Patrik: rubrikens ton och verktygets plats på startsidan.
 - Inte testat: skärmläsare, riktig telefon, Excel för webben och Mac.
+
+## Session 2026-12-30: formelöversättaren provad (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230hr`, gren `forska17-prov/2026-12-30` från `a3c9a5c`. reviewedAt 2026-12-30.
+- Fyra fel rättade på `/excel-formler.html`: inklistringen i Safari hamnade bredvid exemplet, matrisformler i klamrar blev fel, mellanslag och chattens ` följde med, och formeln försvann vid bakåt i Chromium. `excel-formler.js?v=2026-12-30b`. Evidens i BACKLOG "Formelöversättaren provad, 2026-12-30".
+- `check_layout.js` provar nu också WebKit när det är installerat. Den globala Playwright saknar det; kör med `NODE_PATH=C:/dev/elwyn-dash/fabrik/node_modules`.
+- Inte testat: skärmläsare, riktig telefon, Excel för webben och Mac.

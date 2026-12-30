@@ -84,6 +84,7 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   tusentalsavgränsare. `0 %` måste därför bli `0\ %`, annars delas talet med 1 000.
   `node check_formler.js` före push (ingen webbläsare, en sekund). Ändras en regel: `node check_formler.js --excel`, som
   jämför med Excel tecken för tecken. Formeln får aldrig hamna i adressen eller sparas, det lovar sidan.
+  Exemplet i fältet markeras två gånger, direkt och efter händelsen, annars klistrar Safari in bredvid det.
   `.ps1`-filerna ska ha BOM, annars förvanskar PowerShell 5.1 å, ä och ö.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`

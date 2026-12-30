@@ -7,7 +7,7 @@
 // grid-celler kan inte ga under sitt innehalls minsta bredd.
 //
 // Kor:  node check_layout.js
-// Krav: playwright (npm i -g playwright). Skriptet startar sin egen server.
+// Krav: playwright (npm i -g playwright), helst ocksa WebKit (playwright install webkit). Skriptet startar sin egen server.
 // Ger:  ett verdict och exit 1 vid fel, aldrig en logg att ogonmata.
 
 const http = require('http');
@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
 });
 
 (async () => {
-  const { chromium } = loadPlaywright();
+  const { chromium, webkit } = loadPlaywright();
   // Sidorna i roten (Webbanalys ar designkompar), plus artiklarna ur bygget
   // (jekyll build): dar gjorde formelrutorna 2026-12-09 sidan 635 px bred pa
   // mobil utan att checken sag det.
@@ -359,6 +359,23 @@ const server = http.createServer((req, res) => {
   const oversatt = await page.evaluate(() => [document.getElementById('formel-ut').textContent, document.getElementById('formel-byten').textContent,
     document.getElementById('formel-noter').textContent, document.querySelectorAll('#oversattare img').length].join('|'));
   if (oversatt !== '=SUMMA(FOO(<img src=x>);1,5)|SUM → SUMMA|Känner inte igen: FOO. Namnet är oförändrat.|0') fails.push(`  excel-formler.html: "${oversatt}"`);
+  await page.goto(`http://127.0.0.1:${PORT}/kontakt.html`);
+  await page.goBack(); // med autocomplete="off" glomde Chromium formeln
+  if (!(await page.inputValue('#formel')).startsWith('=SUM(FOO')) fails.push('  excel-formler.html: formeln ar borta efter bakat');
+  // Safari tog bort markeringen, sa att inklistringen hamnade bredvid exemplet (2026-12-30). Sidan har inget ljud.
+  const harWebkit = fs.existsSync(webkit.executablePath());
+  const safari = harWebkit && await webkit.launch();
+  for (const satt of harWebkit ? ['klick', 'tabb'] : []) {
+    const s = await safari.newPage();
+    await s.goto(formler);
+    if (satt === 'klick') await s.click('#formel');
+    else for (let i = 0; i < 20 && await s.evaluate(() => document.activeElement.id) !== 'formel'; i++) await s.keyboard.press('Tab');
+    await s.waitForTimeout(100);
+    await s.keyboard.insertText('=SUM(A1,2)');
+    if (await s.textContent('#formel-ut') !== '=SUMMA(A1;2)') fails.push(`  excel-formler.html i WebKit, ${satt}: "${await s.textContent('#formel-ut')}"`);
+    await s.close();
+  }
+  if (safari) await safari.close();
   await page.click('[data-riktning="en"]');
   if (await page.textContent('#formel-ut') !== '=SUM(FOO(<img src=x>),1.5)') fails.push('  excel-formler.html: riktningen gar inte att valja');
   for (const q of ['letarad', 'vlookup']) {
@@ -404,5 +421,5 @@ const server = http.createServer((req, res) => {
     console.log(`FEL layout, ${fails.length} fynd:\n${fails.join('\n')}`);
     process.exit(1);
   }
-  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, underlag, fore och efter, formeloversattaren, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)`);
+  console.log(`OK inget overflow, stangd meny tar inte fokus, utskrift och formularstatus syns, formular, malvaljare, underlag, fore och efter, formeloversattaren, filter och mobilmeny fungerar: ${pages.length} sidor x ${WIDTHS.length} bredder (${WIDTHS.join(', ')} px)${harWebkit ? '' : '. OBS: WebKit saknas, oversattaren ar inte provad dar (playwright install webkit)'}`);
 })();
