@@ -237,10 +237,10 @@ fieldset{min-inline-size:0}
 .mal-namn{display:block;font-family:var(--serif);font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--black);margin-bottom:6px}
 a.mal-namn:hover{color:var(--accent)}
 
-/* före och efter på Excelsidan. Bladet liknar Excel: rad- och kolumnnamn, och text
+/* .steg: exemplen på Excel (.blad) och Ledarskap (.kedja). Bladet liknar Excel: rad- och kolumnnamn, och text
    till vänster i en kolumn där talen står till höger. */
 .steg-val:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;padding-top:24px}
-.steg-val .chip{min-height:44px}
+.steg-val .chip{min-height:44px;max-width:100%;white-space:normal;line-height:1.3} /* 200 % text på 320 px: raden bryts i stället för att sticka ut */
 .steg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);align-items:end}
 .blad{padding-top:28px}
 .formel{display:flex;gap:14px;align-items:baseline;max-width:none;padding:10px 0;border-top:1px solid var(--linje);font:400 13px/1.5 var(--mono)}
@@ -259,6 +259,18 @@ a.mal-namn:hover{color:var(--accent)}
 .blad tfoot th,.blad tfoot td{border-top:1px solid var(--black);border-bottom:1px solid var(--black);font-weight:500}
 .blad tr>.fel{color:var(--accent);text-align:left}
 .fel small{float:right;font-size:11px;line-height:1.8}
+.kedja{padding-top:28px}
+.kedja table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.kedja caption{padding-bottom:12px;font:400 12px/1.4 var(--mono);color:var(--dampad);text-align:left}
+.kedja th,.kedja td{padding:14px 16px;border:1px solid var(--linje);border-right:none;font-weight:400;text-align:left;vertical-align:baseline}
+.kedja tr>:first-child{width:128px;padding-left:0;border-left:none}
+.kedja tr>:last-child{padding-right:0}
+.kedja th{font:400 12px/1.5 var(--mono);color:var(--dampad)}
+.kedja thead th{padding-top:10px;padding-bottom:10px;font-weight:500;color:var(--black)}
+.kedja .steg-not{margin-top:8px}
+.kedja+.steg-text{align-self:start}
+.kedja+.steg-text>div{padding-top:28px} /* på det som göms, annars tar ett dolt läge plats */
+.kedja+.steg-text strong{display:block} /* egen rad: annars hoppade texten efter i sidled när typsnittet laddats (CLS 0,22) */
 .steg-text p{font-size:17px;line-height:1.65;color:var(--brod);max-width:46ch}
 .steg-text p+p{margin-top:12px}
 .steg-text strong{font-weight:600;color:var(--black)}
@@ -416,6 +428,12 @@ fieldset.field{padding-top:0}
   .blad table{font-size:12.5px}
   .blad th,.blad td{padding:7px 6px}
   .blad tr::before{width:22px;padding-right:4px}
+  /* Radrubriken ligger som egen rad över cellerna: spalten är 0 bred och ordet sticker ut åt
+     höger. Allt är kvar som tabellceller, så skärmläsare hör rubrikerna. */
+  .kedja tr>:first-child{width:0;padding-right:0;white-space:nowrap}
+  .kedja tr>*{vertical-align:top;border-left:none}
+  .kedja tbody td{padding-top:calc(14px + 1.5em)}
+  .kedja tr>:nth-child(2){padding-left:0}
   .main-nav{display:none}
   .menu-btn{display:flex}
   .hero-top{grid-template-columns:1fr;gap:28px;align-items:start}
@@ -453,7 +471,7 @@ fieldset.field{padding-top:0}
   .steg [hidden]{display:block}
   .steg{display:block;break-inside:avoid}
   .steg-text>div{padding-top:18px}
-  #fore-efter .section-head{break-after:avoid}
+  #fore-efter .section-head,#vardag .section-head{break-after:avoid}
 }
 @media(prefers-reduced-motion:reduce){
   .reveal.pre{opacity:1;transform:none}

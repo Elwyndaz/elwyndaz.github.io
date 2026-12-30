@@ -112,20 +112,21 @@
     });
   }
 
-  /* Före och efter på Excelsidan: ett steg i taget. Utan skriptet står alla tre under
+  /* Exemplen på Excel och Ledarskap: ett steg i taget. Utan skriptet står alla under
      varandra. Texten göms inuti sin aria-live-ruta, inte rutan, annars läses den inte upp. */
-  var stegVal = document.querySelectorAll('#fore-efter .steg-val button');
-  if (stegVal.length) {
+  document.querySelectorAll('.steg-val').forEach(function (val) {
+    var knappar = val.querySelectorAll('button');
+    var steg = val.closest('section').querySelectorAll('.steg');
     var visaSteg = function (n) {
-      stegVal.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
-      document.querySelectorAll('#fore-efter .steg').forEach(function (s, i) {
-        s.querySelectorAll('.blad, .steg-text > div').forEach(function (el) { el.hidden = i !== n; });
+      knappar.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
+      steg.forEach(function (s, i) {
+        s.querySelectorAll('.blad, .kedja, .steg-text > div').forEach(function (el) { el.hidden = i !== n; });
       });
     };
-    stegVal.forEach(function (b, i) { b.addEventListener('click', function () { visaSteg(i); }); });
+    knappar.forEach(function (b, i) { b.addEventListener('click', function () { visaSteg(i); }); });
     visaSteg(0);
-    stegVal[0].parentNode.hidden = false;
-  }
+    val.hidden = false;
+  });
 
   /* Målväljaren på startsidan: kryssade mål visar vilka utbildningar som passar och
      följer med till formuläret. Namn, länk och längd läses ur registret på samma sida,

@@ -167,28 +167,64 @@ const server = http.createServer((req, res) => {
     if (avvik.length) fails.push(`  ${file}: star inte ordagrant pa Om oss: ${avvik.join(' | ')}`);
   }
 
-  // Fore och efter pa Excelsidan: ett steg i taget, siffrorna maste ga ihop och lanken ska
-  // fylla i formularet. I utskrift och utan site.js syns alla tre stegen (2026-12-29).
-  const EXCEL = `http://127.0.0.1:${PORT}/excel-utbildning-umea.html`;
-  const steg = p => p.evaluate(() => [...document.querySelectorAll('#fore-efter .steg')].map(s =>
-    +(s.querySelector('table').offsetHeight > 0 && s.querySelector('.steg-text p').offsetHeight > 0)).join(''));
-  await page.goto(EXCEL);
-  const stegKnappar = page.locator('#fore-efter .steg-val button');
-  for (const [i, vantar] of [[-1, '100'], [1, '010'], [2, '001'], [0, '100']]) { // -1: utan klick
-    if (i >= 0) await stegKnappar.nth(i).click();
-    const tryckt = (await stegKnappar.evaluateAll(l => l.map(b => +(b.getAttribute('aria-pressed') === 'true')))).join('');
-    const syns = await steg(page);
-    if (syns !== vantar || tryckt !== vantar) fails.push(`  Excelsidan: efter knapp ${i + 1} syns steg ${syns} och nedtryckt ar ${tryckt}, inte ${vantar}`);
+  // Exemplen pa Excel och Ledarskap: ett steg i taget, och lanken ska fylla i formularet.
+  // I utskrift och utan site.js syns alla tre stegen (2026-12-29, Ledarskap 2026-12-30).
+  const synliga = (p, id) => p.evaluate(id => [...document.querySelectorAll(`#${id} .steg`)].map(s =>
+    +(s.querySelector('table').offsetHeight > 0 && s.querySelector('.steg-text p').offsetHeight > 0)).join(''), id);
+  for (const [file, id, amne, mal] of [
+    ['excel-utbildning-umea.html', 'fore-efter', 'Excel', ['Städa en rörig fil och få en sammanställning som går att lita på']],
+    ['ledarskapsutbildning-umea.html', 'vardag', 'Ledarskap',
+      ['Ta svåra samtal i tid', 'Få medarbetarna att lösa mer själva', 'Få fler att säga vad de tycker på mötena']]]) {
+    const url = `http://127.0.0.1:${PORT}/${file}`;
+    await page.setViewportSize({ width: 393, height: 852 });
+    await page.goto(url);
+    const knappar = page.locator(`#${id} .steg-val button`);
+    for (const [i, vantar] of [[-1, '100'], [1, '010'], [2, '001'], [0, '100']]) { // -1: utan klick
+      if (i >= 0) await knappar.nth(i).click();
+      const tryckt = (await knappar.evaluateAll(l => l.map(b => +(b.getAttribute('aria-pressed') === 'true')))).join('');
+      const syns = await synliga(page, id);
+      if (syns !== vantar || tryckt !== vantar) fails.push(`  ${file}: efter knapp ${i + 1} syns steg ${syns} och nedtryckt ar ${tryckt}, inte ${vantar}`);
+    }
+    // Pa mobil lag forklaringen under tabellen, utanfor skarmen nar man bytt steg. 393x660: telefon
+    // med webblasarens falt framme (2026-12-29).
+    await page.setViewportSize({ width: 393, height: 660 });
+    await page.evaluate(id => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id);
+    for (let i = 0; i < 3; i++) {
+      await knappar.nth(i).click();
+      const under = await page.locator(`#${id} .steg`).nth(i).locator('.steg-text p').first().evaluate(p => Math.round(p.getBoundingClientRect().bottom - innerHeight));
+      if (under > 0) fails.push(`  ${file} 393x660: forklaringen till steg ${i + 1} slutar ${under} px under skarmen`);
+    }
+    // Ett dolt steg far inte ta plats (exemplet hoppade 28 px), och Ledarskaps radrubriker, som pa
+    // mobil ligger ovanfor cellerna, far inte ga in i texten (2026-12-30).
+    const matt = await page.evaluate(id => {
+      const ruta = e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); };
+      return { krock: [...document.querySelectorAll(`#${id} .kedja tbody tr`)].filter(r => r.offsetHeight && ruta(r.cells[0]).bottom > ruta(r.cells[1]).top + 1).length,
+        dolt: [...document.querySelectorAll(`#${id} .steg`)].slice(0, 2).reduce((a, s) => a + s.offsetHeight, 0) }; // steg 3 ar valt
+    }, id);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    matt.dolt += await page.evaluate(id => [...document.querySelectorAll(`#${id} .steg`)].slice(0, 2).reduce((a, s) => a + s.offsetHeight, 0), id);
+    if (matt.krock || matt.dolt) fails.push(`  ${file}: ${matt.krock} radrubriker gar in i texten, dolda steg tar ${matt.dolt} px`);
+    await page.setViewportSize({ width: 393, height: 660 });
+    await page.emulateMedia({ media: 'print' });
+    if (await synliga(page, id) !== '111') fails.push(`  utskrift ${file}: alla tre stegen syns inte`);
+    await page.emulateMedia({ media: 'screen' });
+    for (const [i, vantat] of mal.entries()) {
+      await page.goto(url);
+      await knappar.nth(i).click();
+      await page.locator(`#${id} a[href^="/kontakt.html"]:visible`).first().click();
+      await page.waitForURL('**/kontakt.html?*');
+      const ifyllt = await page.evaluate(() => [...document.querySelectorAll('#forfragan [aria-pressed="true"]')].map(c => c.textContent) + '|' + document.getElementById('mal').value);
+      if (ifyllt !== `${amne}|${vantat}`) fails.push(`  ${file}: lanken i steg ${i + 1} fyllde i "${ifyllt}"`);
+    }
+    const utanJs = await browser.newPage({ javaScriptEnabled: false });
+    await utanJs.goto(url);
+    const alla = await synliga(utanJs, id); // evaluate gar aven med sidans skript avstangda
+    if (alla !== '111' || await utanJs.locator('.steg-val').isVisible()) fails.push(`  ${file} utan skript: steg ${alla}, inte 111, eller knapparna syns`);
+    await utanJs.close();
   }
-  // Pa mobil lag forklaringen under tabellen, utanfor skarmen nar man bytt steg. 393x660: telefon
-  // med webblasarens falt framme. Formeln ska ha sajtens typsnitt, code har annars webblasarens (2026-12-29).
-  await page.setViewportSize({ width: 393, height: 660 });
-  await page.evaluate(() => document.getElementById('fore-efter').scrollIntoView({ behavior: 'instant' }));
-  for (let i = 0; i < 3; i++) {
-    await stegKnappar.nth(i).click();
-    const under = await page.locator('#fore-efter .steg').nth(i).locator('.steg-text p').first().evaluate(p => Math.round(p.getBoundingClientRect().bottom - innerHeight));
-    if (under > 0) fails.push(`  Excelsidan 393x660: forklaringen till steg ${i + 1} slutar ${under} px under skarmen`);
-  }
+
+  // Excelexemplet: formeln ska ha sajtens typsnitt, code har annars webblasarens (2026-12-29).
+  await page.goto(`http://127.0.0.1:${PORT}/excel-utbildning-umea.html`);
   if (!await page.evaluate(() => getComputedStyle(document.querySelector('.formel code')).fontFamily.includes('Plex Mono'))) fails.push('  Excelsidan: formeln har inte sajtens typsnitt');
   // Summan raknas som Excel gor: text (.fel) hoppas over, och skillnaden ska vara den texten sager.
   const summor = await page.evaluate(() => [...document.querySelectorAll('#fore-efter .steg')].map(s => {
@@ -205,18 +241,6 @@ const server = http.createServer((req, res) => {
   if (summor.some(s => s.visad !== s.raknad) || rorig.visad + rorig.text !== stadad.visad || rapport.visad !== stadad.visad ||
       !rorig.forklaring.includes(rorig.text + 'kr') || rapport.rapport !== Object.entries(stadad.namn).map(e => e.join('')).join())
     fails.push(`  Excelsidan: exemplets siffror gar inte ihop ${JSON.stringify(summor)}`);
-  await page.emulateMedia({ media: 'print' });
-  if (await steg(page) !== '111') fails.push('  utskrift Excelsidan: alla tre stegen syns inte');
-  await page.emulateMedia({ media: 'screen' });
-  await page.click('#fore-efter .steg-not a');
-  await page.waitForURL('**/kontakt.html?*');
-  const ifyllt = await page.evaluate(() => [...document.querySelectorAll('#forfragan [aria-pressed="true"]')].map(c => c.textContent) + '|' + document.getElementById('mal').value);
-  if (ifyllt !== 'Excel|Städa en rörig fil och få en sammanställning som går att lita på') fails.push(`  Excelsidan: lanken fyllde i "${ifyllt}"`);
-  const utanJs = await browser.newPage({ javaScriptEnabled: false });
-  await utanJs.goto(EXCEL);
-  const allaSteg = await steg(utanJs); // evaluate gar aven med sidans skript avstangda
-  if (allaSteg !== '111' || await utanJs.locator('.steg-val').isVisible()) fails.push(`  Excelsidan utan skript: steg ${allaSteg}, inte 111, eller knapparna syns`);
-  await utanJs.close();
 
   // Malvaljaren pa startsidan: ratt utbildningar med registrets uppgifter, och bade
   // amnen och mal ska folja med till formularet och utkastet (2026-12-29).

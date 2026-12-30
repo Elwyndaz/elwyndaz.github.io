@@ -4,7 +4,7 @@ status: active
 currentGoal: Göra orgutveckling.se synlig i lokal sökning i Umeå
 nextAction: Fyll Google Business Profile i ägarkontot (foton, tjänst per kurs, kategori Företagsutbildning) och be tidigare deltagare om omdömen (P0 i BACKLOG.md). Bing Webmaster Tools och Bing Places (P1). Läs de fem artiklarna från 2026-10-28, de står under Patriks namn.
 blockers: []
-reviewedAt: 2026-12-29
+reviewedAt: 2026-12-30
 ---
 
 **2026-12-29, Cloudflare (1229c):** cacheregel för versionerade filer (31 dagar i webbläsaren) och Google-värdarna borta ur CSP:n, båda live i zonen. Värden, mätning och hur man backar: de avbockade raderna i `BACKLOG.md`. En fil som byts under `/fonts/` måste få ny `?v=` i `fonts/fonts.css` och i preload, annars ser återbesökare den gamla i upp till 31 dagar.
@@ -576,4 +576,11 @@ Cross-project run from elwyn-dash with aifabriken `tools/audit-suite.ts` (header
 - Worktree `C:/dev/_wt/elwyndaz.github.io-1229y`, gren `svar2/2026-12-29` från `9caf0f2`. reviewedAt 2026-12-29.
 - Fyra av hans sex svar utförda: lättare rubriktypsnitt, faktafelen i sex artiklar, en stavning av namnet, "litet bolag" borta från Kontakt. `fonts.css` och Newsreaderfilerna har `?v=2026-12-29`. BAM-sidan fick bara namnet, typsnittet och versionsparametrarna. Evidens i BACKLOG "Patriks svar 2026-12-29".
 - Väntar på hans bekräftelse i chatten: cacheregeln och Googles adresser i CSP:n, båda i Cloudflare.
+- Inte testat: skärmläsare, riktig telefon.
+
+## Session 2026-12-30: lägen ur en chefs vardag (Claude) KLAR
+
+- Worktree `C:/dev/_wt/elwyndaz.github.io-1230b`, gren `forska11/2026-12-30` från `e850569`. reviewedAt 2026-12-30.
+- Nytt avsnitt `#vardag` på Ledarskap med tre lägen att välja mellan, två externa källor under Underlag och en länk från startsidan. `style.css` och `site.js` på `?v=2026-12-30`. BAM-sidan fick bara nya versionsparametrar. Evidens i BACKLOG "Lägen ur en chefs vardag, 2026-12-30".
+- Kvar för Patrik: om lägena låter som hans samtal med chefer (smaksak).
 - Inte testat: skärmläsare, riktig telefon.

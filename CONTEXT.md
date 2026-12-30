@@ -58,6 +58,11 @@ anmälan. Därför finns ingen datumkolumn någonstans.
   ritas av CSS. Ändras en siffra måste de andra följa med (`check_layout.js` räknar om dem), och
   exemplet ska köras i svensk Excel igen. Siffrorna är påhittade och det ska stå på sidan.
   Under 1 000 px står förklaringen före tabellen (`order` i CSS), annars syns den inte när man byter steg på mobil.
+- **Tre lägen ur en chefs vardag på Ledarskap** (`#vardag`, sedan 2026-12-30): samma knappar och
+  samma kod som Excelexemplet. `site.js` loopar över varje `.steg-val` och tar närmaste `section` som
+  rot; det som göms är `.blad`, `.kedja` och texten. Under 780 px är tabellens radrubriksspalt 0 px bred
+  och rubriken sticker ut över cellerna, så att tabellen är en riktig tabell för skärmläsare.
+  Lägena är påhittade och det ska stå på sidan. Det är exempel att läsa: inga frågor om besökaren, ingen poäng.
 - **Personen visas på fem sidor** (sedan 2026-12-29). `om-oss.html` är källan. Startsidans
   sektion `#vem-ni-moter` upprepar namn, två meningar och tre faktarader, och raden `.ask-person`
   överst i förfrågningsrutan på Kontakt, Excel och Ledarskap upprepar namn och titelrad. Ändra
